@@ -1,0 +1,47 @@
+{
+  "name": "@real-enums/cli",
+  "version": "2.3.2",
+  "description": "Copy the real-enums data-layer adapters into your app, and update them: shadcn's `add`, for real-enums.",
+  "keywords": [
+    "enum",
+    "ember",
+    "react",
+    "shadcn",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Joe Gaudet joe@joegaudet.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/real-enums.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://ember-workbench.dev/real-enums/guide/#copy",
+  "bugs": "https://github.com/joegaudet/real-enums/issues",
+  "type": "module",
+  "bin": {
+    "real-enums": "./bin/real-enums.mjs"
+  },
+  "exports": {
+    ".": "./lib/copy.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "registry",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node lib/build-registry.mjs",
+    "prepack": "node lib/build-registry.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

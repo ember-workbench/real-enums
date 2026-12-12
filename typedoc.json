@@ -3,6 +3,7 @@
   "name": "real-enums",
   "entryPointStrategy": "packages",
   "entryPoints": ["packages/*"],
+  "exclude": ["packages/cli"],
   "packageOptions": {
     "entryPoints": ["src/index.ts"],
     "validation": {

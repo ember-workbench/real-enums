@@ -8,7 +8,8 @@
 
 Install the core package with `npm i @real-enums/core`. Import from `@real-enums/core`. The
 data-layer adapters are `@real-enums/warp-drive`, `@real-enums/tanstack-query`,
-`@real-enums/swr`, `@real-enums/rtk-query`, `@real-enums/apollo` and `@real-enums/urql`.
+`@real-enums/swr`, `@real-enums/rtk-query`, `@real-enums/apollo` and `@real-enums/urql`. To
+own the code of an adapter, copy its source into the app: `npx @real-enums/cli add warp-drive`.
 
 ## Rules for writing code with real-enums
 
@@ -39,6 +40,10 @@ data-layer adapters are `@real-enums/warp-drive`, `@real-enums/tanstack-query`,
     `setTranslator(translator)` once at startup. Do not override `label` with a translation
     lookup. Never derive the key from the class name (minifiers rename classes). List an
     enum's messages for a catalog with `messagesFor(Cls)`.
+11. If the app has `real-enums.json`, the adapters are copies in the folder that its `path`
+    names. Import an adapter from the copy, not from npm, and change the copy in place. The
+    copies import `@real-enums/core` from npm: keep it there, so the app has one `Enum` class.
+    Before you update a copy, look at the change: `npx @real-enums/cli add warp-drive --diff`.
 
 ## Example
 
@@ -101,7 +106,7 @@ In Ember, where the build compiles decorators with legacy semantics, write
 ## Docs
 
 - [Guide](https://ember-workbench.dev/real-enums/guide/): declaring enums, predicates, exhaustive
-  matching, data layers, validation and the API
+  matching, data layers, copying an adapter's source, validation and the API
 - [API reference](https://ember-workbench.dev/real-enums/api/): every export of every package, from
   the latest release
 - [llms-full.txt](https://ember-workbench.dev/real-enums/api/llms-full.txt): this file followed by the

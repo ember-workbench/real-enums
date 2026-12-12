@@ -15,6 +15,8 @@ export default tseslint.config(
       // The copy of the shared Workbench footer kit (workbench-footer.json).
       'scripts/workbench-footer/**',
       'scripts/release-kit/**',
+      // Build output of the CLI: the copies of the adapters' source.
+      'packages/cli/registry/**',
     ],
   },
   js.configs.recommended,
@@ -79,6 +81,16 @@ export default tseslint.config(
     files: ['scripts/*.mjs'],
     languageOptions: {
       globals: { console: 'readonly', fetch: 'readonly', process: 'readonly' },
+    },
+  },
+  {
+    // The CLI is plain Node JS, and its copy engine (lib/, tests/copy-engine.test.mjs) is the
+    // same file in each Ember Workbench library, so it is linted without a TypeScript project.
+    files: ['packages/cli/**/*.mjs'],
+    ...tseslint.configs.disableTypeChecked,
+    languageOptions: {
+      ...tseslint.configs.disableTypeChecked.languageOptions,
+      globals: { console: 'readonly', process: 'readonly' },
     },
   },
 )

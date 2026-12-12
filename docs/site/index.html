@@ -118,7 +118,13 @@
             <span class="prompt" aria-hidden="true">$</span>
             <code>npm i @real-enums/core</code>
           </div>
-          <p class="install-note">Then add the adapter for your data layer, if you have one.</p>
+          <div class="install">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code>npx @real-enums/cli add warp-drive</code>
+          </div>
+          <p class="install-note">
+            Then install the adapter for your data layer, or copy its source in and own it.
+          </p>
         </div>
 
         <svg
@@ -547,6 +553,36 @@ export default class Order extends Model {
             </p>
           </article>
         </div>
+        <p>
+          As with shadcn/ui, you can own the adapter code.
+          <code>npx @real-enums/cli add warp-drive</code> copies the source of
+          <code>@real-enums/warp-drive</code> into your app. Then you can change it. The copy still
+          imports <code>Enum</code> from <code>@real-enums/core</code>, so your enums stay the same.
+        </p>
+        <div class="grid">
+          <article>
+            <header>Copy it in</header>
+            <pre><code class="language-bash">$ npx @real-enums/cli add warp-drive
+Created app/real-enums/warp-drive/index.ts
+Created app/real-enums/warp-drive/codec.ts
+Created app/real-enums/warp-drive/legacy.ts</code></pre>
+          </article>
+          <article>
+            <header>Your copy, in the store</header>
+            <pre><code class="language-typescript">// app/services/store.ts
+import {
+  enumTransformations,
+} from 'my-app/real-enums/warp-drive'
+
+export default useRecommendedStore({
+  cache: JSONAPICache,
+  schemas: [OrderSchema],
+  transformations: enumTransformations({
+    'order-state': OrderState,
+  }),
+})</code></pre>
+          </article>
+        </div>
         <h3>In a component</h3>
         <pre><code class="language-handlebars">import { OrderState } from 'my-app/enums/order-state';
 
@@ -666,6 +702,37 @@ const { parse, serialize } = OrderState.codec()
 // Strict validation for anything that takes a Standard Schema.
 const schema = realEnum(OrderState)</code></pre>
         </details>
+
+        <h3>Or copy the source in</h3>
+        <p>
+          To change an adapter, copy its source into your app with the
+          <code>@real-enums/cli</code> CLI. The CLI is the <code>add</code> command of shadcn/ui,
+          with its options. It installs <code>@real-enums/core</code> and the data library that the
+          copy imports. In a React app, give the folder of your source with
+          <code>--path</code> (<code>-p</code>). To update a copy, run <code>add</code> again. It
+          shows what changed, and updates the copies that you did not change. It does not overwrite
+          your changes without a question.
+        </p>
+        <div class="grid">
+          <pre><code class="language-bash"># Copy it in
+npx @real-enums/cli add swr -p src/real-enums
+# Later: what changed
+npx @real-enums/cli add swr --diff
+# Take the new version
+npx @real-enums/cli add swr --overwrite</code></pre>
+          <pre><code class="language-json">// real-enums.json: where the copies are,
+// and what the CLI wrote
+{
+  "path": "src/real-enums",
+  "files": { "swr/index.ts": "2f50bbdf…" }
+}</code></pre>
+        </div>
+        <p>
+          The CLI copies the six adapters: <code>warp-drive</code>, <code>tanstack-query</code>,
+          <code>swr</code>, <code>rtk-query</code>, <code>apollo</code> and <code>urql</code>. The
+          guide's <a href="guide/#copy">Copy the source</a> section has the options and the update
+          steps.
+        </p>
       </section>
 
       <section id="examples">
@@ -921,6 +988,7 @@ const schema = realEnum(OrderState)</code></pre>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-tsx.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-handlebars.min.js"></script>
   </body>

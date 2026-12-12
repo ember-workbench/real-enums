@@ -63,6 +63,7 @@
           <p class="eyebrow">Getting started</p>
           <ul>
             <li><a href="#install">Install</a></li>
+            <li><a href="#copy">Copy the source</a></li>
             <li><a href="#define">Define an enum</a></li>
           </ul>
           <p class="eyebrow">Using enums</p>
@@ -91,7 +92,10 @@
         <h2>Install</h2>
         <p>
           Install one package for the enum itself. Then add the adapter for your data layer, if you
-          have one.
+          have one. Or copy the source of the adapter into your app, so that you can change it (<a
+            href="#copy"
+            >Copy the source</a
+          >).
         </p>
         <pre><code class="language-bash">npm i @real-enums/core</code></pre>
         <div class="overflow-auto">
@@ -100,38 +104,157 @@
               <tr>
                 <th scope="col">Data layer</th>
                 <th scope="col">Package</th>
+                <th scope="col">Or copy the source</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>WarpDrive / ember-data</td>
                 <td><code>@real-enums/warp-drive</code></td>
+                <td><code>npx @real-enums/cli add warp-drive</code></td>
               </tr>
               <tr>
                 <td>TanStack Query</td>
                 <td><code>@real-enums/tanstack-query</code></td>
+                <td><code>npx @real-enums/cli add tanstack-query</code></td>
               </tr>
               <tr>
                 <td>SWR</td>
                 <td><code>@real-enums/swr</code></td>
+                <td><code>npx @real-enums/cli add swr</code></td>
               </tr>
               <tr>
                 <td>RTK Query</td>
                 <td><code>@real-enums/rtk-query</code></td>
+                <td><code>npx @real-enums/cli add rtk-query</code></td>
               </tr>
               <tr>
                 <td>Apollo Client</td>
                 <td><code>@real-enums/apollo</code></td>
+                <td><code>npx @real-enums/cli add apollo</code></td>
               </tr>
               <tr>
                 <td>urql (Graphcache)</td>
                 <td><code>@real-enums/urql</code></td>
+                <td><code>npx @real-enums/cli add urql</code></td>
               </tr>
               <tr>
                 <td>Anything else</td>
                 <td>
                   <code>mapFields</code> / <code>codec()</code>, in <code>@real-enums/core</code>
                 </td>
+                <td>The CLI does not copy the core.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="copy">
+        <p class="eyebrow">Getting started</p>
+        <h2>Copy the source</h2>
+        <p>
+          Use the adapters from npm, or copy their source into your app and own it. The
+          <code>@real-enums/cli</code> CLI copies an adapter, as the <code>add</code> command of
+          shadcn/ui does.
+        </p>
+        <pre><code class="language-bash">npx @real-enums/cli add warp-drive</code></pre>
+        <pre><code class="language-plaintext">Created app/real-enums/warp-drive/index.ts
+Created app/real-enums/warp-drive/codec.ts
+Created app/real-enums/warp-drive/legacy.ts</code></pre>
+        <p>
+          The CLI writes the adapter into <code>app/real-enums/</code>. Then it installs the npm
+          packages that the copy imports, with the package manager of your lockfile. Import the
+          adapter from your copy:
+        </p>
+        <pre><code class="language-typescript">import { enumTransformations } from 'my-app/real-enums/warp-drive'</code></pre>
+        <p>
+          <code>npx @real-enums/cli list</code> shows the six adapters: <code>warp-drive</code>,
+          <code>tanstack-query</code>, <code>swr</code>, <code>rtk-query</code>,
+          <code>apollo</code> and <code>urql</code>. <code>--all</code> copies all of them.
+        </p>
+        <h3>What you get</h3>
+        <ul>
+          <li>
+            <strong>The source of this version.</strong> Each release of real-enums publishes a
+            release of the CLI with the same version. The CLI has the source of that release.
+          </li>
+          <li>
+            <strong><code>real-enums.json</code>.</strong> The first <code>add</code> writes it: the
+            folder of the copies, and a hash of each file that it wrote. Commit it with the copies.
+          </li>
+          <li>
+            <strong>The core from npm.</strong> The CLI does not copy <code>@real-enums/core</code>.
+            The copies import it, so your enums and the adapters use one <code>Enum</code> class.
+          </li>
+          <li>
+            <strong>TypeScript.</strong> The copies are <code>.ts</code> files. An Ember app needs
+            TypeScript and <code>@babel/plugin-transform-typescript</code>.
+          </li>
+        </ul>
+        <h3>In a React app</h3>
+        <p>
+          A React app keeps its source in <code>src/</code>. Give the folder with
+          <code>--path</code> on the first <code>add</code>. <code>real-enums.json</code> keeps it
+          for the next commands.
+        </p>
+        <pre><code class="language-bash">npx @real-enums/cli add tanstack-query --path src/real-enums</code></pre>
+        <h3>The enum transform</h3>
+        <p>
+          The <code>@real-enums/warp-drive</code> package adds the <code>enum</code> transform to
+          your Ember app. A copy does not. If you remove the package and use
+          <code>@attr('enum')</code>, add this file:
+        </p>
+        <pre><code class="language-javascript">// app/transforms/enum.js
+export { EnumTransform as default } from '../real-enums/warp-drive/legacy'</code></pre>
+        <h3>Update a copy</h3>
+        <p>
+          Run <code>add</code> again with the new version. The CLI updates each copy that you did
+          not change. It does not overwrite a copy that you changed: it asks, or it keeps your file
+          and tells you.
+        </p>
+        <pre><code class="language-bash"># The files that change
+npx @real-enums/cli@latest add warp-drive --dry-run
+# The change to one file
+npx @real-enums/cli@latest add warp-drive --diff legacy.ts
+# Use the new version
+npx @real-enums/cli@latest add warp-drive --overwrite</code></pre>
+        <div class="overflow-auto">
+          <table class="striped">
+            <thead>
+              <tr>
+                <th scope="col">Option</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>--path &lt;path&gt;</code></td>
+                <td>The folder of the copies. The default is <code>app/real-enums</code>.</td>
+              </tr>
+              <tr>
+                <td><code>--cwd &lt;cwd&gt;</code></td>
+                <td>The folder of your app. The default is the current folder.</td>
+              </tr>
+              <tr>
+                <td><code>--yes</code></td>
+                <td>Do not ask. Files that you changed stay as they are.</td>
+              </tr>
+              <tr>
+                <td><code>--overwrite</code></td>
+                <td>Overwrite the files that exist.</td>
+              </tr>
+              <tr>
+                <td><code>--dry-run</code></td>
+                <td>Show the changes, and write nothing.</td>
+              </tr>
+              <tr>
+                <td><code>--diff [file]</code></td>
+                <td>Show the diffs: the first five changed files, or the named file.</td>
+              </tr>
+              <tr>
+                <td><code>--view [file]</code></td>
+                <td>Show the files of this version: the first five, or the named file.</td>
               </tr>
             </tbody>
           </table>
@@ -609,6 +732,7 @@ export const messages = messagesFor(Priority)</code></pre>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-handlebars.min.js"></script>
   </body>
