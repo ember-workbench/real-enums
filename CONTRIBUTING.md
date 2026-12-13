@@ -122,7 +122,7 @@ has the details.
 **A new package** cannot publish through OIDC until its name is on npm: npm sets a trusted
 publisher only for a name that exists. Before the version PR that adds the package merges, claim
 the name from your laptop with `node scripts/release-kit/claim.mjs <name> --yes`. It publishes a
-deprecated 0.0.0 stub with 2FA, and sets `joegaudet/real-enums` / `release.yml` as the trusted
+deprecated 0.0.0 stub with 2FA, and sets `ember-workbench/real-enums` / `release.yml` as the trusted
 publisher. The tag release then publishes the first real version through OIDC.
 
 The version PR is opened by a GitHub App, not `GITHUB_TOKEN`: GitHub runs no workflows for

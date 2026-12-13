@@ -11,11 +11,11 @@
   "author": "Joe Gaudet joe@joegaudet.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/joegaudet/real-enums.git",
+    "url": "git+https://github.com/ember-workbench/real-enums.git",
     "directory": "packages/apollo"
   },
   "homepage": "https://ember-workbench.dev/real-enums/",
-  "bugs": "https://github.com/joegaudet/real-enums/issues",
+  "bugs": "https://github.com/ember-workbench/real-enums/issues",
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {

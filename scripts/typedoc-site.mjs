@@ -40,7 +40,7 @@ export function load(app) {
       about: {
         '@type': 'SoftwareSourceCode',
         name: 'real-enums',
-        codeRepository: 'https://github.com/joegaudet/real-enums',
+        codeRepository: 'https://github.com/ember-workbench/real-enums',
         programmingLanguage: 'TypeScript',
       },
       author: { '@type': 'Person', name: 'Joe Gaudet', url: 'https://joegaudet.com/' },
