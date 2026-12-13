@@ -113,10 +113,10 @@ In Ember, where the build compiles decorators with legacy semantics, write
   whole API reference as Markdown
 - [api.json](https://ember-workbench.dev/real-enums/api/api.json): the API reference as TypeDoc's JSON
   model, for tools
-- [Package README](https://github.com/joegaudet/real-enums/tree/main/packages/real-enums#readme):
+- [Package README](https://github.com/ember-workbench/real-enums/tree/main/packages/real-enums#readme):
   the full API, including upgrading from 1.x
 - [Adapter setup](https://ember-workbench.dev/real-enums/#ember): Ember and React data layers
-- [Examples](https://github.com/joegaudet/real-enums/tree/main/examples): one app per data
+- [Examples](https://github.com/ember-workbench/real-enums/tree/main/examples): one app per data
   layer
 
 ## Related
