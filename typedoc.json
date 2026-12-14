@@ -44,7 +44,7 @@
   "navigationLinks": {
     "Home": "https://ember-workbench.dev/real-enums/",
     "Guide": "https://ember-workbench.dev/real-enums/guide/",
-    "GitHub": "https://github.com/joegaudet/real-enums"
+    "GitHub": "https://github.com/ember-workbench/real-enums"
   },
   "excludeInternal": true,
   "excludePrivate": true,
