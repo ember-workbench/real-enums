@@ -1,6 +1,6 @@
 {
   "name": "@real-enums/cli",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "description": "Copy the real-enums data-layer adapters into your app, and update them: shadcn's `add`, for real-enums.",
   "keywords": [
     "enum",

@@ -1,6 +1,6 @@
 {
   "name": "@real-enums/warp-drive",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "description": "real-enums for WarpDrive and ember-data: one @attr(\"enum\") transform for every enum, and schema Transformations.",
   "keywords": [
     "ember-addon",
