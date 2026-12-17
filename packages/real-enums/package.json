@@ -1,6 +1,6 @@
 {
   "name": "@real-enums/core",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "description": "Enums that are real classes: labels, icons and predicates live on the value, not in a template.",
   "keywords": [
     "enum",

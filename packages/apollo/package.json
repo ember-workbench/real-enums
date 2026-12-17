@@ -1,6 +1,6 @@
 {
   "name": "@real-enums/apollo",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "description": "real-enums for Apollo Client: a field policy that reads enums out of the cache.",
   "keywords": [
     "apollo",
