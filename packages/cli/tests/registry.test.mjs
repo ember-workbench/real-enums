@@ -3,7 +3,8 @@
 // item: the copies import it from npm, so the app keeps one Enum class.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -62,7 +63,7 @@ test('each file of each item is in the registry, in the folder of its adapter', 
       assert.ok(manifest.dependencies[dependency], `${name}: ${dependency}`)
     }
   }
-  assert.deepEqual(manifest.items['warp-drive'].files.sort(), [
+  assert.deepEqual([...manifest.items['warp-drive'].files].sort(), [
     'warp-drive/codec.ts',
     'warp-drive/index.ts',
     'warp-drive/legacy.ts',
@@ -129,4 +130,36 @@ test('list shows the adapters', async () => {
   const { code, out } = await cli(['list'], app({}))
   assert.equal(code, 0)
   assert.deepEqual(out.trim().split('\n'), ADAPTERS)
+})
+
+/** Runs bin/real-enums.mjs as its own process, from a copy of the package with its registry. */
+function bin(argv, cwd) {
+  const copy = mkdtempSync(join(tmpdir(), 'real-enums-bin-'))
+  for (const dir of ['bin', 'lib']) cpSync(join(pkg, dir), join(copy, dir), { recursive: true })
+  cpSync(outDir, join(copy, 'registry'), { recursive: true })
+  const { command } = manifest
+  return spawnSync(process.execPath, [join(copy, `bin/${command}.mjs`), ...argv], {
+    cwd,
+    encoding: 'utf8',
+  })
+}
+
+test('the bin gives its arguments to the CLI, and exits with its code', () => {
+  const list = bin(['list'], app({}))
+  assert.equal(list.status, 0, list.stderr)
+  assert.deepEqual(list.stdout.trim().split('\n'), ADAPTERS)
+
+  const unknown = bin(['add', 'nope'], app({}))
+  assert.equal(unknown.status, 1)
+  assert.match(unknown.stderr, /Unknown adapter "nope"/)
+})
+
+test('the bin shows the message of an error with no stack, and exits with 1', () => {
+  const cwd = app({})
+  writeFileSync(join(cwd, 'real-enums.json'), '{')
+  const { status, stdout, stderr } = bin(['add', 'swr'], cwd)
+  assert.equal(status, 1)
+  assert.equal(stdout, '')
+  assert.match(stderr, /JSON/)
+  assert.doesNotMatch(stderr, /\n\s+at /)
 })
