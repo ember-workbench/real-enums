@@ -164,8 +164,9 @@ Created app/real-enums/warp-drive/codec.ts
 Created app/real-enums/warp-drive/legacy.ts</code></pre>
         <p>
           The CLI writes the adapter into <code>app/real-enums/</code>. Then it installs the npm
-          packages that the copy imports, with the package manager of your lockfile. Import the
-          adapter from your copy:
+          packages that the copy imports, with the package manager of your lockfile. It looks for
+          the lockfile in the folder of your app, then in each folder up to the root of your Git
+          repo. Import the adapter from your copy:
         </p>
         <pre><code class="language-typescript">import { enumTransformations } from 'my-app/real-enums/warp-drive'</code></pre>
         <p>
