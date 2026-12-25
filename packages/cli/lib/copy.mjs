@@ -310,229 +310,315 @@ function readJson(file) {
   }
 }
 
-/**
- * Runs the CLI. Everything it touches outside the app's folder comes in through `io`, so the
- * tests can drive it: where the registry is, the terminal, the prompt and the installer.
- * Resolves to the exit code.
- */
-export async function run(argv, io = {}) {
-  const {
-    registryDir = REGISTRY,
-    isTTY = Boolean(process.stdin.isTTY && process.stdout.isTTY),
-    stdout = text => process.stdout.write(text),
-    stderr = text => process.stderr.write(text),
-    confirm = defaultConfirm,
-    install = defaultInstall,
-  } = io
-  const [command, ...rest] = argv
-  const manifest = readManifest(registryDir)
-  const { noun } = manifest
-  const USAGE = usage(manifest)
-  if (['--help', '-h', 'help'].includes(command)) {
-    stdout(USAGE)
-    return 0
-  }
-  if (['--version', '-v'].includes(command)) {
-    stdout(`${manifest.version}\n`)
-    return 0
-  }
+/** Stops the command: the message goes to stderr, and the exit code is 1. */
+class Refusal extends Error {}
 
-  let options
-  try {
-    options = parse(rest)
-  } catch (error) {
-    stderr(`${error.message}\n\n${USAGE}`)
-    return 1
-  }
-  if (!command || options.help) {
-    stdout(USAGE)
-    return command ? 0 : 1
-  }
+/** The names that a wrong name can mean: at most five. */
+const namesNear = (name, known) =>
+  known.filter(other => distance(other, name) <= 2 || other.includes(name)).slice(0, 5)
 
-  const names = Object.keys(manifest.items)
-
-  if (command === 'list') {
-    stdout(`${names.join('\n')}\n`)
-    return 0
+/** Stops on the first name that is not an item. */
+function checkNames(names, { items, noun, command }) {
+  for (const name of names) {
+    if (Object.hasOwn(items, name)) continue
+    const near = namesNear(name, Object.keys(items))
+    const hint = near.length ? ` Did you mean: ${near.join(', ')}?` : ''
+    throw new Refusal(
+      `Unknown ${noun} "${name}".${hint}\nRun \`${command} list\` to see them all.\n`,
+    )
   }
-  if (command !== 'add') {
-    stderr(`Unknown command "${command}".\n\n${USAGE}`)
-    return 1
-  }
+}
 
-  const log = options.silent ? () => {} : stdout
-  const cwd = resolve(io.cwd ?? process.cwd(), options.cwd ?? '.')
-  const preview = options.dryRun || options.diff || options.view
-
+/** The items asked for and every item they import, in a stable order. */
+function itemsToCopy(options, { manifest, help }) {
   if (!options.all && options.names.length === 0) {
-    stderr(`Name a ${noun} to add, or pass --all.\n\n${USAGE}`)
-    return 1
+    throw new Refusal(`Name a ${manifest.noun} to add, or pass --all.\n\n${help}`)
   }
-  for (const name of options.names) {
-    if (Object.hasOwn(manifest.items, name)) continue
-    const near = names.filter(n => distance(n, name) <= 2 || n.includes(name)).slice(0, 5)
-    stderr(`Unknown ${noun} "${name}".${near.length ? ` Did you mean: ${near.join(', ')}?` : ''}\n`)
-    stderr(`Run \`${manifest.command} list\` to see them all.\n`)
-    return 1
-  }
-
-  // The items asked for and every item they import, in a stable order.
+  checkNames(options.names, manifest)
   const wanted = new Set()
   const visit = name => {
     if (wanted.has(name)) return
     wanted.add(name)
     manifest.items[name].registryDependencies.forEach(visit)
   }
-  ;(options.all ? names : options.names).forEach(visit)
-  const items = [...wanted]
+  const asked = options.all ? Object.keys(manifest.items) : options.names
+  asked.forEach(visit)
+  return [...wanted]
+}
 
+/** Stops when the folder of the app does not exist, or is a file. */
+function checkFolder(cwd) {
   if (!statSync(cwd, { throwIfNoEntry: false })?.isDirectory()) {
-    stderr(`${cwd} is not a folder. Give the folder of the app with --cwd.\n`)
-    return 1
+    throw new Refusal(`${cwd} is not a folder. Give the folder of the app with --cwd.\n`)
   }
-  const configFile = join(cwd, manifest.config)
-  const config = existsSync(configFile) ? readJson(configFile) : null
-  // A record with no path, such as `{}`, does not say where the copies are.
-  const kept = typeof config?.path === 'string' ? config.path : undefined
-  if (
-    kept !== undefined &&
-    options.path &&
-    posix.normalize(options.path) !== posix.normalize(kept)
-  ) {
-    stderr(
+}
+
+/**
+ * The record of the copies in the app: their path, and the hash of each one. A record with no
+ * path, such as `{}`, does not say where the copies are.
+ */
+function readRecord(cwd, manifest) {
+  const file = join(cwd, manifest.config)
+  const config = existsSync(file) ? readJson(file) : null
+  const path = typeof config?.path === 'string' ? config.path : undefined
+  return { file, exists: Boolean(config), path, files: config?.files ?? {} }
+}
+
+/** Stops when --path is not the folder that the record has. */
+function checkMove(path, kept, manifest) {
+  if (kept !== undefined && path && posix.normalize(path) !== posix.normalize(kept)) {
+    throw new Refusal(
       `${manifest.config} keeps the copies in ${kept}. To move them, move the files and edit its "path".\n`,
     )
-    return 1
   }
-  const path = options.path ?? kept ?? manifest.path
-  const recorded = config?.files ?? {}
+}
+
+/** Stops when the folder of the copies is not in the app. */
+function checkInside(cwd, path) {
   if (isAbsolute(path) || isOutside(relative(cwd, resolve(cwd, path)))) {
-    stderr(`The copies' path must be inside the app, relative to it: "${path}" isn't.\n`)
-    return 1
+    throw new Refusal(`The copies' path must be inside the app, relative to it: "${path}" isn't.\n`)
   }
+}
 
-  const files = [...new Set(items.flatMap(name => manifest.items[name].files))].map(file => {
-    const target = join(cwd, path, file)
-    const theirs = readFileSync(join(registryDir, 'files', file), 'utf8')
-    const yours = existsSync(target) ? readFileSync(target, 'utf8') : null
-    // `update`: the copy is what an earlier add wrote, untouched. `overwrite`: it was edited.
-    const status =
-      yours === null
-        ? 'create'
-        : normalize(yours) === normalize(theirs)
-          ? 'unchanged'
-          : recorded[file] === hash(yours)
-            ? 'update'
-            : 'overwrite'
-    return { file, shown: posix.join(path, file), target, theirs, yours, status }
-  })
+/**
+ * What add does with a file. `update`: the copy is what an earlier add wrote, untouched.
+ * `overwrite`: it was edited.
+ */
+function statusOf(yours, theirs, recorded) {
+  if (yours === null) return 'create'
+  if (normalize(yours) === normalize(theirs)) return 'unchanged'
+  return recorded === hash(yours) ? 'update' : 'overwrite'
+}
 
-  // npm packages: the missing ones, and a package of this repo when the app's range is older.
-  const packageFile = join(cwd, 'package.json')
-  const app = existsSync(packageFile) ? readJson(packageFile) : {}
-  const declared = { ...app.devDependencies, ...app.dependencies }
+/** A file of the registry and its copy in the app. */
+function readCopy(file, { cwd, path, record, registryDir }) {
+  const target = join(cwd, path, file)
+  const theirs = readFileSync(join(registryDir, 'files', file), 'utf8')
+  const yours = existsSync(target) ? readFileSync(target, 'utf8') : null
+  const status = statusOf(yours, theirs, record.files[file])
+  return { file, shown: posix.join(path, file), target, theirs, yours, status }
+}
+
+/** The npm packages that the app declares, with their ranges. */
+function declaredPackages(cwd) {
+  const file = join(cwd, 'package.json')
+  const app = existsSync(file) ? readJson(file) : {}
+  return { ...app.devDependencies, ...app.dependencies }
+}
+
+/** The npm packages: the missing ones, and a package of this repo when the app's range is older. */
+function specsToInstall(items, declared, manifest) {
   const workspace = new Set(manifest.workspace ?? [])
-  const needed = new Set(items.flatMap(name => manifest.items[name].dependencies))
-  const specs = [...needed].sort().flatMap(name => {
-    const range = manifest.dependencies[name]
+  const isNeeded = name => {
     const have = declared[name]
-    if (have === undefined) return [`${name}@${range}`]
-    const ours = versionParts(range)
+    if (have === undefined) return true
+    const ours = versionParts(manifest.dependencies[name])
     const theirs = versionParts(have)
-    return workspace.has(name) && ours && theirs && older(theirs, ours) ? [`${name}@${range}`] : []
-  })
+    return workspace.has(name) && ours && theirs && older(theirs, ours)
+  }
+  const needed = new Set(items.flatMap(name => manifest.items[name].dependencies))
+  return [...needed]
+    .sort()
+    .filter(isNeeded)
+    .map(name => `${name}@${manifest.dependencies[name]}`)
+}
 
-  // A path picks one file, by its path or its name, as shadcn's `--diff button.tsx` does.
-  const picked = arg => {
-    if (arg === true) return files
-    const want = arg.replace(/\\/g, '/').replace(/^\.\//, '')
-    return files.filter(f => f.file === want || f.shown === want || basename(f.file) === want)
-  }
-  for (const arg of [options.diff, options.view]) {
-    if (arg && arg !== true && picked(arg).length === 0) {
-      stderr(
-        `${arg} isn't one of the files this adds:\n${files.map(f => `  ${f.shown}\n`).join('')}`,
-      )
-      return 1
-    }
-  }
+/** A path picks one file, by its path or its name, as shadcn's `--diff button.tsx` does. */
+function pick(files, arg) {
+  if (arg === true) return files
+  const want = arg.replace(/\\/g, '/').replace(/^\.\//, '')
+  return files.filter(f => f.file === want || f.shown === want || basename(f.file) === want)
+}
 
-  if (options.view) {
-    const chosen = picked(options.view)
-    for (const f of chosen.slice(0, SHOWN)) log(`// ${f.shown}\n${f.theirs}\n`)
-    if (options.view === true && chosen.length > SHOWN)
-      log(`… and ${chosen.length - SHOWN} more files.\n`)
-    return 0
+/** Stops when --diff or --view names a file that add does not copy. */
+function checkPicked(files, { diff, view }) {
+  for (const arg of [diff, view]) {
+    if (!arg || arg === true || pick(files, arg).length > 0) continue
+    const all = files.map(f => `  ${f.shown}\n`).join('')
+    throw new Refusal(`${arg} isn't one of the files this adds:\n${all}`)
   }
-  if (options.diff) {
-    const chosen = picked(options.diff).filter(f => f.status !== 'unchanged')
-    for (const f of chosen.slice(0, options.diff === true ? SHOWN : chosen.length)) {
-      log(unifiedDiff(f.shown, f.yours ?? '', f.theirs, manifest.version))
-    }
-    if (options.diff === true && chosen.length > SHOWN) {
-      log(`… and ${chosen.length - SHOWN} more changed files. Name one: --diff <file>.\n`)
-    }
-    if (chosen.length === 0) log('No changes.\n')
-    return 0
-  }
-  if (preview) {
-    log(`${manifest.command} ${manifest.version}: add ${items.join(', ')}\n\n`)
-    for (const f of files) log(`  ${f.status.padEnd(9)}  ${f.shown}\n`)
-    if (!config) log(`  ${'create'.padEnd(9)}  ${manifest.config}\n`)
-    log(specs.length ? `\nWould install: ${specs.join(' ')}\n` : '\nNo npm packages to install.\n')
-    return 0
-  }
+}
 
+/** Reads the app and the registry: everything that add does, before it does it. */
+function planOf(options, context) {
+  const { manifest, registryDir, stdout } = context
+  const log = options.silent ? () => {} : stdout
+  const cwd = resolve(context.cwd ?? process.cwd(), options.cwd ?? '.')
+  const items = itemsToCopy(options, context)
+  checkFolder(cwd)
+  const record = readRecord(cwd, manifest)
+  checkMove(options.path, record.path, manifest)
+  const path = options.path ?? record.path ?? manifest.path
+  checkInside(cwd, path)
+  const names = new Set(items.flatMap(name => manifest.items[name].files))
+  const files = [...names].map(file => readCopy(file, { cwd, path, record, registryDir }))
+  const declared = declaredPackages(cwd)
+  const specs = specsToInstall(items, declared, manifest)
+  checkPicked(files, options)
+  return { manifest, options, log, cwd, items, record, path, files, declared, specs }
+}
+
+function showFiles({ files, options, log }) {
+  const chosen = pick(files, options.view)
+  for (const f of chosen.slice(0, SHOWN)) log(`// ${f.shown}\n${f.theirs}\n`)
+  if (options.view === true && chosen.length > SHOWN) {
+    log(`… and ${chosen.length - SHOWN} more files.\n`)
+  }
+}
+
+function showDiffs({ files, options, manifest, log }) {
+  const chosen = pick(files, options.diff).filter(f => f.status !== 'unchanged')
+  const shown = options.diff === true ? chosen.slice(0, SHOWN) : chosen
+  for (const f of shown) log(unifiedDiff(f.shown, f.yours ?? '', f.theirs, manifest.version))
+  if (shown.length < chosen.length) {
+    log(`… and ${chosen.length - SHOWN} more changed files. Name one: --diff <file>.\n`)
+  }
+  if (chosen.length === 0) log('No changes.\n')
+}
+
+function showPlan({ manifest, items, files, record, specs, log }) {
+  const line = (status, shown) => log(`  ${status.padEnd(9)}  ${shown}\n`)
+  log(`${manifest.command} ${manifest.version}: add ${items.join(', ')}\n\n`)
+  for (const f of files) line(f.status, f.shown)
+  if (!record.exists) line('create', manifest.config)
+  log(specs.length ? `\nWould install: ${specs.join(' ')}\n` : '\nNo npm packages to install.\n')
+}
+
+/** Whether add can write a file: it asks before it overwrites a copy that was edited. */
+async function canWrite(f, options, { isTTY, confirm }) {
+  if (f.status !== 'overwrite' || options.overwrite) return true
+  if (!isTTY || options.yes) return false
+  return confirm(`${f.shown} already exists and differs. Overwrite it?`)
+}
+
+/** Writes the files that are new or changed. Gives the files that it wrote, and those it kept. */
+async function writeFiles({ files, options }, context) {
   const written = []
   const skipped = []
   for (const f of files) {
     if (f.status === 'unchanged') continue
-    if (f.status === 'overwrite' && !options.overwrite) {
-      const yes =
-        isTTY &&
-        !options.yes &&
-        (await confirm(`${f.shown} already exists and differs. Overwrite it?`))
-      if (!yes) {
-        skipped.push(f)
-        continue
-      }
-    }
-    mkdirSync(dirname(f.target), { recursive: true })
-    writeFileSync(f.target, f.theirs)
-    written.push(f)
+    if (await canWrite(f, options, context)) {
+      mkdirSync(dirname(f.target), { recursive: true })
+      writeFileSync(f.target, f.theirs)
+      written.push(f)
+    } else skipped.push(f)
   }
-  // A skipped file keeps its old record, so it still counts as edited next time.
-  const record = { ...recorded }
-  for (const f of files)
-    if (f.status === 'unchanged' || written.includes(f)) record[f.file] = hash(f.theirs)
-  const sorted = Object.fromEntries(Object.entries(record).sort(([a], [b]) => a.localeCompare(b)))
-  writeFileSync(configFile, `${JSON.stringify({ path, files: sorted }, null, 2)}\n`)
+  return { written, skipped }
+}
 
+/** Writes the record. A skipped file keeps its old one, so it still counts as edited next time. */
+function writeRecord({ files, path, record }, skipped) {
+  const hashes = { ...record.files }
+  for (const f of files) if (!skipped.includes(f)) hashes[f.file] = hash(f.theirs)
+  const sorted = Object.fromEntries(Object.entries(hashes).sort(([a], [b]) => a.localeCompare(b)))
+  writeFileSync(record.file, `${JSON.stringify({ path, files: sorted }, null, 2)}\n`)
+}
+
+function reportFiles(written, skipped, log) {
   for (const f of written) log(`${f.status === 'create' ? 'Created' : 'Updated'} ${f.shown}\n`)
   if (skipped.length) {
-    log(
-      `\nSkipped ${skipped.length} changed file${skipped.length === 1 ? '' : 's'} (yours are kept):\n`,
-    )
+    const count = `${skipped.length} changed file${skipped.length === 1 ? '' : 's'}`
+    log(`\nSkipped ${count} (yours are kept):\n`)
     for (const f of skipped) log(`  ${f.shown}\n`)
     log('Compare with --diff <file>, then take this version with --overwrite.\n')
-  }
-  if (written.length === 0 && skipped.length === 0) log('Everything is up to date.\n')
+  } else if (written.length === 0) log('Everything is up to date.\n')
+}
 
-  if (specs.length) {
-    const pm = packageManager(cwd)
-    log(`\nInstalling ${specs.join(' ')} with ${pm}…\n`)
-    install(pm, specs, cwd)
-  }
-  for (const note of manifest.notes ?? []) {
-    if (note.unless !== undefined && declared[note.unless]) continue
-    if (note.items !== undefined && !note.items.some(name => wanted.has(name))) continue
-    log(`\n${note.text}\n`)
-  }
+/** The notes of the registry for these items, and the note on TypeScript. */
+function showNotes({ manifest, items, files, declared, log }) {
+  const applies = ({ unless, items: only }) =>
+    !(unless !== undefined && declared[unless]) &&
+    (only === undefined || only.some(name => items.includes(name)))
+  for (const note of manifest.notes ?? []) if (applies(note)) log(`\n${note.text}\n`)
   if (!declared.typescript && files.some(f => TYPESCRIPT.test(f.file))) {
     log(
       '\nThe copies are TypeScript. Your app needs TypeScript to build them. An Ember app also ' +
         'needs @babel/plugin-transform-typescript in its Babel config.\n',
     )
   }
+}
+
+/** Copies the files, installs the packages, and says what it did. */
+async function copyFiles(plan, context) {
+  const { cwd, specs, log } = plan
+  const { written, skipped } = await writeFiles(plan, context)
+  writeRecord(plan, skipped)
+  reportFiles(written, skipped, log)
+  if (specs.length) {
+    const { install } = context
+    const pm = packageManager(cwd)
+    log(`\nInstalling ${specs.join(' ')} with ${pm}…\n`)
+    install(pm, specs, cwd)
+  }
+  showNotes(plan)
+}
+
+async function add(options, context) {
+  const plan = planOf(options, context)
+  if (options.view) showFiles(plan)
+  else if (options.diff) showDiffs(plan)
+  else if (options.dryRun) showPlan(plan)
+  else await copyFiles(plan, context)
   return 0
+}
+
+/** The options of `add` and `list`. An error in them shows the usage. */
+function readOptions(argv, help) {
+  try {
+    return parse(argv)
+  } catch (error) {
+    throw new Refusal(`${error.message}\n\n${help}`)
+  }
+}
+
+/** Runs one command with its options, and resolves to the exit code. */
+async function runCommand(command, options, context) {
+  const { manifest, help, stdout } = context
+  if (!command || options.help) {
+    stdout(help)
+    return command ? 0 : 1
+  }
+  if (command === 'add') return add(options, context)
+  if (command !== 'list') throw new Refusal(`Unknown command "${command}".\n\n${help}`)
+  stdout(`${Object.keys(manifest.items).join('\n')}\n`)
+  return 0
+}
+
+/** Shows the usage or the version, or runs the command. Resolves to the exit code. */
+async function start(command, rest, context) {
+  const { manifest, help, stdout } = context
+  if (['--help', '-h', 'help'].includes(command)) stdout(help)
+  else if (['--version', '-v'].includes(command)) stdout(`${manifest.version}\n`)
+  else return runCommand(command, readOptions(rest, help), context)
+  return 0
+}
+
+/** The terminal: from `io`, or of this process. */
+function terminalOf({
+  isTTY = Boolean(process.stdin.isTTY && process.stdout.isTTY),
+  stdout = text => process.stdout.write(text),
+  stderr = text => process.stderr.write(text),
+}) {
+  return { isTTY, stdout, stderr }
+}
+
+/**
+ * Runs the CLI. Everything it touches outside the app's folder comes in through `io`, so the
+ * tests can drive it: where the registry is, the terminal, the prompt and the installer.
+ * Resolves to the exit code.
+ */
+export async function run(argv, io = {}) {
+  const { registryDir = REGISTRY, confirm = defaultConfirm, install = defaultInstall } = io
+  const { isTTY, stdout, stderr } = terminalOf(io)
+  const [command, ...rest] = argv
+  const manifest = readManifest(registryDir)
+  const help = usage(manifest)
+  try {
+    const context = { manifest, help, registryDir, cwd: io.cwd, isTTY, stdout, confirm, install }
+    return await start(command, rest, context)
+  } catch (error) {
+    if (!(error instanceof Refusal)) throw error
+    stderr(error.message)
+    return 1
+  }
 }
