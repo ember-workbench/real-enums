@@ -46,25 +46,38 @@ const FLAGS = {
 }
 const VALUES = { '-c': 'cwd', '--cwd': 'cwd', '-p': 'path', '--path': 'path' }
 
+const PREVIEWS = { '--diff': 'diff', '--view': 'view' }
+
+/** The value of a flag: the next argument, which it takes from `rest`. */
+function valueOf(flag, rest) {
+  if (rest[0] === undefined) throw new Error(`${flag} needs a value`)
+  return rest.shift()
+}
+
 /**
- * shadcn's flags. `--diff` and `--view` take an optional path: the next argument, when it is a
- * file name (it has a dot, which no item name has).
+ * The optional path of `--diff` and `--view`: the next argument, when it is a file name (it has a
+ * dot, which no item name has), else true.
  */
+function optionalFile(rest) {
+  const next = rest[0]
+  const isFile = next !== undefined && next.includes('.') && !next.startsWith('-')
+  return isFile ? rest.shift() : true
+}
+
+/** Reads one argument into `options`, and takes the value of a flag from `rest`. */
+function readArgument(options, arg, rest) {
+  if (Object.hasOwn(FLAGS, arg)) options[FLAGS[arg]] = true
+  else if (Object.hasOwn(VALUES, arg)) options[VALUES[arg]] = valueOf(arg, rest)
+  else if (Object.hasOwn(PREVIEWS, arg)) options[PREVIEWS[arg]] = optionalFile(rest)
+  else if (arg.startsWith('-')) throw new Error(`Unknown option ${arg}`)
+  else options.names.push(arg)
+}
+
+/** The options of a command line, with shadcn's flags. */
 function parse(argv) {
   const options = { names: [] }
-  for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i]
-    if (Object.hasOwn(FLAGS, arg)) options[FLAGS[arg]] = true
-    else if (Object.hasOwn(VALUES, arg)) {
-      if (argv[i + 1] === undefined) throw new Error(`${arg} needs a value`)
-      options[VALUES[arg]] = argv[++i]
-    } else if (arg === '--diff' || arg === '--view') {
-      const next = argv[i + 1]
-      options[arg.slice(2)] =
-        next !== undefined && next.includes('.') && !next.startsWith('-') ? argv[++i] : true
-    } else if (arg.startsWith('-')) throw new Error(`Unknown option ${arg}`)
-    else options.names.push(arg)
-  }
+  const rest = [...argv]
+  while (rest.length > 0) readArgument(options, rest.shift(), rest)
   return options
 }
 
@@ -208,49 +221,69 @@ const hash = text => createHash('sha256').update(normalize(text)).digest('hex')
 
 const TYPESCRIPT = /\.(?:[cm]?ts|tsx|gts)$/
 
+/** The lines of a normalized text. */
+const linesOf = text => normalize(text).split('\n').slice(0, -1)
+
+/** The length of the longest common subsequence of a[i…] and b[j…], for each i and j. */
+function commonLengths(a, b) {
+  const lcs = Array.from({ length: a.length + 1 }, () => new Uint32Array(b.length + 1))
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--)
+      lcs[i][j] = a[i] === b[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1])
+  return lcs
+}
+
+/** Every line of a and b as [' ' | '-' | '+', text, line in a, line in b]. */
+function editsOf(a, b) {
+  const lcs = commonLengths(a, b)
+  const isRemoval = (i, j) => i < a.length && (j === b.length || lcs[i + 1][j] >= lcs[i][j + 1])
+  const edits = []
+  let i = 0
+  let j = 0
+  while (i < a.length || j < b.length) {
+    if (a[i] === b[j]) edits.push([' ', a[i], i++, j++])
+    // Removals before additions, as diff(1) prints them.
+    else if (isRemoval(i, j)) edits.push(['-', a[i], i++, j])
+    else edits.push(['+', b[j], i, j++])
+  }
+  return edits
+}
+
+/** The edits in groups: each change with three lines of context, and near changes together. */
+function hunksOf(edits) {
+  const context = 3
+  const changed = edits.flatMap(([op], k) => (op === ' ' ? [] : [k]))
+  const hunks = []
+  for (let k = 0; k < changed.length;) {
+    const start = Math.max(0, changed[k] - context)
+    let end = changed[k]
+    while (k < changed.length && changed[k] <= end + 2 * context) end = changed[k++]
+    hunks.push(edits.slice(start, end + context + 1))
+  }
+  return hunks
+}
+
+/** A hunk as diff(1) writes it. */
+function hunkText(hunk) {
+  const [[, , aIndex, bIndex]] = hunk
+  const aCount = hunk.filter(([op]) => op !== '+').length
+  const bCount = hunk.filter(([op]) => op !== '-').length
+  // An empty side starts at the line before it (`-0,0` for a new file).
+  const aStart = aIndex + (aCount ? 1 : 0)
+  const bStart = bIndex + (bCount ? 1 : 0)
+  const lines = hunk.map(([op, text]) => `${op}${text}\n`).join('')
+  return `@@ -${aStart},${aCount} +${bStart},${bCount} @@\n${lines}`
+}
+
 /**
  * A unified diff of `yours` against `theirs`, with three lines of context, or '' when they are
  * the same. A plain LCS over lines: source files are a few hundred lines at most.
  */
 export function unifiedDiff(name, yours, theirs, label = 'new') {
   if (normalize(yours) === normalize(theirs)) return ''
-  const a = yours === '' ? [] : normalize(yours).split('\n').slice(0, -1)
-  const b = normalize(theirs).split('\n').slice(0, -1)
-  const lcs = Array.from({ length: a.length + 1 }, () => new Uint32Array(b.length + 1))
-  for (let i = a.length - 1; i >= 0; i--)
-    for (let j = b.length - 1; j >= 0; j--)
-      lcs[i][j] = a[i] === b[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1])
-
-  // Every line as [' ' | '-' | '+', text, line in a, line in b].
-  const lines = []
-  let i = 0
-  let j = 0
-  while (i < a.length || j < b.length) {
-    if (i < a.length && j < b.length && a[i] === b[j]) lines.push([' ', a[i], i++, j++])
-    // Removals before additions, as diff(1) prints them.
-    else if (i < a.length && (j === b.length || lcs[i + 1][j] >= lcs[i][j + 1]))
-      lines.push(['-', a[i], i++, j])
-    else lines.push(['+', b[j], i, j++])
-  }
-
-  const context = 3
-  const changed = lines.flatMap(([op], k) => (op === ' ' ? [] : [k]))
-  let out = `--- ${name} (yours)\n+++ ${name} (${label})\n`
-  for (let k = 0; k < changed.length;) {
-    const start = Math.max(0, changed[k] - context)
-    let end = changed[k]
-    while (k < changed.length && changed[k] <= end + 2 * context) end = changed[k++]
-    end = Math.min(lines.length - 1, end + context)
-    const hunk = lines.slice(start, end + 1)
-    const aCount = hunk.filter(([op]) => op !== '+').length
-    const bCount = hunk.filter(([op]) => op !== '-').length
-    // An empty side starts at the line before it (`-0,0` for a new file), as diff(1) writes it.
-    const aStart = hunk[0][2] + (aCount ? 1 : 0)
-    const bStart = hunk[0][3] + (bCount ? 1 : 0)
-    out += `@@ -${aStart},${aCount} +${bStart},${bCount} @@\n`
-    out += hunk.map(([op, text]) => `${op}${text}\n`).join('')
-  }
-  return out
+  const edits = editsOf(yours === '' ? [] : linesOf(yours), linesOf(theirs))
+  const hunks = hunksOf(edits).map(hunkText).join('')
+  return `--- ${name} (yours)\n+++ ${name} (${label})\n${hunks}`
 }
 
 /** The registry's manifest, or an error that says how to build it. */
