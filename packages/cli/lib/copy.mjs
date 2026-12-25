@@ -4,13 +4,14 @@
 // says what each item is, and names the command, the record file and the default folder.
 //
 // This file is the same in each Ember Workbench library. Change the copy in each repo together.
-import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline/promises'
 import { basename, dirname, isAbsolute, join, posix, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { installPackages, packageManager, specsToInstall } from './install.mjs'
+
+export { installCommand } from './install.mjs'
 
 const REGISTRY = join(dirname(fileURLToPath(import.meta.url)), '../registry')
 const SHOWN = 5 // --diff and --view without a path show this many files, as shadcn's do
@@ -94,114 +95,6 @@ function distance(a, b) {
     }
   }
   return row[b.length]
-}
-
-/**
- * The version of `^1.2.3`, `~1.2.3` or `1.2.3-beta.1`, as the parts that semver compares in order:
- * [1, 2, 3, 'beta', '1']. A release ends in `~`, which is after the text of each prerelease.
- * Undefined for a range with no order: `workspace:`, `file:`, a tag, or a snapshot (0.0.0-<tag>).
- */
-function versionParts(range) {
-  const match = range.match(/^[\^~]?(?!0\.0\.0-)(\d+)\.(\d+)\.(\d+)(?:-([\da-z.-]+))?$/i)
-  if (!match) return undefined
-  const [, major, minor, patch, prerelease = '~'] = match
-  return [...[major, minor, patch].map(Number), ...prerelease.split('.')]
-}
-
-/** Semver's order of two parts that differ: a number is before text, and is compared by value. */
-function partBefore(a, b) {
-  const [aIsNumber, bIsNumber] = [a, b].map(part => /^\d+$/.test(part))
-  if (aIsNumber && bIsNumber) return Number(a) < Number(b)
-  return aIsNumber === bIsNumber ? a < b : aIsNumber
-}
-
-/** Whether version `a` is before `b`. */
-function older(a, b) {
-  const at = a.findIndex((part, i) => part !== b[i])
-  if (at === -1) return a.length < b.length
-  return at < b.length && partBefore(a[at], b[at])
-}
-
-/** The lockfiles, in the order that a folder with two of them is read, and their package manager. */
-const LOCKFILES = [
-  ['pnpm-lock.yaml', 'pnpm'],
-  ['yarn.lock', 'yarn'],
-  ['bun.lock', 'bun'],
-  ['bun.lockb', 'bun'],
-  ['package-lock.json', 'npm'],
-  ['npm-shrinkwrap.json', 'npm'],
-]
-const PACKAGE_MANAGERS = ['pnpm', 'yarn', 'bun', 'npm']
-
-/** The home folder, or null for a user that has none. */
-function homeFolder() {
-  try {
-    return realpathSync(homedir())
-  } catch {
-    return null
-  }
-}
-
-/**
- * The folders that can name the package manager: the app's folder, then each folder above it up to
- * the root of the Git repo. With no Git repo below the home folder, only the app's folder: a
- * lockfile higher up is not the app's.
- */
-function foldersToRepoRoot(cwd) {
-  const home = homeFolder()
-  const folders = []
-  for (let dir = realpathSync(cwd); dir !== home; dir = dirname(dir)) {
-    folders.push(dir)
-    if (existsSync(join(dir, '.git'))) return folders
-    if (dirname(dir) === dir) break
-  }
-  return [cwd]
-}
-
-/** `packageManager` of the package.json in a folder, or '' when there is none that is valid. */
-function packageManagerField(folder) {
-  try {
-    return String(JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')).packageManager)
-  } catch {
-    return ''
-  }
-}
-
-/** The package manager that a folder names: with its lockfile, else in its package.json. */
-function packageManagerOf(folder) {
-  const lockfile = LOCKFILES.find(([file]) => existsSync(join(folder, file)))
-  if (lockfile) return lockfile[1]
-  const field = packageManagerField(folder)
-  return PACKAGE_MANAGERS.find(name => field.startsWith(`${name}@`))
-}
-
-/** The package manager of the app: the nearest one that a folder of its repo names, else npm. */
-function packageManager(cwd) {
-  for (const folder of foldersToRepoRoot(cwd)) {
-    const name = packageManagerOf(folder)
-    if (name) return name
-  }
-  return 'npm'
-}
-
-/**
- * How to run the install. Windows needs a shell to run `pnpm.cmd` and the like, and cmd.exe
- * treats a bare `^` as an escape, so `lucide@^0.474.0` would install exactly 0.474.0: quoted,
- * it stays a range.
- */
-export function installCommand(pm, specs, platform = process.platform) {
-  const windows = platform === 'win32'
-  return {
-    command: pm,
-    args: [pm === 'npm' ? 'install' : 'add', ...(windows ? specs.map(spec => `"${spec}"`) : specs)],
-    shell: windows,
-  }
-}
-
-function defaultInstall(pm, specs, cwd) {
-  const { command, args, shell } = installCommand(pm, specs)
-  const result = spawnSync(command, args, { cwd, stdio: 'inherit', shell })
-  if (result.status !== 0) throw new Error(`${pm} could not install ${specs.join(' ')}`)
 }
 
 async function defaultConfirm(question) {
@@ -406,23 +299,6 @@ function declaredPackages(cwd) {
   return { ...app.devDependencies, ...app.dependencies }
 }
 
-/** The npm packages: the missing ones, and a package of this repo when the app's range is older. */
-function specsToInstall(items, declared, manifest) {
-  const workspace = new Set(manifest.workspace ?? [])
-  const isNeeded = name => {
-    const have = declared[name]
-    if (have === undefined) return true
-    const ours = versionParts(manifest.dependencies[name])
-    const theirs = versionParts(have)
-    return workspace.has(name) && ours && theirs && older(theirs, ours)
-  }
-  const needed = new Set(items.flatMap(name => manifest.items[name].dependencies))
-  return [...needed]
-    .sort()
-    .filter(isNeeded)
-    .map(name => `${name}@${manifest.dependencies[name]}`)
-}
-
 /** A path picks one file, by its path or its name, as shadcn's `--diff button.tsx` does. */
 function pick(files, arg) {
   if (arg === true) return files
@@ -608,7 +484,7 @@ function terminalOf({
  * Resolves to the exit code.
  */
 export async function run(argv, io = {}) {
-  const { registryDir = REGISTRY, confirm = defaultConfirm, install = defaultInstall } = io
+  const { registryDir = REGISTRY, confirm = defaultConfirm, install = installPackages } = io
   const { isTTY, stdout, stderr } = terminalOf(io)
   const [command, ...rest] = argv
   const manifest = readManifest(registryDir)
