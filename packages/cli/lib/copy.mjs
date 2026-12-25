@@ -83,16 +83,30 @@ function distance(a, b) {
   return row[b.length]
 }
 
-/** `^1.2.3`, `~1.2.3` or `1.2.3` → [1, 2, 3]; anything else (workspace:, file:, a tag) → null. */
-const baseVersion = range =>
-  range
-    .match(/^[\^~]?(\d+)\.(\d+)\.(\d+)$/)
-    ?.slice(1)
-    .map(Number)
+/**
+ * The version of `^1.2.3`, `~1.2.3` or `1.2.3-beta.1`, as the parts that semver compares in order:
+ * [1, 2, 3, 'beta', '1']. A release ends in `~`, which is after the text of each prerelease.
+ * Undefined for a range with no order: `workspace:`, `file:`, a tag, or a snapshot (0.0.0-<tag>).
+ */
+function versionParts(range) {
+  const match = range.match(/^[\^~]?(?!0\.0\.0-)(\d+)\.(\d+)\.(\d+)(?:-([\da-z.-]+))?$/i)
+  if (!match) return undefined
+  const [, major, minor, patch, prerelease = '~'] = match
+  return [...[major, minor, patch].map(Number), ...prerelease.split('.')]
+}
 
-const older = (a, b) => {
-  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] < b[i]
-  return false
+/** Semver's order of two parts that differ: a number is before text, and is compared by value. */
+function partBefore(a, b) {
+  const [aIsNumber, bIsNumber] = [a, b].map(part => /^\d+$/.test(part))
+  if (aIsNumber && bIsNumber) return Number(a) < Number(b)
+  return aIsNumber === bIsNumber ? a < b : aIsNumber
+}
+
+/** Whether version `a` is before `b`. */
+function older(a, b) {
+  const at = a.findIndex((part, i) => part !== b[i])
+  if (at === -1) return a.length < b.length
+  return at < b.length && partBefore(a[at], b[at])
 }
 
 /** The lockfiles, in the order that a folder with two of them is read, and their package manager. */
@@ -390,8 +404,8 @@ export async function run(argv, io = {}) {
     const range = manifest.dependencies[name]
     const have = declared[name]
     if (have === undefined) return [`${name}@${range}`]
-    const ours = baseVersion(range)
-    const theirs = baseVersion(have)
+    const ours = versionParts(range)
+    const theirs = versionParts(have)
     return workspace.has(name) && ours && theirs && older(theirs, ours) ? [`${name}@${range}`] : []
   })
 

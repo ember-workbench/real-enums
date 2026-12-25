@@ -421,6 +421,45 @@ test('add updates a package of the repo when the app has an older range, and no 
   assert.deepEqual((await cli(outDir, current, ['add', 'card'])).installs, [])
 })
 
+/** What `add card` installs of @kit/core when the app has `have` and this version needs `need`. */
+async function updateOf(have, need) {
+  const core = { name: '@kit/core', version: need }
+  const { outDir } = registry({ ...REPO, 'packages/core/package.json': core })
+  const cwd = app({ '@kit/core': have, lucide: '^0.474.0' })
+  const { installs } = await cli(outDir, cwd, ['add', 'card'])
+  return installs.flatMap(({ specs }) => specs)
+}
+
+test('add updates a package of the repo from a prerelease, in the order of semver', async () => {
+  // From the oldest to the newest.
+  const versions = [
+    '1.9.9',
+    '2.0.0-alpha',
+    '2.0.0-alpha.1',
+    '2.0.0-beta',
+    '2.0.0-beta.2',
+    '2.0.0-beta.10',
+    '2.0.0-beta.x',
+    '2.0.0-rc.1',
+    '2.0.0',
+    '2.3.0',
+  ]
+  for (const [i, have] of versions.entries()) {
+    for (const [j, need] of versions.entries()) {
+      const expected = i < j ? [`@kit/core@^${need}`] : []
+      assert.deepEqual(await updateOf(`^${have}`, need), expected, `${have} to ${need}`)
+    }
+  }
+})
+
+test('add does not update a range that has no order', async () => {
+  // A snapshot release (0.0.0-<tag>) is not older than a release: the user pinned it.
+  for (const have of ['workspace:*', 'latest', '^2', '>=1.0.0', '1.0.0+build', '0.0.0-next-2026']) {
+    assert.deepEqual(await updateOf(have, '2.3.0'), [], have)
+  }
+  assert.deepEqual(await updateOf('0.0.0', '2.3.0'), ['@kit/core@^2.3.0'])
+})
+
 test('a second add changes nothing, and an untouched old copy is updated', async () => {
   const { outDir } = registry()
   const cwd = app({ lucide: '^0.474.0', typescript: '^5.0.0', '@ember-joinery/ember': '^2.0.0' })
