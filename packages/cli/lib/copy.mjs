@@ -6,7 +6,7 @@
 // This file is the same in each Ember Workbench library. Change the copy in each repo together.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { createInterface } from 'node:readline/promises'
 import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'node:path'
@@ -326,6 +326,10 @@ export async function run(argv, io = {}) {
   ;(options.all ? names : options.names).forEach(visit)
   const items = [...wanted]
 
+  if (!statSync(cwd, { throwIfNoEntry: false })?.isDirectory()) {
+    stderr(`${cwd} is not a folder. Give the folder of the app with --cwd.\n`)
+    return 1
+  }
   const configFile = join(cwd, manifest.config)
   const config = existsSync(configFile) ? JSON.parse(readFileSync(configFile, 'utf8')) : null
   if (config && options.path && posix.normalize(options.path) !== posix.normalize(config.path)) {

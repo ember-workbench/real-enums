@@ -492,6 +492,22 @@ test('--dry-run, --diff and --view write nothing', async () => {
   assert.equal(unknown.code, 1)
 })
 
+test('add stops when --cwd is not a folder, and writes nothing', async () => {
+  const { outDir } = registry()
+  const cwd = app()
+  for (const name of ['nope', 'package.json', 'package.json/nope']) {
+    for (const flags of [[], ['--dry-run'], ['--view']]) {
+      const { code, output } = await cli(outDir, cwd, ['add', 'icon', '--cwd', name, ...flags])
+      assert.equal(code, 1)
+      assert.equal(
+        output,
+        `${join(cwd, name)} is not a folder. Give the folder of the app with --cwd.\n`,
+      )
+    }
+  }
+  assert.ok(!existsSync(join(cwd, 'nope')))
+})
+
 test('--path sets the folder, and the record keeps it', async () => {
   const { outDir } = registry()
   const cwd = app()
