@@ -45,7 +45,12 @@ jobs:
       - name: Use the latest release's sources
         run: |
           tag=$(git describe --tags --abbrev=0 --match 'v*')
-          git checkout "$tag" -- ':(glob)packages/*/src/**'
+          # Remove src first: a file that is new since the release does not match the old files.
+          for src in packages/*/src; do
+            git cat-file -e "$tag:$src" 2>/dev/null || continue
+            rm -rf "$src"
+            git checkout "$tag" -- "$src"
+          done
           # "Defined in" links point at the release's lines (packages mode only reads
           # gitRevision from packageOptions). CI gates the docs on main; this renders what
           # shipped, so a warning doesn't block a deploy.
