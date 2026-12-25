@@ -1,0 +1,11 @@
+{
+  "livery": {
+    "name": "Real Enums",
+    "logo": "docs/site/logo.svg",
+    "accent": "#0d9488",
+    "accentDark": "#2dd4bf"
+  },
+  "tracker": {
+    "pagesUrl": "https://joegaudet.com/real-enums"
+  }
+}

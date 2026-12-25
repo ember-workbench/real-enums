@@ -3,12 +3,17 @@ name: pages
 # Publishes docs/site to GitHub Pages, with the API reference built into api/. The reference is
 # built from the latest release's sources, not main's, so it never shows unreleased API:
 # release.yml dispatches this after publishing, and a site-only push to main keeps it at that
-# release.
+# release. The skillsaw knowledge base (the ADRs) goes in docs/ as one bundle.
 on:
   push:
     branches: [main]
     paths:
       - 'docs/site/**'
+      - 'docs/adr/**'
+      - 'docs/prd/**'
+      - 'docs/index.html'
+      - 'docs/tree.json'
+      - '.skillsaw/config.json'
       - 'docs/api.css'
       - 'typedoc.json'
       - 'scripts/typedoc-site.mjs'
@@ -61,6 +66,7 @@ jobs:
       - run: |
           cp -R docs/site _site
           cp -R docs/api _site/api
+          npx -y @skillsaw/cli@0.6 publish tree --assets files --out _site/docs
       - uses: actions/upload-pages-artifact@v5
 
   deploy:

@@ -1,0 +1,15 @@
+{
+  "issues": {},
+  "items": {},
+  "pages": {
+    "adr/0001-workbench-enum-layer": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0001-workbench-enum-layer/index.html",
+      "title": "Real Enums is the enum layer of every Ember package of the Workbench",
+      "tracker": null
+    }
+  },
+  "tracker": null,
+  "version": 1
+}
