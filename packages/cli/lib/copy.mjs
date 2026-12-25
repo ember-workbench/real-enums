@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { createInterface } from 'node:readline/promises'
-import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'node:path'
+import { basename, dirname, isAbsolute, join, posix, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REGISTRY = join(dirname(fileURLToPath(import.meta.url)), '../registry')
@@ -250,6 +250,9 @@ function readManifest(registryDir) {
   return JSON.parse(readFileSync(file, 'utf8'))
 }
 
+/** Whether a relative path leaves its folder. `..foo` is the name of a folder, so it does not. */
+const isOutside = path => path === '..' || path.startsWith(`..${sep}`)
+
 /** The JSON of a file of the app. The error names the file, because the user can correct it. */
 function readJson(file) {
   const text = readFileSync(file, 'utf8')
@@ -356,7 +359,7 @@ export async function run(argv, io = {}) {
   }
   const path = options.path ?? kept ?? manifest.path
   const recorded = config?.files ?? {}
-  if (isAbsolute(path) || relative(cwd, resolve(cwd, path)).startsWith('..')) {
+  if (isAbsolute(path) || isOutside(relative(cwd, resolve(cwd, path)))) {
     stderr(`The copies' path must be inside the app, relative to it: "${path}" isn't.\n`)
     return 1
   }

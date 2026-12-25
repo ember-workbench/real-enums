@@ -557,6 +557,23 @@ test('the message of a JSON file that is not valid names the file', async () => 
   }
 })
 
+test('--path takes a folder of the app that starts with two dots, and no folder outside', async () => {
+  const { outDir } = registry()
+  const inside = app()
+  assert.equal((await cli(outDir, inside, ['add', 'icon', '--path', '..foo'])).code, 0)
+  assert.ok(existsSync(join(inside, '..foo/components/icon.gts')))
+  const cwd = app()
+  for (const path of ['..', '../x', 'a/../..', '..foo/../../x', join(cwd, 'x')]) {
+    const { code, output } = await cli(outDir, cwd, ['add', 'icon', '--path', path])
+    assert.equal(code, 1, path)
+    assert.equal(
+      output,
+      `The copies' path must be inside the app, relative to it: "${path}" isn't.\n`,
+    )
+  }
+  assert.ok(!existsSync(join(cwd, 'kit.json')))
+})
+
 test('list, --version, help and the errors', async () => {
   const { outDir } = registry()
   const cwd = app()
