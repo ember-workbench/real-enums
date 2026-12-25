@@ -259,7 +259,7 @@ function readRecord(cwd, manifest) {
 
 /** Stops when --path is not the folder that the record has. */
 function checkMove(path, kept, manifest) {
-  if (kept !== undefined && path && posix.normalize(path) !== posix.normalize(kept)) {
+  if (kept !== undefined && path !== undefined && posix.normalize(path) !== posix.normalize(kept)) {
     throw new Refusal(
       `${manifest.config} keeps the copies in ${kept}. To move them, move the files and edit its "path".\n`,
     )

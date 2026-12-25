@@ -64,7 +64,7 @@ const PACKAGE_MANAGERS = ['pnpm', 'yarn', 'bun', 'npm']
 /** The home folder, or null for a user that has none. */
 function homeFolder() {
   try {
-    return realpathSync(homedir())
+    return realpathSync.native(homedir())
   } catch {
     return null
   }
@@ -78,7 +78,7 @@ function homeFolder() {
 function foldersToRepoRoot(cwd) {
   const home = homeFolder()
   const folders = []
-  for (let dir = realpathSync(cwd); dir !== home; dir = dirname(dir)) {
+  for (let dir = realpathSync.native(cwd); dir !== home; dir = dirname(dir)) {
     folders.push(dir)
     if (existsSync(join(dir, '.git'))) return folders
     if (dirname(dir) === dir) break

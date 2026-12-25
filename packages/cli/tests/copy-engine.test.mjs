@@ -781,6 +781,39 @@ test('add keeps an edited copy unless the user says yes or passes --overwrite', 
   assert.equal(readFileSync(target, 'utf8'), REPO['packages/ember/src/components/icon.gts'])
 })
 
+test('add asks only when the input and the output are both a terminal', async t => {
+  const { outDir } = registry()
+  for (const stream of [process.stdin, process.stdout]) {
+    const before = Object.getOwnPropertyDescriptor(stream, 'isTTY')
+    t.after(() => (before ? Object.defineProperty(stream, 'isTTY', before) : delete stream.isTTY))
+  }
+  for (const [input, output] of [
+    [true, true],
+    [true, undefined],
+    [undefined, true],
+    [undefined, undefined],
+  ]) {
+    const cwd = app({ lucide: '^0.474.0' })
+    await cli(outDir, cwd, ['add', 'icon'])
+    const target = join(cwd, 'app/kit/components/icon.gts')
+    writeFileSync(target, 'mine\n')
+    Object.defineProperty(process.stdin, 'isTTY', { value: input, configurable: true })
+    Object.defineProperty(process.stdout, 'isTTY', { value: output, configurable: true })
+    let questions = 0
+    await run(['add', 'icon'], {
+      cwd,
+      registryDir: outDir,
+      stdout: () => {},
+      stderr: () => {},
+      confirm: async () => (questions++, true),
+    })
+    const both = Boolean(input && output)
+    assert.equal(questions, both ? 1 : 0, `stdin ${input}, stdout ${output}`)
+    const theirs = REPO['packages/ember/src/components/icon.gts']
+    assert.equal(readFileSync(target, 'utf8'), both ? theirs : 'mine\n')
+  }
+})
+
 test('--dry-run, --diff and --view write nothing', async () => {
   const { outDir } = registry()
   const cwd = app()
@@ -830,9 +863,12 @@ test('--path sets the folder, and the record keeps it', async () => {
   const cwd = app()
   await cli(outDir, cwd, ['add', 'icon', '--path', 'app/ui'])
   assert.ok(existsSync(join(cwd, 'app/ui/components/icon.gts')))
-  const moved = await cli(outDir, cwd, ['add', 'icon', '--path', 'app/other'])
-  assert.equal(moved.code, 1)
-  assert.match(moved.output, /kit\.json keeps the copies in app\/ui/)
+  for (const other of ['app/other', '']) {
+    const moved = await cli(outDir, cwd, ['add', 'icon', '--path', other])
+    assert.equal(moved.code, 1, `--path '${other}'`)
+    assert.match(moved.output, /kit\.json keeps the copies in app\/ui/)
+  }
+  assert.ok(!existsSync(join(cwd, 'components')))
   const outside = await cli(outDir, app(), ['add', 'icon', '--path', '../x'])
   assert.equal(outside.code, 1)
 })
