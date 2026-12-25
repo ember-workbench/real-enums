@@ -92,6 +92,26 @@ export const imports = source => {
   ]
 }
 
+/**
+ * The specifiers of the `@import` rules of a style sheet: `@import 'x'` and `@import url(x)`. A
+ * URL with a scheme or a host (`https://…`, `//…`) is not a file or a package, so it is not in
+ * the result. A relative URL with no `./` (`url(a.css)`) gets one, because in CSS it is relative.
+ */
+export const cssImports = source => {
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, '')
+  return [
+    ...code.matchAll(
+      /(?:^|[;{}\s])@import\s+(?:url\(\s*(['"]?)([^'")\s]+)\1\s*\)|(['"])([^'"]+)\3)/g,
+    ),
+  ].flatMap(match => {
+    const isUrl = match[2] !== undefined
+    const spec = match[2] ?? match[4]
+    if (/^[a-z][a-z\d+.-]*:/i.test(spec) || spec.startsWith('/')) return []
+    // `url(x)` is always a relative URL. A string can name a package, as bundlers read it.
+    return [isUrl && !spec.startsWith('.') ? `./${spec}` : spec]
+  })
+}
+
 /** The packages that come with an Ember app, or that only tests use. A copy does not install them. */
 const PROVIDED = new Set([
   'ember-source',
@@ -108,6 +128,7 @@ const PROVIDED = new Set([
 const EMBER_MODULE = /^@(?:ember|glimmer)\//
 
 const CODE = /\.(?:[cm]?[jt]sx?|g[jt]s)$/
+const STYLE = /\.css$/
 const TEST = /(?:\.test|\.spec|-test)\.[^/]+$/
 
 /** A glob as a regular expression: `**` is any number of folders, `*` is part of one name. */
@@ -309,8 +330,10 @@ export function buildRegistry({ configFile, config, root, outDir, version }) {
     const visit = file => {
       if (own.includes(copyPath(source, file))) return
       own.push(copyPath(source, file))
-      if (!CODE.test(file)) return
-      for (const spec of imports(readFileSync(join(source.srcDir, file), 'utf8'))) {
+      // A style sheet imports with `@import`: a bare specifier names a package to install.
+      const scan = CODE.test(file) ? imports : STYLE.test(file) ? cssImports : undefined
+      if (!scan) return
+      for (const spec of scan(readFileSync(join(source.srcDir, file), 'utf8'))) {
         if (spec.startsWith('.')) {
           const target = resolveImport(source, file, spec)
           const other = byEntry.get(copyPath(source, target))

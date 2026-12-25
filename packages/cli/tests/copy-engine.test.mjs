@@ -8,7 +8,13 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { buildRegistry, globPattern, imports, itemName } from '../lib/build-registry.mjs'
+import {
+  buildRegistry,
+  cssImports,
+  globPattern,
+  imports,
+  itemName,
+} from '../lib/build-registry.mjs'
 import { installCommand, run, unifiedDiff } from '../lib/copy.mjs'
 
 /** Writes each file of `tree` (path → text, or an object for JSON) under a new folder. */
@@ -99,6 +105,73 @@ test('imports finds static, side-effect, re-export and dynamic imports, and skip
     '/* import h from "./h" */',
   ].join('\n')
   assert.deepEqual(imports(source), ['./a', '../b.ts', './side.css', './d.js', 'e-pkg', './f.ts'])
+})
+
+test('cssImports finds each @import of a style sheet, and skips comments and URLs', () => {
+  const source = [
+    "@import '@fontsource-variable/inter/wght.css';",
+    '@import "./tokens.css" layer(base);',
+    "@import url('../theme.css');",
+    '@import url(fonts/mono.css) screen;',
+    "@import 'https://fonts.example/a.css';",
+    "@import url('//cdn.example/b.css');",
+    "/* @import 'commented.css'; */",
+    '.a { content: "@import \'no\'"; }',
+  ].join('\n')
+  assert.deepEqual(cssImports(source), [
+    '@fontsource-variable/inter/wght.css',
+    './tokens.css',
+    '../theme.css',
+    './fonts/mono.css',
+  ])
+})
+
+test('the registry installs the package of a bare @import of a style sheet', async () => {
+  const root = folder({
+    'pnpm-workspace.yaml': "packages:\n  - 'packages/*'\n",
+    'packages/ember/package.json': {
+      name: '@kit/ember',
+      version: '1.0.0',
+      dependencies: { '@fontsource-variable/inter': '^5.3.2' },
+    },
+    'packages/ember/src/components/badge.gts': "import '../badge.css'\n",
+    'packages/ember/src/badge.css':
+      "@import '@fontsource-variable/inter/wght.css';\n@import './badge-colors.css';\n",
+    'packages/ember/src/badge-colors.css': '.badge { color: red; }\n',
+    'packages/cli/copy.config.json': {
+      command: 'kit',
+      config: 'kit.json',
+      path: 'app/kit',
+      noun: 'component',
+      sources: [{ package: 'packages/ember', include: ['components/**/*.gts'] }],
+    },
+    'packages/cli/package.json': { name: '@kit/cli', version: '1.0.0' },
+  })
+  const outDir = join(root, 'registry')
+  const manifest = buildRegistry({
+    configFile: join(root, 'packages/cli/copy.config.json'),
+    outDir,
+  })
+  assert.deepEqual(manifest.items.badge, {
+    package: '@kit/ember',
+    files: ['components/badge.gts', 'badge.css', 'badge-colors.css'],
+    registryDependencies: [],
+    dependencies: ['@fontsource-variable/inter'],
+  })
+  assert.equal(manifest.dependencies['@fontsource-variable/inter'], '^5.3.2')
+  const cwd = folder({ 'package.json': { name: 'app' } })
+  const installs = []
+  const code = await run(['add', 'badge'], {
+    cwd,
+    registryDir: outDir,
+    isTTY: false,
+    stdout: () => {},
+    stderr: () => {},
+    install: (pm, specs) => installs.push({ pm, specs }),
+  })
+  assert.equal(code, 0)
+  assert.ok(installs[0].specs.includes('@fontsource-variable/inter@^5.3.2'))
+  assert.ok(existsSync(join(cwd, 'app/kit/badge-colors.css')))
 })
 
 test('globPattern matches ** across folders and * in one name', () => {
