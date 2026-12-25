@@ -250,6 +250,16 @@ function readManifest(registryDir) {
   return JSON.parse(readFileSync(file, 'utf8'))
 }
 
+/** The JSON of a file of the app. The error names the file, because the user can correct it. */
+function readJson(file) {
+  const text = readFileSync(file, 'utf8')
+  try {
+    return JSON.parse(text)
+  } catch (error) {
+    throw new SyntaxError(`${file} is not valid JSON: ${error.message}`, { cause: error })
+  }
+}
+
 /**
  * Runs the CLI. Everything it touches outside the app's folder comes in through `io`, so the
  * tests can drive it: where the registry is, the terminal, the prompt and the installer.
@@ -331,7 +341,7 @@ export async function run(argv, io = {}) {
     return 1
   }
   const configFile = join(cwd, manifest.config)
-  const config = existsSync(configFile) ? JSON.parse(readFileSync(configFile, 'utf8')) : null
+  const config = existsSync(configFile) ? readJson(configFile) : null
   // A record with no path, such as `{}`, does not say where the copies are.
   const kept = typeof config?.path === 'string' ? config.path : undefined
   if (
@@ -368,9 +378,8 @@ export async function run(argv, io = {}) {
   })
 
   // npm packages: the missing ones, and a package of this repo when the app's range is older.
-  const app = existsSync(join(cwd, 'package.json'))
-    ? JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8'))
-    : {}
+  const packageFile = join(cwd, 'package.json')
+  const app = existsSync(packageFile) ? readJson(packageFile) : {}
   const declared = { ...app.devDependencies, ...app.dependencies }
   const workspace = new Set(manifest.workspace ?? [])
   const needed = new Set(items.flatMap(name => manifest.items[name].dependencies))

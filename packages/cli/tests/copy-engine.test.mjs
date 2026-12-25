@@ -539,6 +539,24 @@ test('a record with no path takes --path, or the default path', async () => {
   }
 })
 
+test('the message of a JSON file that is not valid names the file', async () => {
+  const { outDir } = registry()
+  for (const [file, text] of [
+    ['kit.json', '<<<<<<< HEAD\n{}\n'],
+    ['package.json', '{ "name": "my-app", }'],
+  ]) {
+    const cwd = app()
+    writeFileSync(join(cwd, file), text)
+    await assert.rejects(cli(outDir, cwd, ['add', 'icon']), error => {
+      assert.ok(error instanceof SyntaxError)
+      assert.ok(error.message.startsWith(`${join(cwd, file)} is not valid JSON: `), error.message)
+      return true
+    })
+    assert.equal(readFileSync(join(cwd, file), 'utf8'), text)
+    assert.ok(!existsSync(join(cwd, 'app/kit')))
+  }
+})
+
 test('list, --version, help and the errors', async () => {
   const { outDir } = registry()
   const cwd = app()
