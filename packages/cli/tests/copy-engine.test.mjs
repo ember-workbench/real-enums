@@ -520,6 +520,25 @@ test('--path sets the folder, and the record keeps it', async () => {
   assert.equal(outside.code, 1)
 })
 
+test('a record with no path takes --path, or the default path', async () => {
+  const { outDir } = registry()
+  const icon = 'components/icon.gts'
+  for (const record of ['{}', '{"path":null}', '{"path":9}', '[]']) {
+    for (const [args, path] of [
+      [['--path', 'src/x'], 'src/x'],
+      [[], 'app/kit'],
+    ]) {
+      const cwd = app()
+      writeFileSync(join(cwd, 'kit.json'), record)
+      assert.equal((await cli(outDir, cwd, ['add', 'icon', ...args])).code, 0, record)
+      assert.ok(existsSync(join(cwd, path, icon)))
+      const { path: kept, files } = JSON.parse(readFileSync(join(cwd, 'kit.json'), 'utf8'))
+      assert.equal(kept, path)
+      assert.deepEqual(Object.keys(files), [icon])
+    }
+  }
+})
+
 test('list, --version, help and the errors', async () => {
   const { outDir } = registry()
   const cwd = app()

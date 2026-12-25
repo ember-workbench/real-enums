@@ -332,13 +332,19 @@ export async function run(argv, io = {}) {
   }
   const configFile = join(cwd, manifest.config)
   const config = existsSync(configFile) ? JSON.parse(readFileSync(configFile, 'utf8')) : null
-  if (config && options.path && posix.normalize(options.path) !== posix.normalize(config.path)) {
+  // A record with no path, such as `{}`, does not say where the copies are.
+  const kept = typeof config?.path === 'string' ? config.path : undefined
+  if (
+    kept !== undefined &&
+    options.path &&
+    posix.normalize(options.path) !== posix.normalize(kept)
+  ) {
     stderr(
-      `${manifest.config} keeps the copies in ${config.path}. To move them, move the files and edit its "path".\n`,
+      `${manifest.config} keeps the copies in ${kept}. To move them, move the files and edit its "path".\n`,
     )
     return 1
   }
-  const path = options.path ?? config?.path ?? manifest.path
+  const path = options.path ?? kept ?? manifest.path
   const recorded = config?.files ?? {}
   if (isAbsolute(path) || relative(cwd, resolve(cwd, path)).startsWith('..')) {
     stderr(`The copies' path must be inside the app, relative to it: "${path}" isn't.\n`)
