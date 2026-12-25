@@ -6,7 +6,8 @@
 // This file is the same in each Ember Workbench library. Change the copy in each repo together.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { homedir } from 'node:os'
 import { createInterface } from 'node:readline/promises'
 import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -94,11 +95,65 @@ const older = (a, b) => {
   return false
 }
 
-/** The package manager the lockfile names, as shadcn picks it. */
+/** The lockfiles, in the order that a folder with two of them is read, and their package manager. */
+const LOCKFILES = [
+  ['pnpm-lock.yaml', 'pnpm'],
+  ['yarn.lock', 'yarn'],
+  ['bun.lock', 'bun'],
+  ['bun.lockb', 'bun'],
+  ['package-lock.json', 'npm'],
+  ['npm-shrinkwrap.json', 'npm'],
+]
+const PACKAGE_MANAGERS = ['pnpm', 'yarn', 'bun', 'npm']
+
+/** The home folder, or null for a user that has none. */
+function homeFolder() {
+  try {
+    return realpathSync(homedir())
+  } catch {
+    return null
+  }
+}
+
+/**
+ * The folders that can name the package manager: the app's folder, then each folder above it up to
+ * the root of the Git repo. With no Git repo below the home folder, only the app's folder: a
+ * lockfile higher up is not the app's.
+ */
+function foldersToRepoRoot(cwd) {
+  const home = homeFolder()
+  const folders = []
+  for (let dir = realpathSync(cwd); dir !== home; dir = dirname(dir)) {
+    folders.push(dir)
+    if (existsSync(join(dir, '.git'))) return folders
+    if (dirname(dir) === dir) break
+  }
+  return [cwd]
+}
+
+/** `packageManager` of the package.json in a folder, or '' when there is none that is valid. */
+function packageManagerField(folder) {
+  try {
+    return String(JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')).packageManager)
+  } catch {
+    return ''
+  }
+}
+
+/** The package manager that a folder names: with its lockfile, else in its package.json. */
+function packageManagerOf(folder) {
+  const lockfile = LOCKFILES.find(([file]) => existsSync(join(folder, file)))
+  if (lockfile) return lockfile[1]
+  const field = packageManagerField(folder)
+  return PACKAGE_MANAGERS.find(name => field.startsWith(`${name}@`))
+}
+
+/** The package manager of the app: the nearest one that a folder of its repo names, else npm. */
 function packageManager(cwd) {
-  if (existsSync(join(cwd, 'pnpm-lock.yaml'))) return 'pnpm'
-  if (existsSync(join(cwd, 'yarn.lock'))) return 'yarn'
-  if (existsSync(join(cwd, 'bun.lock')) || existsSync(join(cwd, 'bun.lockb'))) return 'bun'
+  for (const folder of foldersToRepoRoot(cwd)) {
+    const name = packageManagerOf(folder)
+    if (name) return name
+  }
   return 'npm'
 }
 

@@ -333,6 +333,85 @@ test('add installs the missing packages with the package manager of the lockfile
   assert.deepEqual(installs, [{ pm: 'pnpm', specs: ['@kit/core@^2.3.0'], dir: cwd }])
 })
 
+/** The package manager that `add` uses in a folder of this tree. */
+async function managerIn(tree, cwd) {
+  const { outDir } = registry()
+  const { installs } = await cli(outDir, join(folder(tree), cwd), ['add', 'icon'])
+  return installs[0].pm
+}
+
+/** A Git repo that is a monorepo, with one app in apps/web. */
+const MONOREPO = { '.git/HEAD': 'ref: refs/heads/main\n', 'apps/web/package.json': {} }
+
+test('add finds the lockfile of a monorepo from the folder of the app', async () => {
+  for (const [file, pm] of [
+    ['pnpm-lock.yaml', 'pnpm'],
+    ['yarn.lock', 'yarn'],
+    ['bun.lock', 'bun'],
+    ['bun.lockb', 'bun'],
+    ['package-lock.json', 'npm'],
+  ]) {
+    assert.equal(await managerIn({ ...MONOREPO, [file]: '' }, 'apps/web'), pm, file)
+  }
+  assert.equal(await managerIn({ ...MONOREPO, 'apps/yarn.lock': '' }, 'apps/web'), 'yarn')
+})
+
+test('add reads packageManager of a package.json when a folder has no lockfile', async () => {
+  const named = packageManager => ({ ...MONOREPO, 'package.json': { packageManager } })
+  assert.equal(await managerIn(named('pnpm@9.1.0+sha512.abc'), 'apps/web'), 'pnpm')
+  assert.equal(await managerIn(named('yarn@4.5.0'), 'apps/web'), 'yarn')
+  // The lockfile of the same folder wins.
+  assert.equal(await managerIn({ ...named('yarn@4.5.0'), 'bun.lock': '' }, 'apps/web'), 'bun')
+  // Only the name of a package manager is a command to run.
+  for (const other of ['rm@1.0.0', 'constructor@1.0.0', 'pnpm', 9]) {
+    assert.equal(await managerIn(named(other), 'apps/web'), 'npm', String(other))
+  }
+  // A parent package.json that is not valid does not stop the command.
+  assert.equal(await managerIn({ ...MONOREPO, 'package.json': '{' }, 'apps/web'), 'npm')
+})
+
+test('the package manager nearest to the app wins', async () => {
+  const tree = { ...MONOREPO, 'pnpm-lock.yaml': '' }
+  for (const file of ['package-lock.json', 'npm-shrinkwrap.json']) {
+    assert.equal(await managerIn({ ...tree, [`apps/web/${file}`]: '{}' }, 'apps/web'), 'npm', file)
+  }
+  const named = { ...tree, 'apps/web/package.json': { packageManager: 'yarn@4.5.0' } }
+  assert.equal(await managerIn(named, 'apps/web'), 'yarn')
+})
+
+test('add does not look for a lockfile above the Git repo, or with no Git repo', async () => {
+  // A submodule or a worktree has a `.git` file.
+  const nested = {
+    ...MONOREPO,
+    'pnpm-lock.yaml': '',
+    'apps/web/.git': 'gitdir: elsewhere\n',
+    'apps/web/src/package.json': {},
+  }
+  assert.equal(await managerIn(nested, 'apps/web/src'), 'npm')
+  const plain = { 'pnpm-lock.yaml': '', 'apps/web/package.json': {} }
+  assert.equal(await managerIn(plain, 'apps/web'), 'npm')
+})
+
+test('add does not take a lockfile from the home folder', async () => {
+  const { outDir } = registry()
+  const home = folder({ ...MONOREPO, 'pnpm-lock.yaml': '' })
+  const saved = { HOME: process.env.HOME, USERPROFILE: process.env.USERPROFILE }
+  Object.assign(process.env, { HOME: home, USERPROFILE: home })
+  try {
+    // The home folder is a Git repo (dotfiles), and the app in it is not.
+    const below = await cli(outDir, join(home, 'apps/web'), ['add', 'icon'])
+    assert.equal(below.installs[0].pm, 'npm')
+    // An app that is the home folder itself still has its own lockfile.
+    const same = await cli(outDir, home, ['add', 'icon'])
+    assert.equal(same.installs[0].pm, 'pnpm')
+  } finally {
+    for (const [name, value] of Object.entries(saved)) {
+      if (value === undefined) delete process.env[name]
+      else process.env[name] = value
+    }
+  }
+})
+
 test('add updates a package of the repo when the app has an older range, and no other package', async () => {
   const { outDir } = registry()
   const cwd = app({ '@kit/core': '^2.0.0', lucide: '^0.100.0' })

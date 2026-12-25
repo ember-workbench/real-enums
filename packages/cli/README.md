@@ -11,6 +11,10 @@ This command writes the source of `@real-enums/warp-drive` into `app/real-enums/
 Then it installs the npm packages that the copy imports: `@real-enums/core` and
 `@warp-drive/core`. You own the copy. Change it as necessary.
 
+The CLI uses the package manager of your lockfile, or of `packageManager` in `package.json`. It
+looks in the folder of your app, then in each folder up to the root of your Git repo. It uses npm
+if it finds neither.
+
 The adapters are `warp-drive`, `tanstack-query`, `swr`, `rtk-query`, `apollo` and `urql`.
 `list` shows them. Each adapter is a few lines over `@real-enums/core`.
 
