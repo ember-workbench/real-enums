@@ -61,10 +61,19 @@ const LOCKFILES = [
 ]
 const PACKAGE_MANAGERS = ['pnpm', 'yarn', 'bun', 'npm']
 
+/** The real path of a folder, with the letter case of the disk. Some Windows disks refuse `native`. */
+function realPath(path) {
+  try {
+    return realpathSync.native(path)
+  } catch {
+    return realpathSync(path)
+  }
+}
+
 /** The home folder, or null for a user that has none. */
 function homeFolder() {
   try {
-    return realpathSync.native(homedir())
+    return realPath(homedir())
   } catch {
     return null
   }
@@ -78,7 +87,7 @@ function homeFolder() {
 function foldersToRepoRoot(cwd) {
   const home = homeFolder()
   const folders = []
-  for (let dir = realpathSync.native(cwd); dir !== home; dir = dirname(dir)) {
+  for (let dir = realPath(cwd); dir !== home; dir = dirname(dir)) {
     folders.push(dir)
     if (existsSync(join(dir, '.git'))) return folders
     if (dirname(dir) === dir) break
