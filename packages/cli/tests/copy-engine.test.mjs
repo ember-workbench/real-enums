@@ -801,6 +801,7 @@ test('--dry-run, --diff and --view write nothing', async () => {
     diff.output,
     /^--- app\/kit\/components\/icon\.gts \(yours\)\n\+\+\+ app\/kit\/components\/icon\.gts \(1\.4\.0\)\n@@ -0,0 \+1,2 @@/,
   )
+  assert.deepEqual([dry.code, view.code, diff.code], [0, 0, 0])
   assert.ok(!existsSync(join(cwd, 'app/kit')))
   assert.ok(!existsSync(join(cwd, 'kit.json')))
 
@@ -1076,7 +1077,7 @@ test('an unknown name gives at most five names that are near it', async () => {
   assert.equal(await unknown('h'), `Unknown component "h". Did you mean: a, b, c, d, e?\n${see}`)
   assert.equal(await unknown('name'), `Unknown component "name". Did you mean: long-name?\n${see}`)
   // At most two letters that are different, missing or too many.
-  for (const name of ['lnog-name', 'ng-name', 'long-namexy']) {
+  for (const name of ['lnog-name', 'lg-name', 'long-namexy']) {
     const hint = `Unknown component "${name}". Did you mean: long-name?\n${see}`
     assert.equal(await unknown(name), hint)
   }
@@ -1325,9 +1326,10 @@ test('unifiedDiff writes the hunks as diff -u does', () => {
   assert.deepEqual(headers(lines(...numbers), change(20)), ['@@ -17,4 +17,4 @@'])
   // Two changes are one hunk when their contexts touch.
   assert.deepEqual(headers(lines(...numbers), change(5, 10)), ['@@ -2,12 +2,12 @@'])
-  assert.deepEqual(headers(lines(...numbers), change(5, 14)), [
+  assert.deepEqual(headers(lines(...numbers), change(5, 11)), ['@@ -2,13 +2,13 @@'])
+  assert.deepEqual(headers(lines(...numbers), change(5, 12)), [
     '@@ -2,7 +2,7 @@',
-    '@@ -11,7 +11,7 @@',
+    '@@ -9,7 +9,7 @@',
   ])
   // The shortest diff: it keeps the last line.
   assert.equal(
