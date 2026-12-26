@@ -1,12 +1,29 @@
 {
   "files": [],
   "references": [
-    { "path": "./packages/real-enums" },
-    { "path": "./packages/warp-drive" },
-    { "path": "./packages/tanstack-query" },
-    { "path": "./packages/swr" },
-    { "path": "./packages/rtk-query" },
-    { "path": "./packages/apollo" },
-    { "path": "./packages/urql" }
+    {
+      "path": "./packages/real-enums"
+    },
+    {
+      "path": "./packages/warp-drive"
+    },
+    {
+      "path": "./packages/tanstack-query"
+    },
+    {
+      "path": "./packages/swr"
+    },
+    {
+      "path": "./packages/rtk-query"
+    },
+    {
+      "path": "./packages/apollo"
+    },
+    {
+      "path": "./packages/urql"
+    },
+    {
+      "path": "./packages/skills"
+    }
   ]
 }
