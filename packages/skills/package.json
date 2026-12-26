@@ -1,6 +1,6 @@
 {
   "name": "@real-enums/skills",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "description": "Installs the Real Enums agent skill into the .claude/ directory of a repo.",
   "keywords": [
     "claude",

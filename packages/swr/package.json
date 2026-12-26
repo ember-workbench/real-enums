@@ -1,6 +1,6 @@
 {
   "name": "@real-enums/swr",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "description": "real-enums for SWR: a fetcher wrapper that maps wire values to enums.",
   "keywords": [
     "swr",
