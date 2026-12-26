@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { fn } from '@ember/helper';
 import { on } from '@ember/modifier';
+import { Button, NativeSelect } from '@ember-joinery/ember';
 import { OrderState } from 'example-ember-data-models/enums/order-state';
 import type Order from 'example-ember-data-models/models/order';
 
@@ -17,8 +18,8 @@ export default class OrderList extends Component<{ Args: { orders: Order[] } }> 
     return state ? this.orders.filter((order) => order.state === state) : this.orders;
   }
 
-  setFilter = (event: Event) => {
-    this.filter = (event.target as HTMLSelectElement).value;
+  setFilter = (value: string) => {
+    this.filter = value;
   };
 
   // A local edit: the model holds the enum, and serialize() runs the transform to produce
@@ -32,34 +33,39 @@ export default class OrderList extends Component<{ Args: { orders: Order[] } }> 
   json = (order: Order, _state: OrderState) => JSON.stringify(order.serialize());
 
   <template>
-    <h1>Orders</h1>
-    <label>
-      State
-      <select {{on "change" this.setFilter}}>
-        <option value="">All</option>
-        {{#each OrderState.values as |state|}}
-          <option value={{state.value}}>{{state.label}}</option>
+    <section data-test-order-list>
+      <h1>Orders</h1>
+      <label>
+        State
+        <NativeSelect @name="state" @onValueChange={{this.setFilter}} as |s|>
+          <s.Option @value="">All</s.Option>
+          {{#each OrderState.values as |state|}}
+            <s.Option @value={{state.value}}>{{state.label}}</s.Option>
+          {{/each}}
+        </NativeSelect>
+      </label>
+      <ul>
+        {{#each this.shown as |order|}}
+          <li data-test-order class={{if order.state.isCancelled "muted"}}>
+            <span>#{{order.id}} {{order.customer}}</span>
+            <span data-test-order-state class={{order.state.className}}>{{order.state.label}}</span>
+            {{#if order.state.advanceLabel}}
+              <Button
+                @name="advance"
+                @size="sm"
+                type="button"
+                {{on "click" (fn this.advance order)}}
+              >{{order.state.advanceLabel}}</Button>
+            {{/if}}
+          </li>
         {{/each}}
-      </select>
-    </label>
-    <ul>
-      {{#each this.shown as |order|}}
-        <li class={{if order.state.isCancelled "muted"}}>
-          <span>#{{order.id}} {{order.customer}}</span>
-          <span class={{order.state.className}}>{{order.state.label}}</span>
-          {{#if order.state.advanceLabel}}
-            <button type="button" {{on "click" (fn this.advance order)}}>
-              {{order.state.advanceLabel}}
-            </button>
-          {{/if}}
-        </li>
-      {{/each}}
-    </ul>
-    <details>
-      <summary>As save() would send it</summary>
-      {{#each this.orders as |order|}}
-        <pre data-test-json={{order.id}}>{{this.json order order.state}}</pre>
-      {{/each}}
-    </details>
+      </ul>
+      <details>
+        <summary>As save() would send it</summary>
+        {{#each this.orders as |order|}}
+          <pre data-test-json={{order.id}}>{{this.json order order.state}}</pre>
+        {{/each}}
+      </details>
+    </section>
   </template>
 }

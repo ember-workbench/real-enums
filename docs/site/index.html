@@ -299,10 +299,10 @@
             <header>Before: the ladder, everywhere the state appears</header>
             <pre><code class="language-handlebars">{{#if (eq order.state "pending")}}
   &lt;span class="amber"&gt;Pending&lt;/span&gt;
-  &lt;button&gt;Ship&lt;/button&gt;
+  &lt;Button&gt;Ship&lt;/Button&gt;
 {{else if (eq order.state "shipped")}}
   &lt;span class="blue"&gt;Shipped&lt;/span&gt;
-  &lt;button&gt;Deliver&lt;/button&gt;
+  &lt;Button&gt;Deliver&lt;/Button&gt;
 {{else if (eq order.state "delivered")}}
   &lt;span class="green"&gt;Delivered&lt;/span&gt;
 {{/if}}</code></pre>
@@ -313,12 +313,14 @@
   {{order.state.label}}
 &lt;/span&gt;
 {{#if order.state.advanceLabel}}
-  &lt;button&gt;{{order.state.advanceLabel}}&lt;/button&gt;
+  &lt;Button&gt;{{order.state.advanceLabel}}&lt;/Button&gt;
 {{/if}}</code></pre>
             <p>The enum also gives the dropdown its options:</p>
-            <pre><code class="language-handlebars">{{#each OrderState.values as |state|}}
-  &lt;option value={{state.value}}&gt;{{state.label}}&lt;/option&gt;
-{{/each}}</code></pre>
+            <pre><code class="language-handlebars">&lt;NativeSelect @onValueChange={{this.setFilter}} as |s|&gt;
+  {{#each OrderState.values as |state|}}
+    &lt;s.Option @value={{state.value}}&gt;{{state.label}}&lt;/s.Option&gt;
+  {{/each}}
+&lt;/NativeSelect&gt;</code></pre>
           </article>
         </div>
 
@@ -584,15 +586,16 @@ export default useRecommendedStore({
           </article>
         </div>
         <h3>In a component</h3>
-        <pre><code class="language-handlebars">import { OrderState } from 'my-app/enums/order-state';
+        <pre><code class="language-handlebars">import { NativeSelect } from '@ember-joinery/ember';
+import { OrderState } from 'my-app/enums/order-state';
 
 &lt;template&gt;
-  &lt;select {{on "change" @onFilter}}&gt;
-    &lt;option value=""&gt;All&lt;/option&gt;
+  &lt;NativeSelect @onValueChange={{@onFilter}} as |s|&gt;
+    &lt;s.Option @value=""&gt;All&lt;/s.Option&gt;
     {{#each OrderState.values as |state|}}
-      &lt;option value={{state.value}}&gt;{{state.label}}&lt;/option&gt;
+      &lt;s.Option @value={{state.value}}&gt;{{state.label}}&lt;/s.Option&gt;
     {{/each}}
-  &lt;/select&gt;
+  &lt;/NativeSelect&gt;
 
   {{#each @orders as |order|}}
     &lt;li class={{if order.state.isCancelled "muted"}}&gt;
@@ -600,6 +603,17 @@ export default useRecommendedStore({
     &lt;/li&gt;
   {{/each}}
 &lt;/template&gt;</code></pre>
+        <h3>In a test</h3>
+        <p>
+          The example apps test the list with a
+          <a href="https://ember-workbench.dev/harnessed/">Harnessed</a> harness and
+          <code>.should</code> matchers. The filter options come from
+          <code>OrderState.values</code>.
+        </p>
+        <pre><code class="language-typescript">const list = new OrderListHarness(ember());
+await list.filterOptions.should.eql(['All', 'Pending', 'Shipped', 'Delivered', 'Cancelled']);
+await list.filterBy('delivered');
+await list.rows.should.eql(['#1003 Katherine Johnson Delivered']);</code></pre>
       </section>
 
       <section id="react">

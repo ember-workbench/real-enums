@@ -324,12 +324,14 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
         </p>
         <pre><code class="language-handlebars">&lt;span class={{order.state.className}}&gt;{{order.state.label}}&lt;/span&gt;
 {{#if order.state.advanceLabel}}
-  &lt;button&gt;{{order.state.advanceLabel}}&lt;/button&gt;
+  &lt;Button&gt;{{order.state.advanceLabel}}&lt;/Button&gt;
 {{/if}}
 
-{{#each OrderState.values as |state|}}
-  &lt;option value={{state.value}}&gt;{{state.label}}&lt;/option&gt;
-{{/each}}</code></pre>
+&lt;NativeSelect @onValueChange={{this.setFilter}} as |s|&gt;
+  {{#each OrderState.values as |state|}}
+    &lt;s.Option @value={{state.value}}&gt;{{state.label}}&lt;/s.Option&gt;
+  {{/each}}
+&lt;/NativeSelect&gt;</code></pre>
         <p>
           A lookup that only some members answer, like <code>next</code>, is a table keyed by
           <code>value</code>. When every member needs an answer, use
