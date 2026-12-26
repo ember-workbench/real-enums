@@ -1,5 +1,11 @@
 # @real-enums/core
 
+## 2.3.2
+
+### Patch Changes
+
+- 521f835: The homepage and the docs links are now on https://ember-workbench.dev/.
+
 ## 2.3.1
 
 ### Patch Changes

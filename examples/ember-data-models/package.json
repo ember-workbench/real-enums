@@ -16,8 +16,8 @@
     "test": "ember-tsc --noEmit && vite build --mode development && testem ci --port 0"
   },
   "dependencies": {
-    "@real-enums/warp-drive": "^2.3.1",
-    "@real-enums/core": "^2.3.1"
+    "@real-enums/warp-drive": "^2.3.2",
+    "@real-enums/core": "^2.3.2"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",

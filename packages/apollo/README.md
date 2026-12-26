@@ -1,6 +1,6 @@
 # @real-enums/apollo
 
-[real-enums](https://joegaudet.com/real-enums/) for Apollo Client: a field policy that reads
+[real-enums](https://ember-workbench.dev/real-enums/) for Apollo Client: a field policy that reads
 enums out of the normalized cache.
 
 ```bash
