@@ -1,6 +1,6 @@
 {
   "name": "@real-enums/urql",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "description": "real-enums for urql Graphcache: a resolver that reads enums out of the cache.",
   "keywords": [
     "urql",
