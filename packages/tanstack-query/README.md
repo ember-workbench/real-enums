@@ -1,6 +1,6 @@
 # @real-enums/tanstack-query
 
-[real-enums](https://joegaudet.com/real-enums/) for TanStack Query: a `select` that turns
+[real-enums](https://ember-workbench.dev/real-enums/) for TanStack Query: a `select` that turns
 wire values into enum instances.
 
 ```bash
@@ -22,5 +22,5 @@ devtools all see plain JSON. Enum instances are singletons, so structural sharin
 selected data referentially stable when a refetch returns the same payload.
 
 Paths and array handling are those of
-[`mapFields`](https://github.com/joegaudet/real-enums/tree/main/packages/real-enums#mapfieldsdata-map).
+[`mapFields`](https://github.com/ember-workbench/real-enums/tree/main/packages/real-enums#mapfieldsdata-map).
 Works with any TanStack Query adapter (React, Vue, Solid, Svelte, Angular): it is only a function.

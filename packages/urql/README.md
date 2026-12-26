@@ -1,6 +1,6 @@
 # @real-enums/urql
 
-[real-enums](https://joegaudet.com/real-enums/) for urql's Graphcache: a resolver that reads
+[real-enums](https://ember-workbench.dev/real-enums/) for urql's Graphcache: a resolver that reads
 enums out of the cache.
 
 ```bash
@@ -22,4 +22,4 @@ const client = new Client({
 
 The cache keeps the raw value; only reads see instances. List fields map element by element.
 With urql's default document cache, map results yourself with
-[`mapFields`](https://github.com/joegaudet/real-enums/tree/main/packages/real-enums#mapfieldsdata-map).
+[`mapFields`](https://github.com/ember-workbench/real-enums/tree/main/packages/real-enums#mapfieldsdata-map).

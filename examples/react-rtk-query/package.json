@@ -9,12 +9,12 @@
     "test": "tsc --noEmit && vitest run"
   },
   "dependencies": {
-    "@real-enums/rtk-query": "^2.3.1",
+    "@real-enums/rtk-query": "^2.3.2",
     "@reduxjs/toolkit": "^2.13.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-redux": "^9.3.0",
-    "@real-enums/core": "^2.3.1"
+    "@real-enums/core": "^2.3.2"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

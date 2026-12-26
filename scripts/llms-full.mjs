@@ -18,5 +18,5 @@ const pages = readdirSync(md, { recursive: true })
 
 writeFileSync(
   join(root, 'docs/api/llms-full.txt'),
-  `${readFileSync(join(root, 'docs/site/llms.txt'), 'utf8')}\n## API reference\n\nThe same reference as HTML: https://joegaudet.com/real-enums/api/\n\n${pages.join('\n\n---\n\n')}\n`,
+  `${readFileSync(join(root, 'docs/site/llms.txt'), 'utf8')}\n## API reference\n\nThe same reference as HTML: https://ember-workbench.dev/real-enums/api/\n\n${pages.join('\n\n---\n\n')}\n`,
 )

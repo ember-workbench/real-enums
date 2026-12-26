@@ -15,7 +15,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run && node --test scripts/*.test.mjs",
+    "test": "vitest run && node --test scripts/*.test.mjs packages/cli/tests/*.test.mjs",
     "test:examples": "pnpm -r --filter './examples/*' run test",
     "clean": "rm -rf packages/*/dist packages/*/*.tsbuildinfo",
     "release": "pnpm build && node scripts/release-kit/publish.mjs",

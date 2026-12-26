@@ -1,6 +1,6 @@
 # @real-enums/swr
 
-[real-enums](https://joegaudet.com/real-enums/) for SWR: wrap a fetcher so its data arrives
+[real-enums](https://ember-workbench.dev/real-enums/) for SWR: wrap a fetcher so its data arrives
 as enum instances, typed.
 
 ```bash

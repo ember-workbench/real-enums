@@ -1,6 +1,6 @@
 # @real-enums/warp-drive
 
-[real-enums](https://joegaudet.com/real-enums/) for WarpDrive and ember-data: one `enum`
+[real-enums](https://ember-workbench.dev/real-enums/) for WarpDrive and ember-data: one `enum`
 transform for `@attr` on legacy Models, and Transformations for schema records.
 
 ```bash
