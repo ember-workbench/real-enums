@@ -86,9 +86,8 @@ site in the same PR**:
   section if it changes how people write code, and a rule in `llms.txt` if agents should use
   it a particular way.
 - **An example app is added, removed or renamed:** its "Open in StackBlitz" link.
-- **The headline or the adapter list changes:** the link-preview card too. Edit
-  `docs/social-card.html` and re-render `docs/site/social-card.png` with the command in its
-  header comment; `docs.test.ts` checks the meta tags and the image size.
+- **The headline or the adapter list changes:** render the share image again:
+  `node scripts/workbench-footer/card.mjs docs/site/index.html docs/site/social-card.png`; `docs.test.ts` checks the meta tags and the image size.
 
 The **API reference** at `/real-enums/api/` is the one generated part: TypeDoc builds it from
 the packages' TSDoc (`pnpm docs:api`, after `pnpm build`) into `docs/api/`, styled by
