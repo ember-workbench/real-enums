@@ -58,6 +58,8 @@
     <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="workbench-footer.css" />
+    <link rel="stylesheet" href="vendor/scribe-palette/palette.css" />
+    <script type="module" src="vendor/scribe-palette/palette.js"></script>
   </head>
   <body>
     <nav class="site-nav">
@@ -76,7 +78,16 @@
           <li class="wide-only"><a href="#ember">Ember</a></li>
           <li class="wide-only"><a href="#react">React</a></li>
           <li class="wide-only"><a href="#examples">Examples</a></li>
-          <li><a href="https://github.com/ember-workbench/real-enums">GitHub</a></li>
+          <li class="wide-only">
+            <a href="https://github.com/ember-workbench/real-enums">GitHub</a>
+          </li>
+          <li>
+            <div
+              data-scribe-palette
+              data-index="search-index.json"
+              data-label="Search the guide"
+            ></div>
+          </li>
         </ul>
       </div>
     </nav>

@@ -13,6 +13,7 @@ on:
       - 'typedoc.json'
       - 'scripts/typedoc-site.mjs'
       - 'scripts/llms-full.mjs'
+      - 'scripts/scribe-palette/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -62,6 +63,8 @@ jobs:
           ' "$tag"
       - run: pnpm build
       - run: pnpm docs:api
+      # The search index of the Scribe palette in the site header (scripts/scribe-palette).
+      - run: node scripts/scribe-palette/index.mjs
       - uses: actions/configure-pages@v6
       - run: |
           cp -R docs/site _site

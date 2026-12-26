@@ -15,6 +15,8 @@ export default tseslint.config(
       // The copy of the shared Workbench footer kit (workbench-footer.json).
       'scripts/workbench-footer/**',
       'scripts/release-kit/**',
+      // The copy of buildIndex from the Scribe bundle (scripts/scribe-palette/sync.mjs).
+      'scripts/scribe-palette/build-index.mjs',
       // Build output of the CLI: the copies of the adapters' source.
       'packages/cli/registry/**',
     ],
@@ -56,6 +58,7 @@ export default tseslint.config(
       'packages/*/tests/**/*.ts',
       'packages/*/tests/**/*.tsx',
       'scripts/*.mjs',
+      'scripts/scribe-palette/*.mjs',
       // The Ember addon's entry points: plain JS that Ember's build loads.
       'packages/*/addon-main.cjs',
       'packages/*/app/**/*.js',
@@ -78,7 +81,7 @@ export default tseslint.config(
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {
-    files: ['scripts/*.mjs'],
+    files: ['scripts/*.mjs', 'scripts/scribe-palette/*.mjs'],
     languageOptions: {
       globals: { console: 'readonly', fetch: 'readonly', process: 'readonly' },
     },

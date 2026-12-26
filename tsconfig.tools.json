@@ -15,6 +15,7 @@
     "packages/*/tests/**/*.ts",
     "packages/*/tests/**/*.tsx",
     "scripts/*.mjs",
+    "scripts/scribe-palette/*.mjs",
     "packages/*/addon-main.cjs",
     "packages/*/app/**/*.js"
   ]

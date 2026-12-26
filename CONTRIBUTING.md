@@ -60,6 +60,12 @@ hand-written pages on Pico.css with one shared `site.css`, no build step. `index
 landing page, `guide/index.html` the guide, and `llms.txt` the rules AI coding agents read.
 `.github/workflows/pages.yml` deploys it on every push to `main` that touches `docs/site/`.
 
+The search in the site header is the Scribe command palette. The bundle is a copy in
+`docs/site/vendor/scribe-palette/`, and the search index is the one generated file:
+`pages.yml` runs `node scripts/scribe-palette/index.mjs` before the upload. Run it before a
+local preview, or the search finds nothing. `scripts/scribe-palette/README.md` tells how to
+update the bundle.
+
 Nothing generates it from the code, so **a PR that changes anything the site shows updates the
 site in the same PR**:
 
