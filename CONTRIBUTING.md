@@ -56,11 +56,19 @@ way.
 ## The website
 
 [ember-workbench.dev/real-enums](https://ember-workbench.dev/real-enums/) is built from `docs/site/`:
-hand-written pages on Pico.css with one shared `site.css`, no build step. `index.html` is the
+hand-written pages in the shared look of the Ember Workbench, no build step. `index.html` is the
 landing page, `guide/index.html` the guide, and `llms.txt` the rules AI coding agents read.
 `.github/workflows/pages.yml` deploys it on every push to `main` that touches `docs/site/`.
 
-The search in the site header is the Scribe command palette. The bundle is a copy in
+The header, the footer and each `workbench-*.css` file come from the Ember Workbench kit in
+`scripts/workbench-footer/`. Do not edit them by hand. Change `workbench-footer.json`, then run
+`node scripts/workbench-footer/footer.mjs`. After an update of the kit, also copy its `guide.css`
+to `docs/site/workbench-guide.css`. `pnpm test` fails when a file is not current. `site.css` and
+`guide.css` have only the rules that this site adds. The site is dark. Its colours are `--a`
+(`#14a294`) and `--at` (`#7eccc4`) on the landing page, and `--wb-tool` (`#7eccc4`) in the guide.
+
+The search opens the palette of the Workbench on ember-workbench.dev. In other places `site.js`
+opens the Scribe command palette of this site. The bundle is a copy in
 `docs/site/vendor/scribe-palette/`, and the search index is the one generated file:
 `pages.yml` runs `node scripts/scribe-palette/index.mjs` before the upload. Run it before a
 local preview, or the search finds nothing. `scripts/scribe-palette/README.md` tells how to
@@ -69,8 +77,8 @@ update the bundle.
 Nothing generates it from the code, so **a PR that changes anything the site shows updates the
 site in the same PR**:
 
-- **An adapter is added, removed or renamed:** the adapters grid, its tab in the "Wire it up"
-  section, and the install list.
+- **An adapter is added, removed or renamed:** its code in the Ember or the React section of the
+  landing page, and the install table of the guide.
 - **A public API used in a snippet changes** (`Enum`, `of`, `match`, `is`, `codec`, `mapFields`,
   `realEnum`, an adapter's function): every snippet that uses it, on the landing page, in the
   guide and in `llms.txt`. Search `docs/site/` for the name.
@@ -84,7 +92,7 @@ site in the same PR**:
 
 The **API reference** at `/real-enums/api/` is the one generated part: TypeDoc builds it from
 the packages' TSDoc (`pnpm docs:api`, after `pnpm build`) into `docs/api/`, styled by
-`docs/api.css` and `scripts/typedoc-site.mjs`, with `docs/api/llms-full.txt` beside it. Pages
+`docs/api.css` and `scripts/typedoc-site.mjs` (which adds the shared header and footer), with `docs/api/llms-full.txt` beside it. Pages
 deploys it from the latest release tag's sources, after each release. Every warning fails
 `pnpm test`: an exported declaration without a doc comment, a broken `{@link}`, or an exported
 signature that names a type the package doesn't export. If that type is meant to stay private,

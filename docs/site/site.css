@@ -1,735 +1,53 @@
-/* Additions on top of Pico; everything else is its defaults. */
-
-/* Brand palette, shared with logo.svg and favicon.svg. */
-:root {
-  --brand-teal: #0d9488;
-  --brand-amber: #f59e0b;
-  --brand-ink: #0f172a;
-  --brand-ink-light: #f8fafc;
-  --pico-font-family-sans-serif:
-    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --pico-font-family: var(--pico-font-family-sans-serif);
-}
-
-/* Same selectors as Pico so these win by source order. */
-:root:not([data-theme='dark']),
-[data-theme='light'] {
-  --pico-primary: #0d9488;
-  --pico-primary-background: #0d9488;
-  --pico-primary-border: #0d9488;
-  --pico-primary-underline: rgb(13 148 136 / 0.5);
-  --pico-primary-hover: #0f766e;
-  --pico-primary-hover-background: #0f766e;
-  --pico-primary-hover-border: #0f766e;
-  --pico-primary-hover-underline: #0f766e;
-  --pico-primary-focus: rgb(13 148 136 / 0.4);
-  --pico-primary-inverse: #fff;
-  --pico-text-selection-color: rgb(13 148 136 / 0.25);
-}
-
-@media only screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --pico-primary: #2dd4bf;
-    --pico-primary-background: #0d9488;
-    --pico-primary-border: #0d9488;
-    --pico-primary-underline: rgb(45 212 191 / 0.5);
-    --pico-primary-hover: #5eead4;
-    --pico-primary-hover-background: #0f766e;
-    --pico-primary-hover-border: #0f766e;
-    --pico-primary-hover-underline: #5eead4;
-    --pico-primary-focus: rgb(45 212 191 / 0.4);
-    --pico-primary-inverse: #fff;
-    --pico-text-selection-color: rgb(45 212 191 / 0.3);
-  }
-}
-
-[data-theme='dark'] {
-  --pico-primary: #2dd4bf;
-  --pico-primary-background: #0d9488;
-  --pico-primary-border: #0d9488;
-  --pico-primary-underline: rgb(45 212 191 / 0.5);
-  --pico-primary-hover: #5eead4;
-  --pico-primary-hover-background: #0f766e;
-  --pico-primary-hover-border: #0f766e;
-  --pico-primary-hover-underline: #5eead4;
-  --pico-primary-focus: rgb(45 212 191 / 0.4);
-  --pico-primary-inverse: #fff;
-  --pico-text-selection-color: rgb(45 212 191 / 0.3);
-}
-
-/* Spacing scale. Every gap on the page comes from these. */
-:root {
-  --space-gutter: clamp(1rem, 4vw, 2rem);
-  --space-section: clamp(4rem, 9vw, 7rem);
-  --space-block: 2.5rem; /* section intro to its content */
-  --space-gap: 1.5rem; /* between cards in a grid */
-  --measure: 42rem; /* readable line length */
-}
-
-/* One fluid content width for nav, hero, sections and footer, replacing Pico's
-   stepped max-widths, which drop the side padding from 576px up. */
-.container {
-  max-width: calc(1200px + 2 * var(--space-gutter));
-  padding-inline: var(--space-gutter);
-}
-
-/* Eyebrow labels above headings */
-.eyebrow {
-  margin-bottom: 0.5rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--pico-primary);
-}
-
-/* Sticky nav */
-.site-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--pico-background-color);
-  background: color-mix(in srgb, var(--pico-background-color) 80%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--pico-muted-border-color);
-}
-
-.site-nav > .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* Keeps the nav on one row at phone width. */
-@media (max-width: 575px) {
-  .site-nav .wide-only {
-    display: none;
-  }
-}
-
-.site-nav a {
-  color: var(--pico-muted-color);
-  font-weight: 500;
-}
-
-.site-nav a:hover {
-  color: var(--pico-color);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-/* Hero band: dark in both schemes. */
-.hero-band {
-  --pico-color: #f8fafc;
-  --pico-h1-color: #f8fafc;
-  --pico-muted-color: #cbd5e1;
-  --pico-primary: #2dd4bf;
-  position: relative;
-  isolation: isolate;
-  padding-block: 0;
-  overflow: hidden;
-  background-color: #0b0b14;
-  color: var(--pico-color);
-}
-
-/* Faint grid, faded out towards the edges. */
-.hero-band::before {
-  content: '';
+/* The rules that the landing page, and the guide share, then the few rules of the
+   landing page. The look of the landing page is workbench-landing.css. The look of the guide is
+   guide.css and workbench-guide.css. */
+.skip-link {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  /* Pico sets no-repeat on each pseudo-element. Without this line, one cell shows. */
-  background-repeat: repeat;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
-  mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
+  left: -999px;
 }
 
-.hero-band::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(40rem 28rem at 75% 45%, rgb(13 148 136 / 0.28), transparent 70%);
+.skip-link:focus {
+  left: 16px;
+  top: 12px;
+  z-index: 50;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #ededee;
+  color: #1b1c1e;
+  font:
+    500 16px/1.2 'Mona Sans',
+    system-ui,
+    sans-serif;
 }
 
-.hero {
-  display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
-  align-items: center;
-  padding-block: var(--space-section);
+/* The code colours, for the tokens that Prism makes. */
+.token:is(.keyword, .boolean, .important) {
+  color: #cf9bee;
 }
 
-/* Lets the install pill scroll inside its column instead of widening the page. */
-.hero > *,
-.hero-copy > * {
-  min-width: 0;
+.token:is(.string, .template-string, .attr-value, .char) {
+  color: #7bcf9d;
 }
 
-@media (min-width: 992px) {
-  .hero {
-    grid-template-columns: 1.05fr 1fr;
-  }
+.token:is(.function, .decorator, .tag, .property, .attr-name) {
+  color: #8fb7f0;
 }
 
-.hero h1 {
-  margin-bottom: 1.25rem;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+.token:is(.number, .class-name, .builtin, .constant) {
+  color: #e6b962;
 }
 
-.gradient-text {
-  background: linear-gradient(90deg, #2dd4bf, #fbbf24);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero-sub {
-  max-width: 36rem;
-  margin-bottom: 2rem;
-  font-size: 1.125rem;
-  color: var(--pico-muted-color);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.hero-actions [role='button'] {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 500;
-}
-
-.hero-actions .ghost {
-  --pico-background-color: transparent;
-  --pico-border-color: rgb(255 255 255 / 0.25);
-  --pico-color: #f8fafc;
-}
-
-.hero-actions .ghost:is(:hover, :focus-visible) {
-  --pico-background-color: rgb(255 255 255 / 0.06);
-  --pico-border-color: rgb(255 255 255 / 0.5);
-  --pico-color: #fff;
-}
-
-.install {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  max-width: 100%;
-  width: fit-content;
-  padding: 0.6rem 1.25rem;
-  overflow-x: auto;
-  border: 1px solid rgb(255 255 255 / 0.12);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.04);
-  font-family: var(--pico-font-family-monospace);
-  font-size: 0.9rem;
-  white-space: nowrap;
-}
-
-/* The hero's two ways in: install, or copy the source in. */
-.install + .install {
-  margin-top: 0.5rem;
-}
-
-.install .prompt {
-  color: #64748b;
-  user-select: none;
-}
-
-.install code {
-  padding: 0;
-  background: none;
-  color: #e2e8f0;
-  font-size: inherit;
-}
-
-.install-note {
-  margin-top: 0.5rem;
-  font-size: 0.85rem;
-  color: #94a3b8;
-}
-
-/* Hero illustration: the band is always dark, so colours are fixed. */
-.hero-art {
-  width: 100%;
-  height: auto;
-}
-
-.hero-art .ropes use {
-  fill: none;
-  stroke: rgb(45 212 191 / 0.35);
-  stroke-width: 1;
-}
-
-/* Dashed means not yet supported: on the rope, the node and the legend. */
-.hero-art .ropes .todo {
-  stroke: rgb(148 163 184 / 0.25);
-  stroke-dasharray: 3 4;
-}
-
-.hero-art .ropes .gherkin {
-  stroke: rgb(245 158 11 / 0.5);
-}
-
-.hero-art .pulses use {
-  fill: none;
-  stroke: #5eead4;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-dasharray: 12 88;
-  animation: rope-pulse 3.2s linear infinite;
-  animation-delay: calc(var(--i) * -0.3s);
-}
-
-@keyframes rope-pulse {
-  from {
-    stroke-dashoffset: 12;
-  }
-  to {
-    stroke-dashoffset: -88;
-  }
-}
-
-.hero-art :is(.nodes, .legend) rect {
-  fill: #151527;
-  stroke: rgb(255 255 255 / 0.22);
-  stroke-width: 1;
-}
-
-.hero-art :is(.nodes, .legend) rect.todo {
-  fill: transparent;
-  stroke: rgb(148 163 184 / 0.45);
-  stroke-dasharray: 4 3;
-}
-
-.hero-art .nodes .gherkin {
-  fill: rgb(245 158 11 / 0.08);
-  stroke: rgb(245 158 11 / 0.5);
-}
-
-.hero-art .labels text {
-  fill: #e2e8f0;
-  font-family: var(--pico-font-family-sans-serif);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.hero-art .labels .todo {
-  fill: #64748b;
-}
-
-.hero-art .labels .gherkin {
-  fill: #fbbf24;
-  font-size: 12px;
-}
-
-.hero-art .groups text {
-  fill: #2dd4bf;
-  font-family: var(--pico-font-family-sans-serif);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.hero-art .legend text {
-  fill: #94a3b8;
-  font-family: var(--pico-font-family-sans-serif);
-  font-size: 12px;
-}
-
-.hero-art .card-glow {
-  fill: #0d9488;
-  opacity: 0.55;
-  filter: url(#card-blur);
-}
-
-.hero-art .card-body {
-  fill: #0f172a;
-  stroke: url(#card-stroke);
-  stroke-width: 1;
-}
-
-.hero-art .card circle {
-  fill: #334155;
-}
-
-.hero-art .card text {
-  fill: #f8fafc;
-  font-family: var(--pico-font-family-monospace);
-  font-size: 14px;
-}
-
-.hero-art .card .muted {
-  fill: #94a3b8;
-}
-
-.hero-art .card .kw {
-  fill: #5eead4;
-}
-
-.hero-art .card .fn {
-  fill: #fbbf24;
-}
-
-/* Section rhythm: one gap between sections, never doubled. */
-body > main {
-  padding-block: 0 var(--space-section);
-}
-
-main > section {
-  margin: 0;
-  padding-top: var(--space-section);
-}
-
-main > section > h2 {
-  margin-bottom: 1rem;
-  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-/* The intro paragraph under a heading: readable width, then a fixed gap. */
-main > section > h2 + p {
-  max-width: var(--measure);
-  margin-bottom: var(--space-block);
-  font-size: 1.0625rem;
-  color: var(--pico-muted-color);
-}
-
-main > section > h2:not(:has(+ p)) {
-  margin-bottom: var(--space-block);
-}
-
-main > section > h3 {
-  margin-block: var(--space-block) 0.75rem;
-}
-
-main > section p {
-  max-width: var(--measure);
-}
-
-/* Cards in a grid space by the grid gap, not their own margins. */
-.grid {
-  gap: var(--space-gap);
-}
-
-.grid > article,
-.grid > pre,
-.features article {
-  margin: 0;
-}
-
-.grid + * {
-  margin-top: var(--space-gap);
-}
-
-/* Use cases: stacked full width, so their code blocks have room. */
-.use-cases {
-  display: grid;
-  gap: var(--space-gap);
-}
-
-.use-cases > article {
-  margin: 0;
-}
-
-.use-cases pre:last-child,
-.grid > pre {
-  margin-bottom: 0;
-}
-
-details {
-  margin-bottom: 0.5rem;
-}
-
-/* Features */
-.features {
-  display: grid;
-  gap: var(--space-gap);
-}
-
-@media (min-width: 576px) {
-  .features {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .features {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.features article {
-  margin: 0;
-  border: 1px solid var(--pico-muted-border-color);
-  box-shadow: none;
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.features article:hover {
-  border-color: var(--pico-primary-underline);
-  transform: translateY(-2px);
-}
-
-.features h3 {
-  margin-block: 1rem 0.5rem;
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.features p {
-  margin: 0;
-  color: var(--pico-muted-color);
-}
-
-.icon {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: var(--pico-primary);
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-art .pulses {
-    display: none;
-  }
-
-  .features article {
-    transition: none;
-  }
-
-  .features article:hover {
-    transform: none;
-  }
-}
-
-/* Footer: the shared Ember Workbench footer (workbench-footer.css) on the site's
-   accent and content width. Pico follows the OS scheme but sets no color-scheme, so
-   the footer's light-dark() colours need it here; data-theme is handled by the kit. */
-.wb-footer {
-  --wb-accent: var(--pico-primary);
-  --wb-max: 1200px;
-}
-
-@media only screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .wb-footer {
-    color-scheme: dark;
-  }
-}
-
-/* Code blocks: one editor-style surface in both schemes. Pico pads the inner
-   <code> and Prism pads the <pre>; only the <pre> pads here, so indents don't double. */
-pre,
-pre[class*='language-'] {
-  margin: 0 0 var(--pico-typography-spacing-vertical);
-  padding: 1.25rem 1.5rem;
-  overflow-x: auto;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: 12px;
-  background: #0d1117;
-  color: #e2e8f0;
-  font-size: clamp(0.75rem, 0.65rem + 0.35vw, 0.875rem);
-  line-height: 1.65;
-  tab-size: 2;
-}
-
-pre > code,
-pre > code[class*='language-'] {
-  display: block;
-  padding: 0;
-  background: none;
-  color: inherit;
-  font-family: var(--pico-font-family-monospace);
-  font-size: inherit;
-  line-height: inherit;
-  text-shadow: none;
-  /* Wrap long lines instead of scrolling sideways. */
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-/* Side-by-side code pairs only once each half is wide enough to read. */
-@media (max-width: 1099px) {
-  .grid:has(> article > pre, > pre) {
-    grid-template-columns: 1fr;
-  }
-}
-
-:root:not([data-theme='dark']) pre {
-  border-color: transparent;
-}
-
-td img {
-  display: block;
-  margin-block: 0.15rem;
-}
-
-/* real-enums hero pieces: the raw strings on the left and the rendered UI below the card. */
-.hero-art .wire rect {
-  fill: rgb(245 158 11 / 0.08);
-  stroke: rgb(245 158 11 / 0.5);
-  stroke-width: 1;
-}
-
-.hero-art .wire text {
-  fill: #fbbf24;
-  font-family: var(--pico-font-family-monospace);
-  font-size: 13px;
-  text-anchor: middle;
-}
-
-.hero-art .card text {
-  font-size: 12.5px;
-}
-
-.hero-art .ui .group {
-  fill: #2dd4bf;
-  font-family: var(--pico-font-family-sans-serif);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-anchor: middle;
-  text-transform: uppercase;
-}
-
-.hero-art .ui .badge {
-  fill: #dbeafe;
-}
-
-.hero-art .ui .badge-text {
-  fill: #1e40af;
-}
-
-.hero-art .ui .button {
-  fill: #0d9488;
-}
-
-.hero-art .ui .button-text {
-  fill: #fff;
-}
-
-.hero-art .ui :is(.badge-text, .button-text) {
-  font-family: var(--pico-font-family-sans-serif);
-  font-size: 13px;
-  font-weight: 500;
-  text-anchor: middle;
-}
-
-.hero code {
-  padding: 0.05em 0.3em;
-  background: rgb(255 255 255 / 0.08);
-  color: inherit;
-}
-
-.features {
-  margin-top: var(--space-block);
-}
-
-.install-block pre {
-  margin-bottom: var(--space-gap);
-}
-
-#react details pre {
-  margin-bottom: 1rem;
-}
-
-/* Guide: a sticky contents column beside the sections; stacked on narrow screens. */
-.brand-link {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: inherit;
-}
-
-.guide {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: 3rem;
-}
-
-.guide > section {
-  min-width: 0;
-  padding-top: 3.5rem;
-}
-
-.guide-toc nav {
-  padding-top: 2rem;
-}
-
-.guide-toc ul {
-  margin: 0 0 1.25rem;
-  padding: 0;
-}
-
-.guide-toc li {
-  list-style: none;
-  margin: 0;
-  padding: 0.15rem 0;
-}
-
-.guide-toc a {
-  color: var(--pico-muted-color);
-  text-decoration: none;
-}
-
-.guide-toc a:hover {
-  color: var(--pico-primary);
-}
-
-@media (min-width: 900px) {
-  .guide {
-    grid-template-columns: 13rem minmax(0, 1fr);
-  }
-
-  .guide > section {
-    grid-column: 2;
-  }
-
-  .guide-toc {
-    grid-column: 1;
-    grid-row: 1 / span 20;
-  }
-
-  .guide-toc nav {
-    position: sticky;
-    top: 4rem;
-  }
+.token:is(.comment, .shebang) {
+  color: #9da0a6;
 }
 
 /* The "#" link of a section heading, to share it. It shows on hover or focus. */
 .section-link {
-  margin-inline-start: 0.4rem;
-  color: var(--pico-muted-color);
+  margin-left: 10px;
+  color: #a0a3a9;
   font-weight: 400;
   text-decoration: none;
   opacity: 0;
-  transition: opacity 0.15s;
 }
 
 h2:hover > .section-link,
@@ -743,83 +61,140 @@ h2:hover > .section-link,
   }
 }
 
-/* A jump to a section link stops below the sticky bar. Pixels, because Pico makes rem larger
-   on a wide screen. */
-html {
-  scroll-padding-top: 72px;
+/* ---- the landing page ---- */
+.wb-page .top h1 {
+  font-size: clamp(38px, 4.03cqw, 58px);
 }
 
-/* The bar is dark in both themes, so it is one piece with the hero. It is the bar of the
-   skillsaw site: the same colour, line, height and type on each Workbench site. */
-body .site-nav {
-  background: #0b0b14;
-  border-bottom: 1px solid rgb(255 255 255 / 0.12);
-  box-shadow: none;
-  color-scheme: dark;
+.wb-page .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 20px;
 }
 
-body .site-nav > .container {
-  min-height: 56px;
-  padding-block: 0;
+.wb-page main :is(p, li, td) > a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+  text-underline-offset: 3px;
 }
 
-body .site-nav ul,
-body .site-nav li {
-  margin-block: 0;
-  padding-block: 0;
+.wb-page main :is(p, li, td) > a:hover {
+  text-decoration-color: #fff;
 }
 
-body .site-nav a,
-body .site-nav a:visited {
-  color: #cbd5e1 !important;
-  font-size: 15px;
-  font-weight: 500;
+.wb-page main .rel li > a {
   text-decoration: none;
 }
 
-body .site-nav a:hover,
-body .site-nav .brand a,
-body .site-nav a.brand,
-body .site-nav .brand-link,
-body .site-nav .brand-link strong {
-  color: #f8fafc !important;
+.wb-page h2 {
+  max-width: 17em;
 }
 
-body .site-nav a.brand,
-body .site-nav .brand a,
-body .site-nav .brand-link {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+.wb-page .duo {
+  display: grid;
 }
 
-body .site-nav button,
-body .site-nav [role='button'] {
-  color: #f8fafc;
-  background: rgb(255 255 255 / 0.08);
-  border-color: rgb(255 255 255 / 0.12);
+.wb-page .duo > div {
+  min-width: 0;
 }
 
-body .site-nav :focus-visible {
-  outline-color: #f8fafc;
+.wb-page .duo > div + div {
+  border-left: 1px solid rgb(255 255 255 / 0.08);
+  background: #1f2022;
 }
 
-@media (max-width: 575px) {
-  body .site-nav a,
-  body .site-nav a:visited {
-    font-size: 14px;
+.wb-page .win + .win {
+  margin-top: 20px;
+}
+
+.wb-page .flow > p {
+  max-width: 44em;
+  color: #b5b7bc;
+}
+
+.wb-page .top-side {
+  align-items: start;
+}
+
+.wb-page .flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.wb-page .flow > .win {
+  margin-top: 0;
+}
+
+.wb-page .below {
+  padding-top: 32px;
+}
+
+.wb-page .part {
+  padding-top: 28px;
+  font-size: 20px;
+}
+
+/* A text under the code, in the same box. */
+.wb-page .win .cb + p {
+  padding: 0 26px 24px;
+  color: #b5b7bc;
+  font-size: 15.5px;
+}
+
+/* A second code block in the same box. */
+.wb-page .cb + .cb,
+.wb-page .cb + p + .cb {
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+/* The React libraries: one row for each, open or closed. */
+.wb-page .lib {
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.wb-page .lib:last-child {
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.wb-page .lib > summary {
+  padding: 16px 0;
+  font-weight: 600;
+  font-size: 16.5px;
+  cursor: pointer;
+}
+
+.wb-page .lib > .win {
+  margin-top: 0;
+}
+
+.wb-page .lib > .win + .win {
+  margin-top: 14px;
+}
+
+.wb-page .lib > p {
+  max-width: 44em;
+  padding-top: 14px;
+  color: #b5b7bc;
+}
+
+.wb-page .lib[open] {
+  padding-bottom: 24px;
+}
+
+.wb-page .rel img {
+  flex: none;
+}
+
+.wb-page main > section:last-child {
+  padding-bottom: 112px;
+}
+
+@container (max-width: 700px) {
+  .wb-page .duo > div + div {
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    border-left: 0;
   }
-}
-
-/* A wood grain under the hero, the same on each Workbench site. It is drawn by an SVG filter:
-   long, thin noise, cut into bands. */
-.hero-band > .wood {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1600'%20height%3D'900'%20viewBox%3D'0%200%201600%20900'%20preserveAspectRatio%3D'none'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.0006%200.009'%20numOctaves%3D'2'%20seed%3D'11'%2F%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%201%20%200%200%200%200%200.83%20%200%200%200%200%200.64%20%201%200%200%200%200'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'table'%20tableValues%3D'0%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D'1600'%20height%3D'900'%20filter%3D'url(%23g)'%20opacity%3D'1'%2F%3E%3C%2Fsvg%3E")
-    center / cover no-repeat;
-  opacity: 0.12;
 }

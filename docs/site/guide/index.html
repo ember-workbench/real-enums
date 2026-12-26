@@ -19,87 +19,105 @@
     />
     <link rel="canonical" href="https://ember-workbench.dev/real-enums/guide/" />
     <link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
-    />
+    <meta name="theme-color" content="#1b1c1e" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- The font loads after the first paint; the system font shows until then. -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..500&family=Mona+Sans:wght@400..700&display=swap"
+      media="print"
+      onload="this.media = 'all'"
     />
     <link rel="stylesheet" href="../site.css" />
+    <link rel="stylesheet" href="../guide.css" />
+    <link rel="stylesheet" href="../workbench-guide.css" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <link rel="stylesheet" href="../workbench-footer.css" />
     <link rel="stylesheet" href="../vendor/scribe-palette/palette.css" />
     <script type="module" src="../vendor/scribe-palette/palette.js"></script>
+    <script src="../site.js" defer></script>
   </head>
   <body>
-    <nav class="site-nav">
-      <div class="container">
-        <ul>
-          <li class="brand">
-            <a href="../" class="brand-link"
-              ><img src="../logo.svg" alt="" width="28" height="28" /><strong>real-enums</strong></a
-            >
-          </li>
-        </ul>
-        <ul>
-          <li><a href="./" aria-current="page">Guide</a></li>
-          <li><a href="../api/">API</a></li>
-          <li class="wide-only"><a href="../#examples">Examples</a></li>
-          <li class="wide-only">
-            <a href="https://github.com/ember-workbench/real-enums">GitHub</a>
-          </li>
-          <li>
-            <div
-              data-scribe-palette
-              data-index="../search-index.json"
-              data-label="Search the guide"
-            ></div>
-          </li>
-        </ul>
-      </div>
-    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- workbench-header: written by scripts/workbench-footer/footer.mjs; do not edit -->
+    <!-- prettier-ignore -->
+    <header class="wb-header">
+<div class="wb-bar">
+<a class="wb-home" href="https://ember-workbench.dev/" aria-label="Ember Workbench"><img src="https://ember-workbench.dev/images/logo.svg" alt="" width="26" height="26"><span>Ember Workbench</span></a>
+<a class="wb-tool" href="../"><img src="../logo.svg" alt="" width="26" height="26">Real Enums</a>
+<nav class="wb-nav" aria-label="Site">
+<ul>
+<li><a href="https://ember-workbench.dev/#tools">Tools</a></li>
+<li><a href="../guide/" aria-current="page">Guide</a></li>
+<li><a href="https://github.com/ember-workbench/real-enums">GitHub</a></li>
+</ul>
+</nav>
+<a class="wb-search" data-workbench-search="header" href="https://ember-workbench.dev/?q=" aria-label="Search this site and the Workbench"><svg viewBox="0 0 22 22" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5 20 20"/></svg><span class="wb-search-label">Search</span><span class="wb-search-key" aria-hidden="true"></span></a>
+<details class="wb-menu">
+<summary>Menu</summary>
+<nav aria-label="Site menu">
+<ul>
+<li><a href="https://ember-workbench.dev/#tools">Tools</a></li>
+<li><a href="../guide/" aria-current="page">Guide</a></li>
+<li><a href="https://github.com/ember-workbench/real-enums">GitHub</a></li>
+</ul>
+</nav>
+</details>
+</div>
+</header>
+    <!-- /workbench-header -->
+    <!-- The Scribe palette of this site. On ember-workbench.dev the palette of the Workbench takes its place. -->
+    <div
+      data-scribe-palette
+      data-index="../search-index.json"
+      data-label="Search the guide"
+      hidden
+    ></div>
 
-    <main class="container guide">
-      <aside class="guide-toc" aria-label="Guide contents">
-        <nav>
-          <p class="eyebrow">Getting started</p>
+    <main id="main" class="guide-layout guide-prose">
+      <details class="guide-sidebar" open>
+        <summary>Contents</summary>
+        <nav aria-label="Guide contents">
           <ul>
-            <li><a href="#install">Install</a></li>
-            <li><a href="#copy">Copy the source</a></li>
-            <li><a href="#define">Define an enum</a></li>
-          </ul>
-          <p class="eyebrow">Using enums</p>
-          <ul>
-            <li><a href="#behaviour">Behaviour on the value</a></li>
-            <li><a href="#predicates">Predicates</a></li>
-            <li><a href="#match">Exhaustive matching</a></li>
-          </ul>
-          <p class="eyebrow">Going further</p>
-          <ul>
-            <li><a href="#data-layers">Data layers</a></li>
-            <li><a href="#codegen">Generate enums from a contract</a></li>
-            <li><a href="#validation">Validation</a></li>
-            <li><a href="#i18n">Translating labels</a></li>
-            <li><a href="#agents">For AI agents</a></li>
-          </ul>
-          <p class="eyebrow">Reference</p>
-          <ul>
-            <li><a href="#api">API</a></li>
+            <li>
+              Getting started
+              <ul>
+                <li><a href="#install">Install</a></li>
+                <li><a href="#copy">Copy the source</a></li>
+                <li><a href="#define">Define an enum</a></li>
+              </ul>
+            </li>
+            <li>
+              Using enums
+              <ul>
+                <li><a href="#behaviour">Behaviour on the value</a></li>
+                <li><a href="#predicates">Predicates</a></li>
+                <li><a href="#match">Exhaustive matching</a></li>
+              </ul>
+            </li>
+            <li>
+              Going further
+              <ul>
+                <li><a href="#data-layers">Data layers</a></li>
+                <li><a href="#codegen">Generate enums from a contract</a></li>
+                <li><a href="#validation">Validation</a></li>
+                <li><a href="#i18n">Translating labels</a></li>
+                <li><a href="#agents">For AI agents</a></li>
+              </ul>
+            </li>
+            <li>
+              Reference
+              <ul>
+                <li><a href="#api">API</a></li>
+              </ul>
+            </li>
           </ul>
         </nav>
-      </aside>
+      </details>
 
       <section id="install">
-        <p class="eyebrow">Getting started</p>
         <h2>Install</h2>
         <p>
           Install one package for the enum itself. Then add the adapter for your data layer, if you
@@ -109,8 +127,8 @@
           >).
         </p>
         <pre><code class="language-bash">npm i @real-enums/core</code></pre>
-        <div class="overflow-auto">
-          <table class="striped">
+        <div class="table-wrap">
+          <table>
             <thead>
               <tr>
                 <th scope="col">Data layer</th>
@@ -162,7 +180,6 @@
       </section>
 
       <section id="copy">
-        <p class="eyebrow">Getting started</p>
         <h2>Copy the source</h2>
         <p>
           Use the adapters from npm, or copy their source into your app and own it. The
@@ -230,8 +247,8 @@ npx @real-enums/cli@latest add warp-drive --dry-run
 npx @real-enums/cli@latest add warp-drive --diff legacy.ts
 # Use the new version
 npx @real-enums/cli@latest add warp-drive --overwrite</code></pre>
-        <div class="overflow-auto">
-          <table class="striped">
+        <div class="table-wrap">
+          <table>
             <thead>
               <tr>
                 <th scope="col">Option</th>
@@ -273,7 +290,6 @@ npx @real-enums/cli@latest add warp-drive --overwrite</code></pre>
       </section>
 
       <section id="define">
-        <p class="eyebrow">Getting started</p>
         <h2>Define an enum</h2>
         <p>
           An enum is a class. Each value is a static member. Declare it with
@@ -327,7 +343,6 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
       </section>
 
       <section id="behaviour">
-        <p class="eyebrow">Using enums</p>
         <h2>Behaviour on the value</h2>
         <p>
           The label, the badge class and what comes next are getters. Templates thus ask the value.
@@ -352,7 +367,6 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
       </section>
 
       <section id="predicates">
-        <p class="eyebrow">Using enums</p>
         <h2>Predicates</h2>
         <p>
           <code>@is()</code> and <code>@isNot()</code> are booleans named after a static member. A
@@ -367,7 +381,6 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
       </section>
 
       <section id="match">
-        <p class="eyebrow">Using enums</p>
         <h2>Exhaustive matching</h2>
         <p>
           <code>Cls.match(value)</code> branches on a member. The compiler checks that you handle
@@ -386,8 +399,8 @@ const canEdit = (state: OrderState) =&gt;
     .when([OrderState.Pending], () =&gt; true)
     .otherwise(() =&gt; false)</code></pre>
         <h3>What the compiler catches</h3>
-        <div class="overflow-auto">
-          <table class="striped">
+        <div class="table-wrap">
+          <table>
             <thead>
               <tr>
                 <th scope="col">Mistake</th>
@@ -460,7 +473,6 @@ const canEdit = (state: OrderState) =&gt;
       </section>
 
       <section id="data-layers">
-        <p class="eyebrow">Going further</p>
         <h2>Data layers</h2>
         <p>
           Your API sends strings. Each adapter turns them into members on the way in, and back into
@@ -489,7 +501,6 @@ const { parse, serialize } = OrderState.codec()</code></pre>
       </section>
 
       <section id="codegen">
-        <p class="eyebrow">Going further</p>
         <h2>Generate enums from a contract</h2>
         <p>
           If your API has an OpenAPI, JSON:API or GraphQL contract, do not write the enums by hand.
@@ -532,7 +543,6 @@ export default useRecommendedStore({
       </section>
 
       <section id="validation">
-        <p class="eyebrow">Going further</p>
         <h2>Validation</h2>
         <p>
           <code>realEnum(Cls)</code> is a strict Standard Schema v1 validator. Use it with anything
@@ -546,7 +556,6 @@ realEnum(OrderState)['~standard'].validate('nope') // { issues: [...] }</code></
       </section>
 
       <section id="i18n">
-        <p class="eyebrow">Going further</p>
         <h2>Translating labels</h2>
         <p>
           Give an enum a <code>static i18n</code> key. Set a translator once. Then the enum's labels
@@ -577,7 +586,6 @@ export const messages = messagesFor(Priority)</code></pre>
       </section>
 
       <section id="agents">
-        <p class="eyebrow">Going further</p>
         <h2>For AI agents</h2>
         <p>
           If an AI coding agent writes code against real-enums, point it at
@@ -611,10 +619,9 @@ export const messages = messagesFor(Priority)</code></pre>
       </section>
 
       <section id="api">
-        <p class="eyebrow">Reference</p>
         <h2>API</h2>
-        <div class="overflow-auto">
-          <table class="striped">
+        <div class="table-wrap">
+          <table>
             <thead>
               <tr>
                 <th scope="col">Member</th>
@@ -695,16 +702,16 @@ export const messages = messagesFor(Priority)</code></pre>
     <footer class="wb-footer">
 <div class="wb-inner">
 <div class="wb-row">
-<p class="wb-brand"><a class="wb-name" href="../"><img src="../logo.svg" alt="" width="24" height="24">real-enums</a> <span>MIT © <a class="wb-holder" href="https://joegaudet.com/"><img src="https://ember-workbench.dev/images/joe.webp" alt="" width="22" height="22">Joe Gaudet</a></span></p>
+<a class="wb-name" href="../"><img src="../logo.svg" alt="" width="30" height="30">Real Enums</a>
 <ul class="wb-links">
 <li><a href="../">Home</a></li>
+<li><a href="../api/">API</a></li>
 <li><a href="https://github.com/ember-workbench/real-enums">GitHub</a></li>
 <li><a href="../llms.txt">llms.txt</a></li>
 <li><a href="https://github.com/ember-workbench/real-enums/blob/main/CONTRIBUTING.md">Contributing</a></li>
 </ul>
+<a class="wb-search" data-workbench-search="footer" href="https://ember-workbench.dev/?q=" aria-label="Search all the tools"><svg viewBox="0 0 22 22" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5 20 20"/></svg><span class="wb-search-label">Search</span><span class="wb-search-key" aria-hidden="true"></span></a>
 </div>
-<div class="wb-family">
-<a href="https://ember-workbench.dev/"><img src="https://ember-workbench.dev/images/logo.svg" alt="" width="16" height="16"> Part of Ember Workbench</a>
 <div class="wb-kinds">
 <div class="wb-kind"><span>Libraries</span>
 <ul class="wb-tools" data-kind="library">
@@ -712,16 +719,20 @@ export const messages = messagesFor(Priority)</code></pre>
 <li><a href="https://ember-workbench.dev/formwright/"><img src="https://ember-workbench.dev/images/logos/ember-formwright.svg" alt="" width="16" height="16">Formwright</a></li>
 <li><a href="https://ember-workbench.dev/lattice/"><img src="https://ember-workbench.dev/images/logos/ember-lattice.svg" alt="" width="16" height="16">Lattice</a></li>
 <li><a href="https://ember-workbench.dev/switchyard/"><img src="https://ember-workbench.dev/images/logos/switchyard.svg" alt="" width="16" height="16">Switchyard</a></li>
-<li><a href="https://ember-workbench.dev/truss/"><img src="https://ember-workbench.dev/images/logos/truss.svg" alt="" width="16" height="16">Truss</a></li>
 <li><a href="https://ember-workbench.dev/dovetail/"><img src="https://ember-workbench.dev/images/logos/dovetail.svg" alt="" width="16" height="16">Dovetail</a></li>
+<li><a href="https://ember-workbench.dev/ledger/"><img src="https://ember-workbench.dev/images/logos/ledger.svg" alt="" width="16" height="16">Ledger</a></li>
+<li><a href="https://ember-workbench.dev/inlay/"><img src="https://ember-workbench.dev/images/logos/inlay.svg" alt="" width="16" height="16">Inlay</a></li>
 <li><a href="https://ember-workbench.dev/real-enums/" aria-current="page"><img src="https://ember-workbench.dev/images/logos/real-enums.svg" alt="" width="16" height="16">Real Enums</a></li>
 <li><a href="https://ember-workbench.dev/millwork/"><img src="https://ember-workbench.dev/images/logos/millwork.svg" alt="" width="16" height="16">Millwork</a></li>
+<li><a href="https://ember-workbench.dev/truss/"><img src="https://ember-workbench.dev/images/logos/truss.svg" alt="" width="16" height="16">Truss</a></li>
 <li><a href="https://ember-workbench.dev/veneer/"><img src="https://ember-workbench.dev/images/logos/veneer.svg" alt="" width="16" height="16">Veneer</a></li>
 <li><a href="https://ember-workbench.dev/marquetry/"><img src="https://ember-workbench.dev/images/logos/ember-marquetry.svg" alt="" width="16" height="16">Marquetry</a></li>
 <li><a href="https://ember-workbench.dev/meridian/"><img src="https://ember-workbench.dev/images/logos/meridian.svg" alt="" width="16" height="16">Meridian</a></li>
 <li><a href="https://ember-workbench.dev/spline/"><img src="https://ember-workbench.dev/images/logos/spline.svg" alt="" width="16" height="16">Spline</a></li>
 <li><a href="https://ember-workbench.dev/scribe/"><img src="https://ember-workbench.dev/images/logos/scribe.svg" alt="" width="16" height="16">Scribe</a></li>
 <li><a href="https://ember-workbench.dev/harnessed/"><img src="https://ember-workbench.dev/images/logos/harnessed.svg" alt="" width="16" height="16">Harnessed</a></li>
+<li><a href="https://ember-workbench.dev/foreman/"><img src="https://ember-workbench.dev/images/logos/foreman.svg" alt="" width="16" height="16">Foreman</a></li>
+<li><a href="https://ember-workbench.dev/biscuit/"><img src="https://ember-workbench.dev/images/logos/biscuit.svg" alt="" width="16" height="16">Biscuit</a></li>
 </ul>
 </div>
 <div class="wb-kind"><span>Apps</span>
@@ -734,10 +745,19 @@ export const messages = messagesFor(Priority)</code></pre>
 <div class="wb-kind"><span>Tooling</span>
 <ul class="wb-tools" data-kind="tooling">
 <li><a href="https://ember-workbench.dev/jig/"><img src="https://ember-workbench.dev/images/logos/jig.svg" alt="" width="16" height="16">Jig</a></li>
+<li><a href="https://ember-workbench.dev/till/"><img src="https://ember-workbench.dev/images/logos/till.svg" alt="" width="16" height="16">Till</a></li>
+<li><a href="https://ember-workbench.dev/railyard/"><img src="https://ember-workbench.dev/images/logos/railyard.svg" alt="" width="16" height="16">Railyard</a></li>
 <li><a href="https://ember-workbench.dev/skillsaw/"><img src="https://ember-workbench.dev/images/logos/skillsaw.svg" alt="" width="16" height="16">Skillsaw</a></li>
 </ul>
 </div>
 </div>
+<div class="wb-end">
+<p class="wb-brand">MIT © <a class="wb-holder" href="https://joegaudet.com/"><img src="https://ember-workbench.dev/images/joe.webp" alt="" width="22" height="22">Joe Gaudet</a></p>
+<p class="wb-family"><a href="https://ember-workbench.dev/"><img src="https://ember-workbench.dev/images/logo.svg" alt="" width="16" height="16"> Part of Ember Workbench</a></p>
+<ul class="wb-links">
+<li><a href="https://ember-workbench.dev/status/">Status</a></li>
+<li><a href="https://ember-workbench.dev/knowledge-base/">Knowledge base</a></li>
+</ul>
 </div>
 </div>
 </footer>

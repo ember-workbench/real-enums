@@ -66,7 +66,7 @@ test('the guide has a "Copy the source" section in its contents', () => {
   assert.match(section(guide, 'copy'), /real-enums\.json/)
 })
 
-test('the landing page has the copy command in the hero, and "Or copy the source in"', () => {
+test('the landing page has the copy command, and "Or copy the source in"', () => {
   assert.match(site, /<code>npx @real-enums\/cli add warp-drive<\/code>/)
   assert.match(site, /<h3>Or copy the source in<\/h3>/)
   assert.match(site, /href="guide\/#copy"/)

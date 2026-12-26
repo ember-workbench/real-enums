@@ -1,74 +1,206 @@
-/* The API reference (TypeDoc's default theme) in the marketing site's look: its palette, Inter,
-   Pico's background and text colours, and the sticky blurred nav with the logo. TypeDoc copies
-   this to api/assets/custom.css. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
+/* The API reference (TypeDoc's default theme) in the look of the guide: its colours, its fonts,
+   its column of 1040px and its 200px contents. TypeDoc copies this to api/assets/custom.css.
+   scripts/typedoc-site.mjs adds the shared header and footer, and selects the dark scheme. */
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..500&family=Mona+Sans:wght@400..700&display=swap');
 
 :root {
-  --brand-teal: #0d9488;
-  --brand-amber: #f59e0b;
+  --brand-teal: #7eccc4;
 
-  /* Pico's light scheme */
-  --light-color-background: #fff;
-  --light-color-background-secondary: #f8fafc;
-  --light-color-background-navbar: rgb(255 255 255 / 0.8);
-  --light-color-accent: #e2e8f0;
-  --light-color-text: #373c44;
-  --light-color-text-aside: #646b79;
-  --light-color-link: var(--brand-teal);
-  --light-color-focus-outline: rgb(13 148 136 / 0.4);
+  /* The height of the shared header. TypeDoc uses it for the sticky contents and the anchors. */
+  --dim-header-height: 61px;
 
-  /* Pico's dark scheme, with the site's lighter teal */
-  --dark-color-background: #13171f;
-  --dark-color-background-secondary: #181c25;
-  --dark-color-background-navbar: rgb(19 23 31 / 0.8);
-  --dark-color-accent: #2a3140;
-  --dark-color-text: #c2c7d0;
-  --dark-color-text-aside: #7b8495;
-  --dark-color-link: #2dd4bf;
-  --dark-color-focus-outline: rgb(45 212 191 / 0.4);
+  --dark-color-background: #1b1c1e;
+  --dark-color-background-secondary: #232427;
+  --dark-color-background-active: #2b2c30;
+  --dark-color-accent: #37383c;
+  --dark-color-text: #ededee;
+  --dark-color-text-aside: #a9acb1;
+  --dark-color-link: var(--brand-teal);
+  --dark-color-focus-outline: #fff;
+  --dark-code-background: #232427;
+
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: #54565d transparent;
 }
 
 body {
+  margin: 0;
   font-family:
-    Inter,
+    'Mona Sans',
     system-ui,
     -apple-system,
     'Segoe UI',
     Roboto,
-    'Helvetica Neue',
-    Arial,
     sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
+code,
+pre,
+.tsd-signature {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+pre,
+.tsd-signature {
+  border-color: rgb(255 255 255 / 0.1);
+  border-radius: 14px;
+}
+
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.022em;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+h3,
+h4,
+h5 {
+  font-weight: 600;
+}
+
+.col-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tsd-signatures .tsd-signature {
+  border-width: 1px;
+}
+
+.container {
+  box-sizing: border-box;
+  width: min(1040px, 100% - 40px);
+  max-width: none;
+  margin-inline: auto;
+  padding: 0;
+}
+
+/* The second row: the name of the reference and the search of its symbols. It scrolls away, so
+   the shared header is the only bar that stays. */
 .tsd-page-toolbar {
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  position: static;
+  border: 0;
+  background: none;
 }
 
-.tsd-toolbar-contents .title {
+.tsd-toolbar-contents {
+  height: auto;
+  padding-top: 28px;
+}
+
+.tsd-toolbar-contents > .title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.tsd-toolbar-contents > .title::after {
+  content: ' API reference';
+}
+
+#tsd-search-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-weight: 700;
-}
-
-.tsd-toolbar-contents .title::before {
-  content: '';
-  width: 28px;
-  height: 28px;
-  background: url('../../logo.svg') center / contain no-repeat;
-}
-
-#tsd-toolbar-links a {
-  color: var(--color-text-aside);
-  font-weight: 500;
-}
-
-#tsd-toolbar-links a:hover {
+  gap: 10px;
+  width: auto;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #2b2c30;
   color: var(--color-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 1;
+}
+
+#tsd-search-trigger::after {
+  content: 'Search the symbols';
+}
+
+#tsd-search-trigger:hover {
+  background: #37393f;
+}
+
+/* The site has one scheme. */
+.tsd-theme-toggle {
+  display: none;
 }
 
 a.tsd-anchor-link,
 .tsd-signature-type {
   color: var(--color-link);
+}
+
+/* The credit of TypeDoc is on the line of the column. */
+.tsd-generator {
+  width: min(1040px, 100% - 40px);
+  margin: 0 auto;
+  color: var(--color-text-aside);
+  font-size: 14px;
+}
+
+footer.wb-footer {
+  max-height: none;
+}
+
+@media (max-width: 769px) {
+  /* TypeDoc makes a heading 24px wider on each side. The margin of the page is 20px here. */
+  .col-content .tsd-anchor-link {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .tsd-toolbar-contents > .title {
+    font-size: 16px;
+  }
+
+  #tsd-search-trigger::after {
+    content: 'Symbols';
+  }
+}
+
+@media (min-width: 770px) {
+  .tsd-generator,
+  .container {
+    width: min(1040px, 100% - 80px);
+  }
+
+  .container-main {
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-areas: 'sidebar content';
+    gap: 56px;
+  }
+
+  .col-content {
+    padding: 0;
+  }
+
+  .col-sidebar {
+    display: block;
+    position: sticky;
+    top: var(--dim-header-height);
+    align-self: start;
+    max-height: calc(100vh - var(--dim-header-height));
+    overflow: auto;
+  }
+
+  .page-menu,
+  .site-menu {
+    position: static;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .site-menu {
+    padding-top: 24px;
+  }
 }
