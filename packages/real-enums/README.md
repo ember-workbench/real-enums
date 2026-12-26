@@ -56,7 +56,7 @@ and a dropdown is built from the enum itself:
 {{/each}}
 ```
 
-Site and live examples: **https://joegaudet.com/real-enums/**
+Site and live examples: **https://ember-workbench.dev/real-enums/**
 
 ## Install
 
@@ -259,7 +259,7 @@ them all. real-enums declares the types itself and has no i18n dependency.
 
 ## Writing it with an AI agent
 
-Point the agent at **https://joegaudet.com/real-enums/llms.txt**. The rules that matter most:
+Point the agent at **https://ember-workbench.dev/real-enums/llms.txt**. The rules that matter most:
 declare members with `Cls.of()`, branch with `Cls.match(...).exhaustive()` instead of
 `if`/`switch` over members, use members as cases (never strings), and fix a `match` type error
 by handling the member it names, not with a cast.

@@ -1,6 +1,6 @@
 {
   "name": "@real-enums/warp-drive",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "description": "real-enums for WarpDrive and ember-data: one @attr(\"enum\") transform for every enum, and schema Transformations.",
   "keywords": [
     "ember-addon",
@@ -13,11 +13,11 @@
   "author": "Joe Gaudet joe@joegaudet.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/joegaudet/real-enums.git",
+    "url": "git+https://github.com/ember-workbench/real-enums.git",
     "directory": "packages/warp-drive"
   },
-  "homepage": "https://joegaudet.com/real-enums/",
-  "bugs": "https://github.com/joegaudet/real-enums/issues",
+  "homepage": "https://ember-workbench.dev/real-enums/",
+  "bugs": "https://github.com/ember-workbench/real-enums/issues",
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {

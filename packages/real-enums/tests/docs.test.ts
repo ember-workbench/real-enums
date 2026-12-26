@@ -48,7 +48,7 @@ test('the site has link-preview meta with an absolute 1200x630 PNG card', () => 
   const meta = (key: string) =>
     new RegExp(`<meta\\s+(?:property|name)="${key}"\\s+content="([^"]+)"`).exec(site)?.[1]
 
-  const base = 'https://joegaudet.com/real-enums/'
+  const base = 'https://ember-workbench.dev/real-enums/'
   expect(meta('og:url')).toBe(base)
   expect(meta('og:title')).toBeTruthy()
   expect(meta('og:description')).toBeTruthy()
@@ -67,9 +67,7 @@ test('the site has link-preview meta with an absolute 1200x630 PNG card', () => 
 test('the site footer links to the Ember Workbench page', () => {
   const footer = /<footer[\s\S]*?<\/footer>/.exec(read('../../../docs/site/index.html'))?.[0] ?? ''
   expect(footer).toMatch(
-    /<a href="https:\/\/joegaudet\.com\/ember-workbench\/"[\s\S]*?Part of Ember Workbench<\/a/,
+    /<a href="https:\/\/ember-workbench\.dev\/"[\s\S]*?Part of Ember Workbench<\/a/,
   )
-  expect(footer).toMatch(
-    /<img\s+src="https:\/\/joegaudet\.com\/ember-workbench\/images\/logo\.svg"\s+alt=""/,
-  )
+  expect(footer).toMatch(/<img\s+src="https:\/\/ember-workbench\.dev\/images\/logo\.svg"\s+alt=""/)
 })
