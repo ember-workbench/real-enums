@@ -18,7 +18,7 @@ test('the landing page is the URL of the site folder, not index.html', () => {
   assert.deepEqual(urls, ['guide/', './'])
 })
 
-test('each page loads the palette and has one target in its header', () => {
+test('each page loads the palette and has one target', () => {
   for (const file of ['palette.js', 'palette.css'])
     assert.ok(existsSync(join(SITE, 'vendor/scribe-palette', file)), `no vendor/${file}`)
   for (const { url, html } of pagesOf()) {

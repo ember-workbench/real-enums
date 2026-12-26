@@ -6,6 +6,8 @@ coverage/
 examples/*/package-lock.json
 scripts/workbench-footer/
 docs/site/workbench-footer.css
+docs/site/workbench-landing.css
+docs/site/workbench-guide.css
 # The Workbench release kit: a copy, locked by scripts/release-kit/lock.json, and the
 # workflow that it writes from release-kit.json (node scripts/release-kit/release-kit.mjs).
 scripts/release-kit/

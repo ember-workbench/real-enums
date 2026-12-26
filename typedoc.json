@@ -41,11 +41,6 @@
   "hostedBaseUrl": "https://ember-workbench.dev/real-enums/api/",
   "customCss": "docs/api.css",
   "favicon": "docs/site/favicon.svg",
-  "navigationLinks": {
-    "Home": "https://ember-workbench.dev/real-enums/",
-    "Guide": "https://ember-workbench.dev/real-enums/guide/",
-    "GitHub": "https://github.com/ember-workbench/real-enums"
-  },
   "excludeInternal": true,
   "excludePrivate": true,
   "treatWarningsAsErrors": true,

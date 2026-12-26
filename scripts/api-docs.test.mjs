@@ -1,7 +1,7 @@
 // Builds the API reference (`pnpm docs:api`, after `pnpm build`) and checks what search engines
 // and agents read from it: the pages, their meta, the sitemap and llms-full.txt.
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
@@ -33,6 +33,28 @@ test('pages carry canonical, link-preview and JSON-LD meta', () => {
 test('pages use the marketing site styles', () => {
   assert.match(read('docs/api/index.html'), /assets\/custom.css/)
   assert.match(read('docs/api/assets/custom.css'), /--brand-teal/)
+})
+
+test('every page has the shared header and footer, and the palette of the site', () => {
+  const pages = readdirSync(new URL('docs/api/', root), { recursive: true }).filter(file =>
+    file.endsWith('.html'),
+  )
+  assert.ok(pages.length > 7)
+  for (const file of pages) {
+    const page = read(`docs/api/${file}`)
+    const up = '../'.repeat(file.split(/[\\/]/).length)
+    for (const part of [
+      '<header class="wb-header">',
+      '<footer class="wb-footer">',
+      `<a class="wb-tool" href="${up}">`,
+      `data-index="${up}search-index.json"`,
+      `href="${up}workbench-footer.css"`,
+      `href="${up}vendor/scribe-palette/palette.css"`,
+      `src="${up}vendor/scribe-palette/palette.js"`,
+      `src="${up}site.js"`,
+    ])
+      assert.equal(page.split(part).length - 1, 1, `${file}: ${part}`)
+  }
 })
 
 test('the sitemap lists absolute API URLs', () => {

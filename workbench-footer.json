@@ -2,8 +2,10 @@
   "slug": "real-enums",
   "name": "real-enums",
   "logo": "logo.svg",
+  "header": true,
   "links": [
     ["Guide", "guide/"],
+    ["API", "api/"],
     ["GitHub", "https://github.com/ember-workbench/real-enums"],
     ["llms.txt", "llms.txt"],
     ["Contributing", "https://github.com/ember-workbench/real-enums/blob/main/CONTRIBUTING.md"]

@@ -38,21 +38,17 @@
       content="real-enums: Your API sends strings. Your UI gets real enums."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css"
-    />
-    <!-- Code blocks are dark in both schemes, like an editor, so one theme. -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
-    />
+    <meta name="theme-color" content="#1b1c1e" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- The font loads after the first paint; the system font shows until then. -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..500&family=Mona+Sans:wght@400..700&display=swap"
+      media="print"
+      onload="this.media = 'all'"
     />
+    <link rel="stylesheet" href="workbench-landing.css" />
     <link rel="stylesheet" href="site.css" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt" />
@@ -60,255 +56,214 @@
     <link rel="stylesheet" href="workbench-footer.css" />
     <link rel="stylesheet" href="vendor/scribe-palette/palette.css" />
     <script type="module" src="vendor/scribe-palette/palette.js"></script>
+    <script src="site.js" defer></script>
   </head>
   <body>
-    <nav class="site-nav">
-      <div class="container">
-        <ul>
-          <li class="brand">
-            <a href="https://joegaudet.com/" class="brand-link"
-              ><img src="logo.svg" alt="" width="28" height="28" /><strong>real-enums</strong></a
-            >
-          </li>
-        </ul>
-        <ul>
-          <li class="wide-only"><a href="#why">Why</a></li>
-          <li><a href="guide/">Guide</a></li>
-          <li><a href="api/">API</a></li>
-          <li class="wide-only"><a href="#ember">Ember</a></li>
-          <li class="wide-only"><a href="#react">React</a></li>
-          <li class="wide-only"><a href="#examples">Examples</a></li>
-          <li class="wide-only">
-            <a href="https://github.com/ember-workbench/real-enums">GitHub</a>
-          </li>
-          <li>
-            <div
-              data-scribe-palette
-              data-index="search-index.json"
-              data-label="Search the guide"
-            ></div>
-          </li>
-        </ul>
-      </div>
-    </nav>
-
-    <header class="hero-band">
-      <div class="wood" aria-hidden="true"></div>
-      <script>
-        // A new wood grain on each load: a random seed and grain size.
-        ;(() => {
-          const wood = document.currentScript.previousElementSibling
-          const s = Math.floor(Math.random() * 10000)
-          const f = `${(0.0004 + Math.random() * 0.0004).toFixed(5)} ${(0.007 + Math.random() * 0.005).toFixed(4)}`
-          const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900' preserveAspectRatio='none'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${f}' numOctaves='2' seed='${s}'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.83  0 0 0 0 0.64  1 0 0 0 0'/><feComponentTransfer><feFuncA type='table' tableValues='0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0'/></feComponentTransfer></filter><rect width='1600' height='900' filter='url(#g)'/></svg>`
-          wood.style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`
-        })()
-      </script>
-      <div class="container hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Enums for TypeScript, Ember and React</p>
-          <h1>Turn API strings into <span class="gradient-text">enums with behaviour</span>.</h1>
-          <p class="hero-sub">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- workbench-header: written by scripts/workbench-footer/footer.mjs; do not edit -->
+    <!-- prettier-ignore -->
+    <header class="wb-header">
+<div class="wb-bar">
+<a class="wb-home" href="https://ember-workbench.dev/"><img src="https://ember-workbench.dev/images/logo.svg" alt="" width="26" height="26"><span>Ember Workbench</span></a>
+<a class="wb-tool" href="./"><img src="logo.svg" alt="" width="26" height="26">real-enums</a>
+<nav class="wb-nav" aria-label="Site">
+<ul>
+<li><a href="https://ember-workbench.dev/#tools">Tools</a></li>
+<li><a href="guide/">Guide</a></li>
+<li><a href="https://github.com/ember-workbench/real-enums">GitHub</a></li>
+</ul>
+</nav>
+<a class="wb-search" data-workbench-search="header" href="https://ember-workbench.dev/?q=" aria-label="Search this site and the Workbench"><svg viewBox="0 0 22 22" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5 20 20"/></svg><span class="wb-search-label">Search</span><span class="wb-search-key" aria-hidden="true"></span></a>
+<details class="wb-menu">
+<summary>Menu</summary>
+<nav aria-label="Site menu">
+<ul>
+<li><a href="https://ember-workbench.dev/#tools">Tools</a></li>
+<li><a href="guide/">Guide</a></li>
+<li><a href="https://github.com/ember-workbench/real-enums">GitHub</a></li>
+</ul>
+</nav>
+</details>
+</div>
+</header>
+    <!-- /workbench-header -->
+    <!-- The Scribe palette of this site. On ember-workbench.dev the palette of the Workbench takes its place. -->
+    <div
+      data-scribe-palette
+      data-index="search-index.json"
+      data-label="Search the guide"
+      hidden
+    ></div>
+    <div class="wb-page" style="--a: #14a294; --at: #7eccc4">
+      <header class="px top" id="top">
+        <h1>Turn API strings into enums with behaviour</h1>
+        <div>
+          <p class="s2">
             Each enum is a class. The label, the badge colour and the next step are on the value.
-            Adapters convert the strings when they arrive and when they go back. The adapters
-            support WarpDrive, ember-data, TanStack Query, SWR, RTK Query, Apollo and urql.
           </p>
-          <div class="hero-actions">
-            <a href="#install" role="button">Get started</a>
-            <a href="https://github.com/ember-workbench/real-enums" role="button" class="ghost">
-              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-                <path
-                  fill="currentColor"
-                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
-                />
-              </svg>
-              GitHub
-            </a>
+          <div class="acts">
+            <a class="b1" href="#install">Get started</a
+            ><a class="b2" href="https://github.com/ember-workbench/real-enums">GitHub</a>
           </div>
-          <div class="install">
-            <span class="prompt" aria-hidden="true">$</span>
-            <code>npm i @real-enums/core</code>
-          </div>
-          <div class="install">
-            <span class="prompt" aria-hidden="true">$</span>
-            <code>npx @real-enums/cli add warp-drive</code>
-          </div>
-          <p class="install-note">
-            Then install the adapter for your data layer, or copy its source in and own it.
-          </p>
         </div>
+      </header>
+      <div
+        class="stage"
+        role="img"
+        aria-label="An example app that uses real-enums. Each tag names a part."
+      >
+        <div class="in14">
+          <div class="fg" style="height: 480px">
+            <pre
+              class="a f0 lr"
+              style="
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 520px;
+                padding: 30px 28px;
+                font-size: 13px;
+                line-height: 1.82;
+              "
+            ><i class="k">export</i> <i class="k">class</i> OrderState <i class="k">extends</i> Enum {
+  <i class="k">static</i> Pending = <i class="n">OrderState</i>.<i class="k">of</i>(<i class="t">'pending'</i>)
+  <i class="k">static</i> Shipped = <i class="n">OrderState</i>.<i class="k">of</i>(<i class="t">'shipped'</i>)
+  <i class="k">static</i> Delivered = <i class="n">OrderState</i>.<i class="k">of</i>(<i class="t">'delivered'</i>)
+  <i class="k">static</i> Cancelled = <i class="n">OrderState</i>.<i class="k">of</i>(<i class="t">'cancelled'</i>)
 
-        <svg
-          class="hero-art"
-          viewBox="0 0 720 470"
-          role="img"
-          aria-labelledby="hero-art-title"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <title id="hero-art-title">
-            Raw strings from the server become OrderState instances, through an adapter for each
-            data layer, and render as a labelled badge with the next action.
-          </title>
-          <defs>
-            <radialGradient id="hero-glow">
-              <stop offset="0" stop-color="#0d9488" stop-opacity="0.35" />
-              <stop offset="1" stop-color="#0d9488" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="card-stroke" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#2dd4bf" />
-              <stop offset="1" stop-color="#0d9488" stop-opacity="0.4" />
-            </linearGradient>
-            <filter id="card-blur" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="18" />
-            </filter>
-            <path id="rope-0" pathLength="100" d="M150 175 C185 175 185 235 220 235" />
-            <path id="rope-1" pathLength="100" d="M150 235 L220 235" />
-            <path id="rope-2" pathLength="100" d="M150 295 C185 295 185 235 220 235" />
-            <path id="rope-3" pathLength="100" d="M500 235 C535 235 535 85 570 85" />
-            <path id="rope-4" pathLength="100" d="M500 235 C535 235 535 130 570 130" />
-            <path id="rope-5" pathLength="100" d="M500 235 C535 235 535 175 570 175" />
-            <path id="rope-6" pathLength="100" d="M500 235 C535 235 535 220 570 220" />
-            <path id="rope-7" pathLength="100" d="M500 235 C535 235 535 265 570 265" />
-            <path id="rope-8" pathLength="100" d="M500 235 C535 235 535 310 570 310" />
-            <path id="rope-9" pathLength="100" d="M500 235 C535 235 535 355 570 355" />
-            <path id="rope-10" pathLength="100" d="M360 350 L360 396" />
-          </defs>
+  <i class="k">get</i> <i class="k">next</i>(): OrderState | undefined {
+    <i class="k">return</i> {
+      [<i class="n">OrderState</i>.<i class="n">Pending</i>.value]: <i class="n">OrderState</i>.Shipped,
+      [<i class="n">OrderState</i>.<i class="n">Shipped</i>.value]: <i class="n">OrderState</i>.Delivered,
+    }[this.value]
+  }
 
-          <ellipse cx="360" cy="235" rx="330" ry="230" fill="url(#hero-glow)" />
-
-          <g class="ropes">
-            <use href="#rope-0" />
-            <use href="#rope-1" />
-            <use href="#rope-2" />
-            <use href="#rope-3" />
-            <use href="#rope-4" />
-            <use href="#rope-5" />
-            <use href="#rope-6" />
-            <use href="#rope-7" />
-            <use href="#rope-8" />
-            <use href="#rope-9" />
-            <use href="#rope-10" />
-          </g>
-          <g class="pulses">
-            <use href="#rope-0" style="--i: 0" />
-            <use href="#rope-1" style="--i: 1" />
-            <use href="#rope-2" style="--i: 2" />
-            <use href="#rope-3" style="--i: 3" />
-            <use href="#rope-4" style="--i: 4" />
-            <use href="#rope-5" style="--i: 5" />
-            <use href="#rope-6" style="--i: 6" />
-            <use href="#rope-7" style="--i: 7" />
-            <use href="#rope-8" style="--i: 8" />
-            <use href="#rope-9" style="--i: 9" />
-            <use href="#rope-10" style="--i: 10" />
-          </g>
-
-          <g class="groups">
-            <text x="20" y="140">On the wire</text>
-            <text x="570" y="55">Your data layer</text>
-          </g>
-
-          <g class="wire">
-            <rect x="20" y="160" width="130" height="30" rx="15" />
-            <rect x="20" y="220" width="130" height="30" rx="15" />
-            <rect x="20" y="280" width="130" height="30" rx="15" />
-            <text x="85" y="180">"pending"</text>
-            <text x="85" y="240">"shipped"</text>
-            <text x="85" y="300">"delivered"</text>
-          </g>
-
-          <g class="nodes">
-            <rect x="570" y="70" width="130" height="30" rx="8" />
-            <rect x="570" y="115" width="130" height="30" rx="8" />
-            <rect x="570" y="160" width="130" height="30" rx="8" />
-            <rect x="570" y="205" width="130" height="30" rx="8" />
-            <rect x="570" y="250" width="130" height="30" rx="8" />
-            <rect x="570" y="295" width="130" height="30" rx="8" />
-            <rect x="570" y="340" width="130" height="30" rx="8" />
-          </g>
-          <g class="labels">
-            <text x="584" y="90">WarpDrive</text>
-            <text x="584" y="135">ember-data</text>
-            <text x="584" y="180">TanStack Query</text>
-            <text x="584" y="225">SWR</text>
-            <text x="584" y="270">RTK Query</text>
-            <text x="584" y="315">Apollo Client</text>
-            <text x="584" y="360">urql</text>
-          </g>
-
-          <g class="card">
-            <rect class="card-glow" x="240" y="140" width="240" height="190" rx="16" />
-            <rect class="card-body" x="220" y="120" width="280" height="230" rx="14" />
-            <circle cx="240" cy="140" r="4" />
-            <circle cx="254" cy="140" r="4" />
-            <circle cx="268" cy="140" r="4" />
-            <text x="236" y="178">
-              <tspan class="kw">class</tspan>
-              OrderState
-              <tspan class="kw">extends</tspan>
-              Enum {
-            </text>
-            <text x="254" y="202">
-              <tspan class="kw">static</tspan>
-              Pending
-              <tspan class="muted">= …</tspan>
-            </text>
-            <text x="254" y="226">
-              <tspan class="kw">static</tspan>
-              Shipped
-              <tspan class="muted">= …</tspan>
-            </text>
-            <text x="254" y="250">
-              <tspan class="kw">static</tspan>
-              Delivered
-              <tspan class="muted">= …</tspan>
-            </text>
-            <text x="254" y="280">
-              <tspan class="kw">get</tspan>
-              <tspan class="fn">next</tspan>
-              ()
-              <tspan class="muted">{ … }</tspan>
-            </text>
-            <text x="254" y="304">
-              <tspan class="kw">get</tspan>
-              <tspan class="fn">className</tspan>
-              ()
-              <tspan class="muted">{ … }</tspan>
-            </text>
-            <text x="236" y="328">}</text>
-          </g>
-
-          <g class="ui">
-            <text class="group" x="360" y="455">Your template</text>
-            <rect class="badge" x="276" y="396" width="86" height="30" rx="15" />
-            <text class="badge-text" x="319" y="416">Shipped</text>
-            <rect class="button" x="372" y="396" width="74" height="30" rx="8" />
-            <text class="button-text" x="409" y="416">Deliver</text>
-          </g>
-        </svg>
+  <i class="k">get</i> className() {
+    <i class="k">return</i> <i class="t">`badge badge--${this.value}`</i>
+  }
+}</pre>
+            <div class="a" style="left: 520px; right: 0; top: 0; bottom: 0">
+              <div class="r sb lb" style="height: 58px; padding: 0 18px; gap: 14px">
+                <h4 style="font-size: 18px; letter-spacing: -0.012em; white-space: nowrap">
+                  What the app gets
+                </h4>
+              </div>
+              <div
+                class="g m"
+                style="
+                  grid-template-columns: 128px 1fr 92px;
+                  gap: 12px;
+                  padding: 0 24px;
+                  height: 42px;
+                  align-items: center;
+                  font-size: 13px;
+                "
+              >
+                <span>From the API</span><span>On the screen</span><span>Next step</span>
+              </div>
+              <div
+                class="g lt"
+                style="
+                  grid-template-columns: 128px 1fr 92px;
+                  gap: 12px;
+                  align-items: center;
+                  height: 66px;
+                  padding: 0 24px;
+                "
+              >
+                <span class="mo" style="font-size: 13.5px; color: var(--hs)">"pending"</span
+                ><span class="r wa" style="gap: 7px; font-weight: 600; font-size: 14.5px"
+                  ><span class="d"></span>Pending</span
+                ><span><span class="pb">Ship</span></span>
+              </div>
+              <div
+                class="g lt"
+                style="
+                  grid-template-columns: 128px 1fr 92px;
+                  gap: 12px;
+                  align-items: center;
+                  height: 66px;
+                  padding: 0 24px;
+                "
+              >
+                <span class="mo" style="font-size: 13.5px; color: var(--hs)">"shipped"</span
+                ><span class="r inf" style="gap: 7px; font-weight: 600; font-size: 14.5px"
+                  ><span class="d"></span>Shipped</span
+                ><span><span class="pb">Deliver</span></span>
+              </div>
+              <div
+                class="g lt"
+                style="
+                  grid-template-columns: 128px 1fr 92px;
+                  gap: 12px;
+                  align-items: center;
+                  height: 66px;
+                  padding: 0 24px;
+                "
+              >
+                <span class="mo" style="font-size: 13.5px; color: var(--hs)">"delivered"</span
+                ><span class="r ok" style="gap: 7px; font-weight: 600; font-size: 14.5px"
+                  ><span class="d"></span>Delivered</span
+                ><span><span class="m">None</span></span>
+              </div>
+              <div
+                class="g lt"
+                style="
+                  grid-template-columns: 128px 1fr 92px;
+                  gap: 12px;
+                  align-items: center;
+                  height: 66px;
+                  padding: 0 24px;
+                "
+              >
+                <span class="mo" style="font-size: 13.5px; color: var(--hs)">"cancelled"</span
+                ><span class="r m" style="gap: 7px; font-weight: 600; font-size: 14.5px"
+                  ><span class="d"></span>Cancelled</span
+                ><span><span class="m">None</span></span>
+              </div>
+              <pre
+                class="lt"
+                style="padding: 22px 24px; font-size: 13px; line-height: 1.8"
+              >order.state.isPending <i class="c">// true</i>
+<i class="n">JSON</i>.stringify(order.state) <i class="c">// '"pending"'</i></pre>
+            </div>
+          </div>
+          <span class="tg tl_" style="top: 76px; height: 24px">members</span
+          ><span class="wire" style="left: 192px; top: 88px; width: 22px"></span
+          ><span class="pin" style="left: 210px; top: 84px"></span
+          ><span class="tg tl_" style="top: 172px; height: 24px"><code>.next</code></span
+          ><span class="wire" style="left: 192px; top: 184px; width: 22px"></span
+          ><span class="pin" style="left: 210px; top: 180px"></span
+          ><span class="tg tl_" style="top: 336px; height: 24px"><code>.className</code></span
+          ><span class="wire" style="left: 192px; top: 348px; width: 22px"></span
+          ><span class="pin" style="left: 210px; top: 344px"></span
+          ><span class="tg tr_" style="top: 188px; height: 24px"><code>.advanceLabel</code></span
+          ><span class="wire" style="left: 1202px; top: 200px; width: 46px"></span
+          ><span class="pin" style="left: 1198px; top: 196px"></span
+          ><span class="tg tr_" style="top: 409px; height: 24px">a string on the wire</span
+          ><span class="wire" style="left: 1088px; top: 421px; width: 160px"></span
+          ><span class="pin" style="left: 1084px; top: 417px"></span>
+        </div>
       </div>
-    </header>
-
-    <main class="container">
-      <section id="why">
-        <p class="eyebrow">Why</p>
-        <h2>
-          Put the label and the colour on the value<a
-            class="section-link"
-            href="#why"
-            aria-label="Link to “Put the label and the colour on the value”"
-            >#</a
-          >
-        </h2>
-        <p>
-          A status that arrives as a string gets the same <code>if</code> ladder in every template
-          that shows it. Over time, the copies become different. Put the answers on the value once.
-          Then every template asks the value instead.
-        </p>
-        <div class="grid">
-          <article>
-            <header>Before: the ladder, everywhere the state appears</header>
-            <pre><code class="language-handlebars">{{#if (eq order.state "pending")}}
+      <main id="main">
+        <section id="why" class="px scn">
+          <h2>
+            Put the label and the colour on the value<a
+              class="section-link"
+              href="#why"
+              aria-label="Link to “Put the label and the colour on the value”"
+              >#</a
+            >
+          </h2>
+          <p class="sub">
+            A status that arrives as a string gets the same <code>if</code> ladder in every template
+            that shows it. Over time, the copies become different. Put the answers on the value
+            once. Then every template asks the value instead.
+          </p>
+          <div class="win duo p2">
+            <div>
+              <div class="bar">Before: the ladder, everywhere the state appears</div>
+              <pre class="cb"><code class="language-handlebars">{{#if (eq order.state "pending")}}
   &lt;span class="amber"&gt;Pending&lt;/span&gt;
   &lt;Button&gt;Ship&lt;/Button&gt;
 {{else if (eq order.state "shipped")}}
@@ -317,82 +272,80 @@
 {{else if (eq order.state "delivered")}}
   &lt;span class="green"&gt;Delivered&lt;/span&gt;
 {{/if}}</code></pre>
-          </article>
-          <article>
-            <header>After: one line, whatever the state</header>
-            <pre><code class="language-handlebars">&lt;span class={{order.state.className}}&gt;
+            </div>
+            <div>
+              <div class="bar">After: one line, whatever the state</div>
+              <pre
+                class="cb"
+              ><code class="language-handlebars">&lt;span class={{order.state.className}}&gt;
   {{order.state.label}}
 &lt;/span&gt;
 {{#if order.state.advanceLabel}}
   &lt;Button&gt;{{order.state.advanceLabel}}&lt;/Button&gt;
 {{/if}}</code></pre>
-            <p>The enum also gives the dropdown its options:</p>
-            <pre><code class="language-handlebars">&lt;NativeSelect @onValueChange={{this.setFilter}} as |s|&gt;
+              <p>The enum also gives the dropdown its options:</p>
+              <pre
+                class="cb"
+              ><code class="language-handlebars">&lt;NativeSelect @onValueChange={{this.setFilter}} as |s|&gt;
   {{#each OrderState.values as |state|}}
     &lt;s.Option @value={{state.value}}&gt;{{state.label}}&lt;/s.Option&gt;
   {{/each}}
 &lt;/NativeSelect&gt;</code></pre>
-          </article>
-        </div>
+            </div>
+          </div>
 
-        <div class="features">
-          <article>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 7h16M4 12h10M4 17h6" />
-            </svg>
-            <h3>Behaviour on the value</h3>
-            <p>Labels, classes, icons and transitions are getters. Add a state in one place.</p>
-          </article>
-          <article>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="8" />
-              <path d="M8.5 12l2.5 2.5 4.5-5" />
-            </svg>
-            <h3>Singletons</h3>
-            <p>
-              <code>===</code> works, and caches keep references stable when a refetch returns the
-              same payload.
-            </p>
-          </article>
-          <article>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 12h16M14 6l6 6-6 6" />
-            </svg>
-            <h3>Strings on the wire</h3>
-            <p>
-              Instances extend <code>String</code>, so <code>JSON.stringify</code> sends the raw
-              value. The TanStack, Apollo, urql and WarpDrive schema-record adapters keep their
-              caches plain JSON.
-            </p>
-          </article>
-          <article>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z" />
-            </svg>
-            <h3>Lenient, or strict</h3>
-            <p>
-              A state the client does not know yet reads <code>undefined</code>, not a crash. For
-              strict validation, use a Standard Schema validator.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="install">
-        <p class="eyebrow">Define one</p>
-        <h2>
-          An enum is a class with static members<a
-            class="section-link"
-            href="#install"
-            aria-label="Link to “An enum is a class with static members”"
-            >#</a
-          >
-        </h2>
-        <p>
-          Each value is a static instance. Declare it with <code>Cls.of(value)</code>. Everything
-          else is an ordinary getter, so it can be as complex as the domain needs.
-        </p>
-        <pre><code class="language-typescript">import { Enum, is, isNot } from '@real-enums/core'
+          <div class="win">
+            <div class="pn p2">
+              <div>
+                <h3>Behaviour on the value</h3>
+                <p>Labels, classes, icons and transitions are getters. Add a state in one place.</p>
+              </div>
+              <div>
+                <h3>Singletons</h3>
+                <p>
+                  <code>===</code> works, and caches keep references stable when a refetch returns
+                  the same payload.
+                </p>
+              </div>
+              <div>
+                <h3>Strings on the wire</h3>
+                <p>
+                  Instances extend <code>String</code>, so <code>JSON.stringify</code> sends the raw
+                  value. The TanStack, Apollo, urql and WarpDrive schema-record adapters keep their
+                  caches plain JSON.
+                </p>
+              </div>
+              <div>
+                <h3>Lenient, or strict</h3>
+                <p>
+                  A state the client does not know yet reads <code>undefined</code>, not a crash.
+                  For strict validation, use a Standard Schema validator.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="define" class="px scn">
+          <div class="side top-side">
+            <div>
+              <h2>
+                An enum is a class with static members<a
+                  class="section-link"
+                  href="#define"
+                  aria-label="Link to “An enum is a class with static members”"
+                  >#</a
+                >
+              </h2>
+              <p class="sub">
+                Each value is a static instance. Declare it with <code>Cls.of(value)</code>.
+                Everything else is an ordinary getter, so it can be as complex as the domain needs.
+              </p>
+            </div>
+            <div class="flow">
+              <div class="win">
+                <pre
+                  class="cb"
+                ><code class="language-typescript">import { Enum, is, isNot } from '@real-enums/core'
 
 export class OrderState extends Enum {
   static Pending = OrderState.of('pending')
@@ -427,36 +380,47 @@ OrderState.valueFor('shipped') // OrderState.Shipped
 OrderState.values // [Pending, Shipped, Delivered, Cancelled]
 OrderState.Shipped.label // 'Shipped'
 JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></pre>
-        <p>
-          <code>@is()</code> and <code>@isNot()</code> are named after the static member they test.
-          Lookups like <code>next</code> are tables keyed by <code>value</code>. To add a state, add
-          one line to each table. In Ember, where the build compiles decorators with legacy
-          semantics, write <code>@is() declare isPending: boolean</code>. Vite 8 does not transform
-          decorators, so a React app on Vite adds a small transform (see the examples).
-        </p>
-      </section>
-
-      <section id="match">
-        <p class="eyebrow">Branch on it</p>
-        <h2>
-          The compiler checks that you handle each case<a
-            class="section-link"
-            href="#match"
-            aria-label="Link to “The compiler checks that you handle each case”"
-            >#</a
-          >
-        </h2>
-        <p>
-          The compiler checks <code>match</code>, like Scala's <code>match</code> on a sealed type.
-          Cases are the static members, and one case can take several. <code>.otherwise()</code> is
-          the catch-all.
-        </p>
-        <p>Suppose that you add a state for returns:</p>
-        <pre><code class="language-typescript">static Returned = OrderState.of('returned')</code></pre>
-        <div class="grid">
-          <article>
-            <header>Before: a <code>switch</code> that still compiles</header>
-            <pre><code class="language-typescript">const statusText = (state: OrderState) =&gt; {
+              </div>
+              <p>
+                <code>@is()</code> and <code>@isNot()</code> are named after the static member they
+                test. Lookups like <code>next</code> are tables keyed by <code>value</code>. To add
+                a state, add one line to each table. In Ember, where the build compiles decorators
+                with legacy semantics, write <code>@is() declare isPending: boolean</code>. Vite 8
+                does not transform decorators, so a React app on Vite adds a small transform (see
+                the examples).
+              </p>
+            </div>
+          </div>
+        </section>
+        <section id="match" class="px scn">
+          <h2>
+            The compiler checks that you handle each case<a
+              class="section-link"
+              href="#match"
+              aria-label="Link to “The compiler checks that you handle each case”"
+              >#</a
+            >
+          </h2>
+          <p class="sub">
+            The compiler checks <code>match</code>, like Scala's <code>match</code> on a sealed
+            type. Cases are the static members, and one case can take several.
+            <code>.otherwise()</code> is the catch-all.
+          </p>
+          <div class="flow below">
+            <p>Suppose that you add a state for returns:</p>
+            <div class="win">
+              <pre
+                class="cb"
+              ><code class="language-typescript">static Returned = OrderState.of('returned')</code></pre>
+            </div>
+            <div class="win duo p2">
+              <div>
+                <div class="bar">
+                  <span>Before: a <code>switch</code> that still compiles</span>
+                </div>
+                <pre
+                  class="cb"
+                ><code class="language-typescript">const statusText = (state: OrderState) =&gt; {
   switch (state) {
     case OrderState.Pending:
     case OrderState.Shipped:
@@ -469,63 +433,64 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
 }
 
 statusText(OrderState.Returned) // undefined, and no one is told</code></pre>
-          </article>
-          <article>
-            <header>
-              After: a <code>match</code> that does not compile until it handles the new state
-            </header>
-            <pre><code class="language-typescript">const statusText = (state: OrderState) =&gt;
+              </div>
+              <div>
+                <div class="bar">
+                  <span>
+                    After: a <code>match</code> that does not compile until it handles the new state
+                  </span>
+                </div>
+                <pre
+                  class="cb"
+                ><code class="language-typescript">const statusText = (state: OrderState) =&gt;
   OrderState.match(state)
     .when([OrderState.Pending, OrderState.Shipped], () =&gt; 'In progress')
     .when([OrderState.Delivered], () =&gt; 'Done')
     .when([OrderState.Cancelled], () =&gt; 'Cancelled')
     .exhaustive()</code></pre>
-            <pre><code class="language-plaintext">error TS2349: This expression is not callable.
+                <pre
+                  class="cb"
+                ><code class="language-plaintext">error TS2349: This expression is not callable.
   Type '{ unhandled: OrderState &amp; { readonly value: "returned"; }; }'
   has no call signatures.</code></pre>
+                <p>
+                  The error names the member left out. Add
+                  <code>.when([OrderState.Returned], () =&gt; 'Returned')</code>. Then the code
+                  compiles.
+                </p>
+              </div>
+            </div>
             <p>
-              The error names the member left out. Add
-              <code>.when([OrderState.Returned], () =&gt; 'Returned')</code>. Then the code
-              compiles.
+              A member handled twice, or a string where a member belongs, is a type error too. The
+              <a href="guide/#match">guide</a> has more.
             </p>
-          </article>
-        </div>
-        <p>
-          A member handled twice, or a string where a member belongs, is a type error too. The
-          <a href="guide/#match">guide</a> has more.
-        </p>
-      </section>
+          </div>
+        </section>
+        <section id="ember" class="px scn">
+          <h2>
+            WarpDrive and ember-data<a
+              class="section-link"
+              href="#ember"
+              aria-label="Link to “WarpDrive and ember-data”"
+              >#</a
+            >
+          </h2>
+          <p class="sub">
+            <code>@real-enums/warp-drive</code> has a Transformation for schema records and a
+            transform for <code>@attr</code> on Models. Both turn the cached string into an enum on
+            read and back into the string on save. The package works with WarpDrive 5.8 and later,
+            in Vite and in classic builds.
+          </p>
+          <div class="flow below">
+            <div class="win">
+              <pre
+                class="cb"
+              ><code class="language-bash">npm i @real-enums/core @real-enums/warp-drive</code></pre>
+            </div>
 
-      <section id="ember">
-        <p class="eyebrow">Ember</p>
-        <h2>
-          WarpDrive and ember-data<a
-            class="section-link"
-            href="#ember"
-            aria-label="Link to “WarpDrive and ember-data”"
-            >#</a
-          >
-        </h2>
-        <p>
-          <code>@real-enums/warp-drive</code> has a Transformation for schema records and a
-          transform for <code>@attr</code> on Models. Both turn the cached string into an enum on
-          read and back into the string on save. The package works with WarpDrive 5.8 and later, in
-          Vite and in classic builds. For forms,
-          <a href="https://ember-workbench.dev/ember-formwright/">Formwright</a> takes enum classes
-          as select options through <code>@ember-formwright/real-enums</code>.
-          <a href="https://ember-workbench.dev/ember-joinery/">Joinery</a> (shadcn/ui for Ember)
-          renders those fields with its own selects and radio groups. For behaviour,
-          <a href="https://ember-workbench.dev/switchyard/">switchyard</a>'s statecharts use real
-          enums as their states: <code>class FetchState extends State</code>, and
-          <code>@is()</code>, <code>match()</code> and labels work on <code>machine.state</code>.
-        </p>
-        <div class="install-block">
-          <pre><code class="language-bash">npm i @real-enums/core @real-enums/warp-drive</code></pre>
-        </div>
-        <div class="use-cases">
-          <article>
-            <header>Schema records</header>
-            <pre><code class="language-typescript">// app/services/store.ts
+            <div class="win">
+              <div class="bar">Schema records</div>
+              <pre class="cb"><code class="language-typescript">// app/services/store.ts
 import { useRecommendedStore } from '@warp-drive/core'
 import { JSONAPICache } from '@warp-drive/json-api'
 import { enumTransformations } from '@real-enums/warp-drive'
@@ -545,10 +510,12 @@ export const OrderSchema = withDefaults({
     { kind: 'field', name: 'state', type: 'order-state' },
   ],
 })</code></pre>
-          </article>
-          <article>
-            <header>Legacy Models</header>
-            <pre><code class="language-typescript">// app/models/order.ts: no transform file. The package adds
+            </div>
+            <div class="win">
+              <div class="bar">Legacy Models</div>
+              <pre
+                class="cb"
+              ><code class="language-typescript">// app/models/order.ts: no transform file. The package adds
 // `transform:enum` to every Ember app.
 import Model, { attr } from '@warp-drive/legacy/model'
 import type { EnumTransform } from '@real-enums/warp-drive'
@@ -557,32 +524,29 @@ export default class Order extends Model {
   @attr declare customer: string
   @attr&lt;EnumTransform&gt;('enum', { enum: OrderState }) declare state: OrderState
 }</code></pre>
+              <p>
+                Legacy transforms run in the serializer. Load data through an adapter or
+                <code>store.pushPayload</code>. A raw <code>store.push</code> skips the serializer.
+              </p>
+            </div>
             <p>
-              <small
-                >Legacy transforms run in the serializer. Load data through an adapter or
-                <code>store.pushPayload</code>. A raw <code>store.push</code> skips the
-                serializer.</small
-              >
+              As with shadcn/ui, you can own the adapter code.
+              <code>npx @real-enums/cli add warp-drive</code> copies the source of
+              <code>@real-enums/warp-drive</code> into your app. Then you can change it. The copy
+              still imports <code>Enum</code> from <code>@real-enums/core</code>, so your enums stay
+              the same.
             </p>
-          </article>
-        </div>
-        <p>
-          As with shadcn/ui, you can own the adapter code.
-          <code>npx @real-enums/cli add warp-drive</code> copies the source of
-          <code>@real-enums/warp-drive</code> into your app. Then you can change it. The copy still
-          imports <code>Enum</code> from <code>@real-enums/core</code>, so your enums stay the same.
-        </p>
-        <div class="grid">
-          <article>
-            <header>Copy it in</header>
-            <pre><code class="language-bash">$ npx @real-enums/cli add warp-drive
+            <div class="win duo p2">
+              <div>
+                <div class="bar">Copy it in</div>
+                <pre class="cb"><code class="language-bash">$ npx @real-enums/cli add warp-drive
 Created app/real-enums/warp-drive/index.ts
 Created app/real-enums/warp-drive/codec.ts
 Created app/real-enums/warp-drive/legacy.ts</code></pre>
-          </article>
-          <article>
-            <header>Your copy, in the store</header>
-            <pre><code class="language-typescript">// app/services/store.ts
+              </div>
+              <div>
+                <div class="bar">Your copy, in the store</div>
+                <pre class="cb"><code class="language-typescript">// app/services/store.ts
 import {
   enumTransformations,
 } from 'my-app/real-enums/warp-drive'
@@ -594,10 +558,13 @@ export default useRecommendedStore({
     'order-state': OrderState,
   }),
 })</code></pre>
-          </article>
-        </div>
-        <h3>In a component</h3>
-        <pre><code class="language-handlebars">import { NativeSelect } from '@ember-joinery/ember';
+              </div>
+            </div>
+            <h3 class="part">In a component</h3>
+            <div class="win">
+              <pre
+                class="cb"
+              ><code class="language-handlebars">import { NativeSelect } from '@ember-joinery/ember';
 import { OrderState } from 'my-app/enums/order-state';
 
 &lt;template&gt;
@@ -614,65 +581,106 @@ import { OrderState } from 'my-app/enums/order-state';
     &lt;/li&gt;
   {{/each}}
 &lt;/template&gt;</code></pre>
-        <h3>In a test</h3>
-        <p>
-          The example apps test the list with a
-          <a href="https://ember-workbench.dev/harnessed/">Harnessed</a> harness and
-          <code>.should</code> matchers. The filter options come from
-          <code>OrderState.values</code>.
-        </p>
-        <pre><code class="language-typescript">const list = new OrderListHarness(ember());
+            </div>
+            <h3 class="part">In a test</h3>
+            <p>
+              The example apps test the list with a
+              <a href="https://ember-workbench.dev/harnessed/">Harnessed</a> harness and
+              <code>.should</code> matchers. The filter options come from
+              <code>OrderState.values</code>.
+            </p>
+            <div class="win">
+              <pre
+                class="cb"
+              ><code class="language-typescript">const list = new OrderListHarness(ember());
 await list.filterOptions.should.eql(['All', 'Pending', 'Shipped', 'Delivered', 'Cancelled']);
 await list.filterBy('delivered');
 await list.rows.should.eql(['#1003 Katherine Johnson Delivered']);</code></pre>
-      </section>
-
-      <section id="react">
-        <p class="eyebrow">React</p>
-        <h2>
-          Adapters for React data libraries<a
-            class="section-link"
-            href="#react"
-            aria-label="Link to “Adapters for React data libraries”"
-            >#</a
-          >
-        </h2>
-        <p>
-          Each adapter is a few lines over one shared mapper. Its tests use the real library: a real
-          <code>QueryClient</code>, a real Redux store, a real <code>InMemoryCache</code>, a real
-          Graphcache.
-        </p>
-
-        <details open>
-          <summary>TanStack Query</summary>
-          <pre><code class="language-bash">npm i @real-enums/core @real-enums/tanstack-query</code></pre>
-          <pre><code class="language-tsx">import { enumSelect } from '@real-enums/tanstack-query'
+            </div>
+            <h3 class="part">With the other Workbench libraries</h3>
+            <p>
+              For forms,
+              <a href="https://ember-workbench.dev/ember-formwright/">Formwright</a> takes enum
+              classes as select options through <code>@ember-formwright/real-enums</code>.
+              <a href="https://ember-workbench.dev/ember-joinery/">Joinery</a> (shadcn/ui for Ember)
+              renders those fields with its own selects and radio groups. For behaviour,
+              <a href="https://ember-workbench.dev/switchyard/">switchyard</a>'s statecharts use
+              real enums as their states: <code>class FetchState extends State</code>, and
+              <code>@is()</code>, <code>match()</code> and labels work on
+              <code>machine.state</code>.
+            </p>
+          </div>
+        </section>
+        <section id="react" class="px scn">
+          <h2>
+            Adapters for React data libraries<a
+              class="section-link"
+              href="#react"
+              aria-label="Link to “Adapters for React data libraries”"
+              >#</a
+            >
+          </h2>
+          <p class="sub">
+            Each adapter is a few lines over one shared mapper. Its tests use the real library: a
+            real
+            <code>QueryClient</code>, a real Redux store, a real <code>InMemoryCache</code>, a real
+            Graphcache.
+          </p>
+          <div class="flow below">
+            <div class="libs">
+              <details class="lib" open>
+                <summary>TanStack Query</summary>
+                <div class="win">
+                  <pre
+                    class="cb"
+                  ><code class="language-bash">npm i @real-enums/core @real-enums/tanstack-query</code></pre>
+                </div>
+                <div class="win">
+                  <pre
+                    class="cb"
+                  ><code class="language-tsx">import { enumSelect } from '@real-enums/tanstack-query'
 
 // Outside the component, so it isn't re-run every render.
 const selectOrders = enumSelect&lt;Order[]&gt;({ state: OrderState, 'lines.status': LineStatus })
 
 const { data } = useQuery({ queryKey: ['orders'], queryFn: fetchOrders, select: selectOrders })</code></pre>
-          <p>
-            The adapter maps the fields in <code>select</code>, so the cache,
-            <code>dehydrate</code> and persisters keep plain JSON. Structural sharing keeps the
-            result stable across identical refetches.
-          </p>
-        </details>
+                </div>
+                <p>
+                  The adapter maps the fields in <code>select</code>, so the cache,
+                  <code>dehydrate</code> and persisters keep plain JSON. Structural sharing keeps
+                  the result stable across identical refetches.
+                </p>
+              </details>
 
-        <details>
-          <summary>SWR</summary>
-          <pre><code class="language-bash">npm i @real-enums/core @real-enums/swr</code></pre>
-          <pre><code class="language-tsx">import { withEnums } from '@real-enums/swr'
+              <details class="lib">
+                <summary>SWR</summary>
+                <div class="win">
+                  <pre
+                    class="cb"
+                  ><code class="language-bash">npm i @real-enums/core @real-enums/swr</code></pre>
+                </div>
+                <div class="win">
+                  <pre
+                    class="cb"
+                  ><code class="language-tsx">import { withEnums } from '@real-enums/swr'
 
 const fetchOrders = withEnums&lt;Order[]&gt;(fetchJson, { state: OrderState })
 
 const { data } = useSWR('/api/orders', fetchOrders) // data: Order[] | undefined</code></pre>
-        </details>
+                </div>
+              </details>
 
-        <details>
-          <summary>RTK Query</summary>
-          <pre><code class="language-bash">npm i @real-enums/core @real-enums/rtk-query</code></pre>
-          <pre><code class="language-tsx">import { enumResponse, isSerializable } from '@real-enums/rtk-query'
+              <details class="lib">
+                <summary>RTK Query</summary>
+                <div class="win">
+                  <pre
+                    class="cb"
+                  ><code class="language-bash">npm i @real-enums/core @real-enums/rtk-query</code></pre>
+                </div>
+                <div class="win">
+                  <pre
+                    class="cb"
+                  ><code class="language-tsx">import { enumResponse, isSerializable } from '@real-enums/rtk-query'
 
 const api = createApi({
   baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
@@ -690,33 +698,53 @@ const store = configureStore({
   middleware: getDefault =&gt;
     getDefault({ serializableCheck: { isSerializable } }).concat(api.middleware),
 })</code></pre>
-        </details>
+                </div>
+              </details>
 
-        <details>
-          <summary>Apollo Client</summary>
-          <pre><code class="language-bash">npm i @real-enums/core @real-enums/apollo</code></pre>
-          <pre><code class="language-tsx">import { enumField } from '@real-enums/apollo'
+              <details class="lib">
+                <summary>Apollo Client</summary>
+                <div class="win">
+                  <pre
+                    class="cb"
+                  ><code class="language-bash">npm i @real-enums/core @real-enums/apollo</code></pre>
+                </div>
+                <div class="win">
+                  <pre
+                    class="cb"
+                  ><code class="language-tsx">import { enumField } from '@real-enums/apollo'
 
 const cache = new InMemoryCache({
   typePolicies: { Order: { fields: { state: enumField(OrderState) } } },
 })</code></pre>
-          <p>
-            Reads return enums. The normalized cache keeps the raw strings, whether a write passes
-            strings or enums.
-          </p>
-        </details>
+                </div>
+                <p>
+                  Reads return enums. The normalized cache keeps the raw strings, whether a write
+                  passes strings or enums.
+                </p>
+              </details>
 
-        <details>
-          <summary>urql (Graphcache)</summary>
-          <pre><code class="language-bash">npm i @real-enums/core @real-enums/urql</code></pre>
-          <pre><code class="language-tsx">import { enumResolver } from '@real-enums/urql'
+              <details class="lib">
+                <summary>urql (Graphcache)</summary>
+                <div class="win">
+                  <pre
+                    class="cb"
+                  ><code class="language-bash">npm i @real-enums/core @real-enums/urql</code></pre>
+                </div>
+                <div class="win">
+                  <pre
+                    class="cb"
+                  ><code class="language-tsx">import { enumResolver } from '@real-enums/urql'
 
 cacheExchange({ resolvers: { Order: { state: enumResolver(OrderState) } } })</code></pre>
-        </details>
+                </div>
+              </details>
 
-        <details>
-          <summary>Anything else</summary>
-          <pre><code class="language-typescript">import { mapFields, realEnum } from '@real-enums/core'
+              <details class="lib">
+                <summary>Anything else</summary>
+                <div class="win">
+                  <pre
+                    class="cb"
+                  ><code class="language-typescript">import { mapFields, realEnum } from '@real-enums/core'
 
 // Dotted paths; arrays are transparent at the root, along the path and at the leaf.
 const orders = mapFields&lt;Order[]&gt;(json, { state: OrderState, 'lines.status': LineStatus })
@@ -726,251 +754,353 @@ const { parse, serialize } = OrderState.codec()
 
 // Strict validation for anything that takes a Standard Schema.
 const schema = realEnum(OrderState)</code></pre>
-        </details>
-
-        <h3>Or copy the source in</h3>
-        <p>
-          To change an adapter, copy its source into your app with the
-          <code>@real-enums/cli</code> CLI. The CLI is the <code>add</code> command of shadcn/ui,
-          with its options. It installs <code>@real-enums/core</code> and the data library that the
-          copy imports. In a React app, give the folder of your source with
-          <code>--path</code> (<code>-p</code>). To update a copy, run <code>add</code> again. It
-          shows what changed, and updates the copies that you did not change. It does not overwrite
-          your changes without a question.
-        </p>
-        <div class="grid">
-          <pre><code class="language-bash"># Copy it in
+                </div>
+              </details>
+            </div>
+            <h3>Or copy the source in</h3>
+            <p>
+              To change an adapter, copy its source into your app with the
+              <code>@real-enums/cli</code> CLI. The CLI is the <code>add</code> command of
+              shadcn/ui, with its options. It installs <code>@real-enums/core</code> and the data
+              library that the copy imports. In a React app, give the folder of your source with
+              <code>--path</code> (<code>-p</code>). To update a copy, run <code>add</code> again.
+              It shows what changed, and updates the copies that you did not change. It does not
+              overwrite your changes without a question.
+            </p>
+            <div class="win duo p2">
+              <div>
+                <pre class="cb"><code class="language-bash"># Copy it in
 npx @real-enums/cli add swr -p src/real-enums
 # Later: what changed
 npx @real-enums/cli add swr --diff
 # Take the new version
 npx @real-enums/cli add swr --overwrite</code></pre>
-          <pre><code class="language-json">// real-enums.json: where the copies are,
+              </div>
+              <div>
+                <pre
+                  class="cb"
+                ><code class="language-json">// real-enums.json: where the copies are,
 // and what the CLI wrote
 {
   "path": "src/real-enums",
   "files": { "swr/index.ts": "2f50bbdf…" }
 }</code></pre>
-        </div>
-        <p>
-          The CLI copies the six adapters: <code>warp-drive</code>, <code>tanstack-query</code>,
-          <code>swr</code>, <code>rtk-query</code>, <code>apollo</code> and <code>urql</code>. The
-          guide's <a href="guide/#copy">Copy the source</a> section has the options and the update
-          steps.
-        </p>
-      </section>
-
-      <section id="examples">
-        <p class="eyebrow">Playground</p>
-        <h2>
-          Try it live<a class="section-link" href="#examples" aria-label="Link to “Try it live”"
-            >#</a
-          >
-        </h2>
-        <p>
-          Six apps show the same orders screen. You can open each one on StackBlitz, in your
-          browser. Only the data wiring differs. The badge, the button copy and the filter all come
-          from the enum. Every app's test suite runs in CI.
-        </p>
-        <div class="overflow-auto">
-          <table class="striped">
-            <thead>
-              <tr>
-                <th scope="col">Data layer</th>
-                <th scope="col">Framework</th>
-                <th scope="col">Open</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">WarpDrive schema records</th>
-                <td>Ember, Vite</td>
-                <td>
-                  <a
-                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/ember-warp-drive?file=app/components/order-list.gts"
-                    target="_blank"
-                    rel="noopener"
-                    >StackBlitz</a
-                  >
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">ember-data Models</th>
-                <td>Ember, Vite</td>
-                <td>
-                  <a
-                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/ember-data-models?file=app/models/order.ts"
-                    target="_blank"
-                    rel="noopener"
-                    >StackBlitz</a
-                  >
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">TanStack Query</th>
-                <td>React</td>
-                <td>
-                  <a
-                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-tanstack-query?file=src/App.tsx"
-                    target="_blank"
-                    rel="noopener"
-                    >StackBlitz</a
-                  >
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">SWR</th>
-                <td>React</td>
-                <td>
-                  <a
-                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-swr?file=src/App.tsx"
-                    target="_blank"
-                    rel="noopener"
-                    >StackBlitz</a
-                  >
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">RTK Query</th>
-                <td>React</td>
-                <td>
-                  <a
-                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-rtk-query?file=src/App.tsx"
-                    target="_blank"
-                    rel="noopener"
-                    >StackBlitz</a
-                  >
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Apollo Client</th>
-                <td>React</td>
-                <td>
-                  <a
-                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-apollo?file=src/App.tsx"
-                    target="_blank"
-                    rel="noopener"
-                    >StackBlitz</a
-                  >
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="api">
-        <p class="eyebrow">Reference</p>
-        <h2>
-          API reference<a class="section-link" href="#api" aria-label="Link to “API reference”"
-            >#</a
-          >
-        </h2>
-        <div class="overflow-auto">
-          <table class="striped">
-            <thead>
-              <tr>
-                <th scope="col">Member</th>
-                <th scope="col">What it does</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row"><code>Cls.of(value)</code></th>
-                <td>
-                  Declares a member, typed as that member alone, which <code>match</code> needs.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>Cls.match(value)</code></th>
-                <td>
-                  A match the compiler checks: <code>.when([members], fn)</code>, then
-                  <code>.exhaustive()</code> or the <code>.otherwise(fn)</code> catch-all.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>value</code>, <code>label</code>, <code>id</code></th>
-                <td>
-                  The raw string; it capitalized (override it); the instance itself, for option
-                  values in templates (in JSX, use <code>value</code>).
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>Cls.values</code></th>
-                <td>Every static instance, in declaration order.</td>
-              </tr>
-              <tr>
-                <th scope="row"><code>Cls.valueFor(raw)</code></th>
-                <td>
-                  The instance for a raw value, or <code>undefined</code>. Takes an instance too.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>@is()</code>, <code>@isNot()</code></th>
-                <td>
-                  Predicates named after a static member. A name with no matching member throws on
-                  first read.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>Cls.codec()</code></th>
-                <td>
-                  <code>{ parse, serialize }</code>: lenient parsing (unknown and missing become
-                  <code>undefined</code>), raw values pass through serialize.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>mapFields(data, map)</code></th>
-                <td>
-                  A copy of <code>data</code> with dotted paths mapped to instances. Never mutates;
-                  safe to run twice.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>realEnum(Cls)</code></th>
-                <td>A strict Standard Schema v1 validator.</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <code>static i18n</code>, <code>setTranslator(t)</code>,
-                  <code>messagesFor(Cls)</code>
-                </th>
-                <td>
-                  Translated labels: a key opts the enum in, the translator translates, and
-                  <code>messagesFor</code> lists the messages for a catalog.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          The <a href="guide/">guide</a> explains the API. The
-          <a
-            href="https://github.com/ember-workbench/real-enums/tree/main/packages/real-enums#readme"
-            >package README</a
-          >
-          has every detail, including the upgrade from 1.x. If you write code with an AI agent,
-          point it at <a href="llms.txt"><code>llms.txt</code></a
-          >.
-        </p>
-      </section>
-    </main>
+              </div>
+            </div>
+            <p>
+              The CLI copies the six adapters: <code>warp-drive</code>, <code>tanstack-query</code>,
+              <code>swr</code>, <code>rtk-query</code>, <code>apollo</code> and <code>urql</code>.
+              The guide's <a href="guide/#copy">Copy the source</a> section has the options and the
+              update steps.
+            </p>
+          </div>
+        </section>
+        <section id="examples" class="px scn">
+          <h2>
+            Try it live<a class="section-link" href="#examples" aria-label="Link to “Try it live”"
+              >#</a
+            >
+          </h2>
+          <p class="sub">
+            Six apps show the same orders screen. You can open each one on StackBlitz, in your
+            browser. Only the data wiring differs. The badge, the button copy and the filter all
+            come from the enum. Every app's test suite runs in CI.
+          </p>
+          <div class="flow below">
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Data layer</th>
+                    <th scope="col">Framework</th>
+                    <th scope="col">Open</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">WarpDrive schema records</th>
+                    <td>Ember, Vite</td>
+                    <td>
+                      <a
+                        href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/ember-warp-drive?file=app/components/order-list.gts"
+                        target="_blank"
+                        rel="noopener"
+                        >StackBlitz</a
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ember-data Models</th>
+                    <td>Ember, Vite</td>
+                    <td>
+                      <a
+                        href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/ember-data-models?file=app/models/order.ts"
+                        target="_blank"
+                        rel="noopener"
+                        >StackBlitz</a
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">TanStack Query</th>
+                    <td>React</td>
+                    <td>
+                      <a
+                        href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-tanstack-query?file=src/App.tsx"
+                        target="_blank"
+                        rel="noopener"
+                        >StackBlitz</a
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SWR</th>
+                    <td>React</td>
+                    <td>
+                      <a
+                        href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-swr?file=src/App.tsx"
+                        target="_blank"
+                        rel="noopener"
+                        >StackBlitz</a
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">RTK Query</th>
+                    <td>React</td>
+                    <td>
+                      <a
+                        href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-rtk-query?file=src/App.tsx"
+                        target="_blank"
+                        rel="noopener"
+                        >StackBlitz</a
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Apollo Client</th>
+                    <td>React</td>
+                    <td>
+                      <a
+                        href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-apollo?file=src/App.tsx"
+                        target="_blank"
+                        rel="noopener"
+                        >StackBlitz</a
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="api" class="px scn">
+          <h2>
+            API reference<a class="section-link" href="#api" aria-label="Link to “API reference”"
+              >#</a
+            >
+          </h2>
+          <p class="sub">
+            The <a href="guide/">guide</a> explains the API. The
+            <a
+              href="https://github.com/ember-workbench/real-enums/tree/main/packages/real-enums#readme"
+              >package README</a
+            >
+            has every detail, including the upgrade from 1.x. If you write code with an AI agent,
+            point it at <a href="llms.txt"><code>llms.txt</code></a
+            >. The <a href="api/">generated reference</a> lists each export of each package.
+          </p>
+          <div class="flow below">
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Member</th>
+                    <th scope="col">What it does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>Cls.of(value)</code></th>
+                    <td>
+                      Declares a member, typed as that member alone, which <code>match</code> needs.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>Cls.match(value)</code></th>
+                    <td>
+                      A match the compiler checks: <code>.when([members], fn)</code>, then
+                      <code>.exhaustive()</code> or the <code>.otherwise(fn)</code> catch-all.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>value</code>, <code>label</code>, <code>id</code></th>
+                    <td>
+                      The raw string; it capitalized (override it); the instance itself, for option
+                      values in templates (in JSX, use <code>value</code>).
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>Cls.values</code></th>
+                    <td>Every static instance, in declaration order.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>Cls.valueFor(raw)</code></th>
+                    <td>
+                      The instance for a raw value, or <code>undefined</code>. Takes an instance
+                      too.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>@is()</code>, <code>@isNot()</code></th>
+                    <td>
+                      Predicates named after a static member. A name with no matching member throws
+                      on first read.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>Cls.codec()</code></th>
+                    <td>
+                      <code>{ parse, serialize }</code>: lenient parsing (unknown and missing become
+                      <code>undefined</code>), raw values pass through serialize.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>mapFields(data, map)</code></th>
+                    <td>
+                      A copy of <code>data</code> with dotted paths mapped to instances. Never
+                      mutates; safe to run twice.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>realEnum(Cls)</code></th>
+                    <td>A strict Standard Schema v1 validator.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <code>static i18n</code>, <code>setTranslator(t)</code>,
+                      <code>messagesFor(Cls)</code>
+                    </th>
+                    <td>
+                      Translated labels: a key opts the enum in, the translator translates, and
+                      <code>messagesFor</code> lists the messages for a catalog.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="install" class="px scn">
+          <div class="side top-side">
+            <div>
+              <h2>
+                Install<a class="section-link" href="#install" aria-label="Link to “Install”">#</a>
+              </h2>
+              <p class="sub">
+                Install the core. Then install the adapter for your data layer, or copy its source
+                in and own it.
+              </p>
+            </div>
+            <div class="flow">
+              <div class="win">
+                <div class="bar">Terminal</div>
+                <pre
+                  class="cb"
+                ><code class="language-bash">npm i @real-enums/core @real-enums/warp-drive</code></pre>
+              </div>
+              <p>
+                To copy the source of the adapter instead, run
+                <code>npx @real-enums/cli add warp-drive</code>.
+              </p>
+              <p>
+                The <a href="guide/#install">guide</a> has the package and the copy command for each
+                data layer.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="px scn">
+          <h2>Works well with</h2>
+          <div class="win">
+            <ul class="pn p4 rel">
+              <li>
+                <a href="https://ember-workbench.dev/switchyard/"
+                  ><img
+                    src="https://ember-workbench.dev/images/logos/switchyard.svg"
+                    alt=""
+                    width="40"
+                    height="40"
+                  />
+                  <div>
+                    <h3>Switchyard</h3>
+                    <p>Statecharts, written as classes</p>
+                  </div></a
+                >
+              </li>
+              <li>
+                <a href="https://ember-workbench.dev/millwork/"
+                  ><img
+                    src="https://ember-workbench.dev/images/logos/millwork.svg"
+                    alt=""
+                    width="40"
+                    height="40"
+                  />
+                  <div>
+                    <h3>Millwork</h3>
+                    <p>Money, dates and decimals as objects</p>
+                  </div></a
+                >
+              </li>
+              <li>
+                <a href="https://ember-workbench.dev/formwright/"
+                  ><img
+                    src="https://ember-workbench.dev/images/logos/ember-formwright.svg"
+                    alt=""
+                    width="40"
+                    height="40"
+                  />
+                  <div>
+                    <h3>Formwright</h3>
+                    <p>Accessible forms, with any validator</p>
+                  </div></a
+                >
+              </li>
+              <li>
+                <a href="https://ember-workbench.dev/till/"
+                  ><img
+                    src="https://ember-workbench.dev/images/logos/till.svg"
+                    alt=""
+                    width="40"
+                    height="40"
+                  />
+                  <div>
+                    <h3>Till</h3>
+                    <p>One manifest for secrets and settings</p>
+                  </div></a
+                >
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <!-- workbench-footer: written by scripts/workbench-footer/footer.mjs; do not edit -->
     <!-- prettier-ignore -->
     <footer class="wb-footer">
 <div class="wb-inner">
 <div class="wb-row">
-<p class="wb-brand"><a class="wb-name" href="./"><img src="logo.svg" alt="" width="24" height="24">real-enums</a> <span>MIT © <a class="wb-holder" href="https://joegaudet.com/"><img src="https://ember-workbench.dev/images/joe.webp" alt="" width="22" height="22">Joe Gaudet</a></span></p>
+<a class="wb-name" href="./"><img src="logo.svg" alt="" width="30" height="30">real-enums</a>
 <ul class="wb-links">
 <li><a href="guide/">Guide</a></li>
+<li><a href="api/">API</a></li>
 <li><a href="https://github.com/ember-workbench/real-enums">GitHub</a></li>
 <li><a href="llms.txt">llms.txt</a></li>
 <li><a href="https://github.com/ember-workbench/real-enums/blob/main/CONTRIBUTING.md">Contributing</a></li>
 </ul>
+<a class="wb-search" data-workbench-search="footer" href="https://ember-workbench.dev/?q=" aria-label="Search all the tools"><svg viewBox="0 0 22 22" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5 20 20"/></svg><span class="wb-search-label">Search</span><span class="wb-search-key" aria-hidden="true"></span></a>
 </div>
-<div class="wb-family">
-<a href="https://ember-workbench.dev/"><img src="https://ember-workbench.dev/images/logo.svg" alt="" width="16" height="16"> Part of Ember Workbench</a>
 <div class="wb-kinds">
 <div class="wb-kind"><span>Libraries</span>
 <ul class="wb-tools" data-kind="library">
@@ -978,16 +1108,20 @@ npx @real-enums/cli add swr --overwrite</code></pre>
 <li><a href="https://ember-workbench.dev/formwright/"><img src="https://ember-workbench.dev/images/logos/ember-formwright.svg" alt="" width="16" height="16">Formwright</a></li>
 <li><a href="https://ember-workbench.dev/lattice/"><img src="https://ember-workbench.dev/images/logos/ember-lattice.svg" alt="" width="16" height="16">Lattice</a></li>
 <li><a href="https://ember-workbench.dev/switchyard/"><img src="https://ember-workbench.dev/images/logos/switchyard.svg" alt="" width="16" height="16">Switchyard</a></li>
-<li><a href="https://ember-workbench.dev/truss/"><img src="https://ember-workbench.dev/images/logos/truss.svg" alt="" width="16" height="16">Truss</a></li>
 <li><a href="https://ember-workbench.dev/dovetail/"><img src="https://ember-workbench.dev/images/logos/dovetail.svg" alt="" width="16" height="16">Dovetail</a></li>
+<li><a href="https://ember-workbench.dev/ledger/"><img src="https://ember-workbench.dev/images/logos/ledger.svg" alt="" width="16" height="16">Ledger</a></li>
+<li><a href="https://ember-workbench.dev/inlay/"><img src="https://ember-workbench.dev/images/logos/inlay.svg" alt="" width="16" height="16">Inlay</a></li>
 <li><a href="https://ember-workbench.dev/real-enums/" aria-current="page"><img src="https://ember-workbench.dev/images/logos/real-enums.svg" alt="" width="16" height="16">Real Enums</a></li>
 <li><a href="https://ember-workbench.dev/millwork/"><img src="https://ember-workbench.dev/images/logos/millwork.svg" alt="" width="16" height="16">Millwork</a></li>
+<li><a href="https://ember-workbench.dev/truss/"><img src="https://ember-workbench.dev/images/logos/truss.svg" alt="" width="16" height="16">Truss</a></li>
 <li><a href="https://ember-workbench.dev/veneer/"><img src="https://ember-workbench.dev/images/logos/veneer.svg" alt="" width="16" height="16">Veneer</a></li>
 <li><a href="https://ember-workbench.dev/marquetry/"><img src="https://ember-workbench.dev/images/logos/ember-marquetry.svg" alt="" width="16" height="16">Marquetry</a></li>
 <li><a href="https://ember-workbench.dev/meridian/"><img src="https://ember-workbench.dev/images/logos/meridian.svg" alt="" width="16" height="16">Meridian</a></li>
 <li><a href="https://ember-workbench.dev/spline/"><img src="https://ember-workbench.dev/images/logos/spline.svg" alt="" width="16" height="16">Spline</a></li>
 <li><a href="https://ember-workbench.dev/scribe/"><img src="https://ember-workbench.dev/images/logos/scribe.svg" alt="" width="16" height="16">Scribe</a></li>
 <li><a href="https://ember-workbench.dev/harnessed/"><img src="https://ember-workbench.dev/images/logos/harnessed.svg" alt="" width="16" height="16">Harnessed</a></li>
+<li><a href="https://ember-workbench.dev/foreman/"><img src="https://ember-workbench.dev/images/logos/foreman.svg" alt="" width="16" height="16">Foreman</a></li>
+<li><a href="https://ember-workbench.dev/biscuit/"><img src="https://ember-workbench.dev/images/logos/biscuit.svg" alt="" width="16" height="16">Biscuit</a></li>
 </ul>
 </div>
 <div class="wb-kind"><span>Apps</span>
@@ -1000,10 +1134,19 @@ npx @real-enums/cli add swr --overwrite</code></pre>
 <div class="wb-kind"><span>Tooling</span>
 <ul class="wb-tools" data-kind="tooling">
 <li><a href="https://ember-workbench.dev/jig/"><img src="https://ember-workbench.dev/images/logos/jig.svg" alt="" width="16" height="16">Jig</a></li>
+<li><a href="https://ember-workbench.dev/till/"><img src="https://ember-workbench.dev/images/logos/till.svg" alt="" width="16" height="16">Till</a></li>
+<li><a href="https://ember-workbench.dev/railyard/"><img src="https://ember-workbench.dev/images/logos/railyard.svg" alt="" width="16" height="16">Railyard</a></li>
 <li><a href="https://ember-workbench.dev/skillsaw/"><img src="https://ember-workbench.dev/images/logos/skillsaw.svg" alt="" width="16" height="16">Skillsaw</a></li>
 </ul>
 </div>
 </div>
+<div class="wb-end">
+<p class="wb-brand">MIT © <a class="wb-holder" href="https://joegaudet.com/"><img src="https://ember-workbench.dev/images/joe.webp" alt="" width="22" height="22">Joe Gaudet</a></p>
+<p class="wb-family"><a href="https://ember-workbench.dev/"><img src="https://ember-workbench.dev/images/logo.svg" alt="" width="16" height="16"> Part of Ember Workbench</a></p>
+<ul class="wb-links">
+<li><a href="https://ember-workbench.dev/status/">Status</a></li>
+<li><a href="https://ember-workbench.dev/knowledge-base/">Knowledge base</a></li>
+</ul>
 </div>
 </div>
 </footer>
