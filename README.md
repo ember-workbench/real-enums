@@ -5,7 +5,7 @@ value, not in an `if`/`else` ladder in every template that shows it. With adapte
 the strings your API sends into enum instances, for Ember (WarpDrive and ember-data) and for
 React's data libraries.
 
-**Site, docs and live examples: https://joegaudet.com/real-enums/**
+**Site, docs and live examples: https://ember-workbench.dev/real-enums/**
 
 | Package                                                 | For                                                                                 |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -16,6 +16,7 @@ React's data libraries.
 | [`@real-enums/rtk-query`](packages/rtk-query)           | RTK Query `transformResponse` and the serializable check                            |
 | [`@real-enums/apollo`](packages/apollo)                 | Apollo Client field policies                                                        |
 | [`@real-enums/urql`](packages/urql)                     | urql Graphcache resolvers                                                           |
+| [`@real-enums/cli`](packages/cli)                       | A CLI that copies the source of an adapter into your app, as shadcn/ui does         |
 
 Runnable apps, one per data layer, are in [`examples/`](examples).
 

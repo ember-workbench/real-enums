@@ -1,6 +1,6 @@
 # @real-enums/rtk-query
 
-[real-enums](https://joegaudet.com/real-enums/) for RTK Query: a `transformResponse`, and a
+[real-enums](https://ember-workbench.dev/real-enums/) for RTK Query: a `transformResponse`, and a
 serializable check that accepts enums.
 
 ```bash

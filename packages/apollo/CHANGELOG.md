@@ -1,5 +1,13 @@
 # @real-enums/apollo
 
+## 2.3.2
+
+### Patch Changes
+
+- 521f835: The homepage and the docs links are now on https://ember-workbench.dev/.
+- Updated dependencies [521f835]
+  - @real-enums/core@2.3.2
+
 ## 2.3.1
 
 ### Patch Changes

@@ -3,6 +3,7 @@
   "name": "real-enums",
   "entryPointStrategy": "packages",
   "entryPoints": ["packages/*"],
+  "exclude": ["packages/cli"],
   "packageOptions": {
     "entryPoints": ["src/index.ts"],
     "validation": {
@@ -37,13 +38,13 @@
   ],
   "plugin": ["typedoc-plugin-markdown", "./scripts/typedoc-site.mjs"],
   "readme": "none",
-  "hostedBaseUrl": "https://joegaudet.com/real-enums/api/",
+  "hostedBaseUrl": "https://ember-workbench.dev/real-enums/api/",
   "customCss": "docs/api.css",
   "favicon": "docs/site/favicon.svg",
   "navigationLinks": {
-    "Home": "https://joegaudet.com/real-enums/",
-    "Guide": "https://joegaudet.com/real-enums/guide/",
-    "GitHub": "https://github.com/joegaudet/real-enums"
+    "Home": "https://ember-workbench.dev/real-enums/",
+    "Guide": "https://ember-workbench.dev/real-enums/guide/",
+    "GitHub": "https://github.com/ember-workbench/real-enums"
   },
   "excludeInternal": true,
   "excludePrivate": true,

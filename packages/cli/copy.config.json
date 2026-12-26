@@ -1,0 +1,21 @@
+{
+  "command": "real-enums",
+  "config": "real-enums.json",
+  "path": "app/real-enums",
+  "noun": "adapter",
+  "sources": [
+    { "package": "packages/apollo", "items": { "apollo": "index.ts" } },
+    { "package": "packages/rtk-query", "items": { "rtk-query": "index.ts" } },
+    { "package": "packages/swr", "items": { "swr": "index.ts" } },
+    { "package": "packages/tanstack-query", "items": { "tanstack-query": "index.ts" } },
+    { "package": "packages/urql", "items": { "urql": "index.ts" } },
+    { "package": "packages/warp-drive", "items": { "warp-drive": "index.ts" } }
+  ],
+  "notes": [
+    {
+      "unless": "@real-enums/warp-drive",
+      "items": ["warp-drive"],
+      "text": "Your Ember app has no `enum` transform without @real-enums/warp-drive. For @attr('enum'), add app/transforms/enum.js: export { EnumTransform as default } from '../real-enums/warp-drive/legacy'"
+    }
+  ]
+}

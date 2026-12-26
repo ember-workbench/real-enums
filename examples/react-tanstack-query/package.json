@@ -9,11 +9,11 @@
     "test": "tsc --noEmit && vitest run"
   },
   "dependencies": {
-    "@real-enums/tanstack-query": "^2.3.1",
+    "@real-enums/tanstack-query": "^2.3.2",
     "@tanstack/react-query": "^5.104.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "@real-enums/core": "^2.3.1"
+    "@real-enums/core": "^2.3.2"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

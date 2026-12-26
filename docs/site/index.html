@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      if (location.hostname === 'joegaudet.com')
+        location.replace(
+          'https://ember-workbench.dev/real-enums' +
+            location.pathname.slice(11) +
+            location.search +
+            location.hash,
+        )
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>real-enums</title>
@@ -8,7 +17,7 @@
       name="description"
       content="Enums that are real classes, for TypeScript. Labels, CSS classes and transitions are getters on the value. Adapters for WarpDrive, ember-data, TanStack Query, SWR, RTK Query, Apollo and urql."
     />
-    <link rel="canonical" href="https://joegaudet.com/real-enums/" />
+    <link rel="canonical" href="https://ember-workbench.dev/real-enums/" />
     <!-- Link previews (Slack, X, LinkedIn, iMessage). The card's source is docs/social-card.html. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="real-enums" />
@@ -20,8 +29,8 @@
       property="og:description"
       content="Enums that are real classes, for TypeScript. Labels, CSS classes and transitions are getters on the value. Adapters for WarpDrive, ember-data, TanStack Query, SWR, RTK Query, Apollo and urql."
     />
-    <meta property="og:url" content="https://joegaudet.com/real-enums/" />
-    <meta property="og:image" content="https://joegaudet.com/real-enums/social-card.png" />
+    <meta property="og:url" content="https://ember-workbench.dev/real-enums/" />
+    <meta property="og:image" content="https://ember-workbench.dev/real-enums/social-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -67,7 +76,7 @@
           <li class="wide-only"><a href="#ember">Ember</a></li>
           <li class="wide-only"><a href="#react">React</a></li>
           <li class="wide-only"><a href="#examples">Examples</a></li>
-          <li><a href="https://github.com/joegaudet/real-enums">GitHub</a></li>
+          <li><a href="https://github.com/ember-workbench/real-enums">GitHub</a></li>
         </ul>
       </div>
     </nav>
@@ -95,7 +104,7 @@
           </p>
           <div class="hero-actions">
             <a href="#install" role="button">Get started</a>
-            <a href="https://github.com/joegaudet/real-enums" role="button" class="ghost">
+            <a href="https://github.com/ember-workbench/real-enums" role="button" class="ghost">
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
                 <path
                   fill="currentColor"
@@ -109,7 +118,13 @@
             <span class="prompt" aria-hidden="true">$</span>
             <code>npm i @real-enums/core</code>
           </div>
-          <p class="install-note">Then add the adapter for your data layer, if you have one.</p>
+          <div class="install">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code>npx @real-enums/cli add warp-drive</code>
+          </div>
+          <p class="install-note">
+            Then install the adapter for your data layer, or copy its source in and own it.
+          </p>
         </div>
 
         <svg
@@ -266,7 +281,14 @@
     <main class="container">
       <section id="why">
         <p class="eyebrow">Why</p>
-        <h2>Put the label and the colour on the value</h2>
+        <h2>
+          Put the label and the colour on the value<a
+            class="section-link"
+            href="#why"
+            aria-label="Link to “Put the label and the colour on the value”"
+            >#</a
+          >
+        </h2>
         <p>
           A status that arrives as a string gets the same <code>if</code> ladder in every template
           that shows it. Over time, the copies become different. Put the answers on the value once.
@@ -347,7 +369,14 @@
 
       <section id="install">
         <p class="eyebrow">Define one</p>
-        <h2>An enum is a class with static members</h2>
+        <h2>
+          An enum is a class with static members<a
+            class="section-link"
+            href="#install"
+            aria-label="Link to “An enum is a class with static members”"
+            >#</a
+          >
+        </h2>
         <p>
           Each value is a static instance. Declare it with <code>Cls.of(value)</code>. Everything
           else is an ordinary getter, so it can be as complex as the domain needs.
@@ -398,7 +427,14 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
 
       <section id="match">
         <p class="eyebrow">Branch on it</p>
-        <h2>The compiler checks that you handle each case</h2>
+        <h2>
+          The compiler checks that you handle each case<a
+            class="section-link"
+            href="#match"
+            aria-label="Link to “The compiler checks that you handle each case”"
+            >#</a
+          >
+        </h2>
         <p>
           The compiler checks <code>match</code>, like Scala's <code>match</code> on a sealed type.
           Cases are the static members, and one case can take several. <code>.otherwise()</code> is
@@ -451,19 +487,26 @@ statusText(OrderState.Returned) // undefined, and no one is told</code></pre>
 
       <section id="ember">
         <p class="eyebrow">Ember</p>
-        <h2>WarpDrive and ember-data</h2>
+        <h2>
+          WarpDrive and ember-data<a
+            class="section-link"
+            href="#ember"
+            aria-label="Link to “WarpDrive and ember-data”"
+            >#</a
+          >
+        </h2>
         <p>
           <code>@real-enums/warp-drive</code> has a Transformation for schema records and a
           transform for <code>@attr</code> on Models. Both turn the cached string into an enum on
           read and back into the string on save. The package works with WarpDrive 5.8 and later, in
           Vite and in classic builds. For forms,
-          <a href="https://joegaudet.com/ember-formwright/">Formwright</a> takes enum classes as
-          select options through <code>@ember-formwright/real-enums</code>.
-          <a href="https://joegaudet.com/ember-joinery/">Joinery</a> (shadcn/ui for Ember) renders
-          those fields with its own selects and radio groups. For behaviour,
-          <a href="https://joegaudet.com/switchyard/">switchyard</a>'s statecharts use real enums as
-          their states: <code>class FetchState extends State</code>, and <code>@is()</code>,
-          <code>match()</code> and labels work on <code>machine.state</code>.
+          <a href="https://ember-workbench.dev/ember-formwright/">Formwright</a> takes enum classes
+          as select options through <code>@ember-formwright/real-enums</code>.
+          <a href="https://ember-workbench.dev/ember-joinery/">Joinery</a> (shadcn/ui for Ember)
+          renders those fields with its own selects and radio groups. For behaviour,
+          <a href="https://ember-workbench.dev/switchyard/">switchyard</a>'s statecharts use real
+          enums as their states: <code>class FetchState extends State</code>, and
+          <code>@is()</code>, <code>match()</code> and labels work on <code>machine.state</code>.
         </p>
         <div class="install-block">
           <pre><code class="language-bash">npm i @real-enums/core @real-enums/warp-drive</code></pre>
@@ -512,6 +555,36 @@ export default class Order extends Model {
             </p>
           </article>
         </div>
+        <p>
+          As with shadcn/ui, you can own the adapter code.
+          <code>npx @real-enums/cli add warp-drive</code> copies the source of
+          <code>@real-enums/warp-drive</code> into your app. Then you can change it. The copy still
+          imports <code>Enum</code> from <code>@real-enums/core</code>, so your enums stay the same.
+        </p>
+        <div class="grid">
+          <article>
+            <header>Copy it in</header>
+            <pre><code class="language-bash">$ npx @real-enums/cli add warp-drive
+Created app/real-enums/warp-drive/index.ts
+Created app/real-enums/warp-drive/codec.ts
+Created app/real-enums/warp-drive/legacy.ts</code></pre>
+          </article>
+          <article>
+            <header>Your copy, in the store</header>
+            <pre><code class="language-typescript">// app/services/store.ts
+import {
+  enumTransformations,
+} from 'my-app/real-enums/warp-drive'
+
+export default useRecommendedStore({
+  cache: JSONAPICache,
+  schemas: [OrderSchema],
+  transformations: enumTransformations({
+    'order-state': OrderState,
+  }),
+})</code></pre>
+          </article>
+        </div>
         <h3>In a component</h3>
         <pre><code class="language-handlebars">import { NativeSelect } from '@ember-joinery/ember';
 import { OrderState } from 'my-app/enums/order-state';
@@ -545,7 +618,14 @@ await list.rows.should.eql(['#1003 Katherine Johnson Delivered']);</code></pre>
 
       <section id="react">
         <p class="eyebrow">React</p>
-        <h2>Adapters for React data libraries</h2>
+        <h2>
+          Adapters for React data libraries<a
+            class="section-link"
+            href="#react"
+            aria-label="Link to “Adapters for React data libraries”"
+            >#</a
+          >
+        </h2>
         <p>
           Each adapter is a few lines over one shared mapper. Its tests use the real library: a real
           <code>QueryClient</code>, a real Redux store, a real <code>InMemoryCache</code>, a real
@@ -636,11 +716,46 @@ const { parse, serialize } = OrderState.codec()
 // Strict validation for anything that takes a Standard Schema.
 const schema = realEnum(OrderState)</code></pre>
         </details>
+
+        <h3>Or copy the source in</h3>
+        <p>
+          To change an adapter, copy its source into your app with the
+          <code>@real-enums/cli</code> CLI. The CLI is the <code>add</code> command of shadcn/ui,
+          with its options. It installs <code>@real-enums/core</code> and the data library that the
+          copy imports. In a React app, give the folder of your source with
+          <code>--path</code> (<code>-p</code>). To update a copy, run <code>add</code> again. It
+          shows what changed, and updates the copies that you did not change. It does not overwrite
+          your changes without a question.
+        </p>
+        <div class="grid">
+          <pre><code class="language-bash"># Copy it in
+npx @real-enums/cli add swr -p src/real-enums
+# Later: what changed
+npx @real-enums/cli add swr --diff
+# Take the new version
+npx @real-enums/cli add swr --overwrite</code></pre>
+          <pre><code class="language-json">// real-enums.json: where the copies are,
+// and what the CLI wrote
+{
+  "path": "src/real-enums",
+  "files": { "swr/index.ts": "2f50bbdf…" }
+}</code></pre>
+        </div>
+        <p>
+          The CLI copies the six adapters: <code>warp-drive</code>, <code>tanstack-query</code>,
+          <code>swr</code>, <code>rtk-query</code>, <code>apollo</code> and <code>urql</code>. The
+          guide's <a href="guide/#copy">Copy the source</a> section has the options and the update
+          steps.
+        </p>
       </section>
 
       <section id="examples">
         <p class="eyebrow">Playground</p>
-        <h2>Try it live</h2>
+        <h2>
+          Try it live<a class="section-link" href="#examples" aria-label="Link to “Try it live”"
+            >#</a
+          >
+        </h2>
         <p>
           Six apps show the same orders screen. You can open each one on StackBlitz, in your
           browser. Only the data wiring differs. The badge, the button copy and the filter all come
@@ -661,7 +776,7 @@ const schema = realEnum(OrderState)</code></pre>
                 <td>Ember, Vite</td>
                 <td>
                   <a
-                    href="https://stackblitz.com/github/joegaudet/real-enums/tree/main/examples/ember-warp-drive?file=app/components/order-list.gts"
+                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/ember-warp-drive?file=app/components/order-list.gts"
                     target="_blank"
                     rel="noopener"
                     >StackBlitz</a
@@ -673,7 +788,7 @@ const schema = realEnum(OrderState)</code></pre>
                 <td>Ember, Vite</td>
                 <td>
                   <a
-                    href="https://stackblitz.com/github/joegaudet/real-enums/tree/main/examples/ember-data-models?file=app/models/order.ts"
+                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/ember-data-models?file=app/models/order.ts"
                     target="_blank"
                     rel="noopener"
                     >StackBlitz</a
@@ -685,7 +800,7 @@ const schema = realEnum(OrderState)</code></pre>
                 <td>React</td>
                 <td>
                   <a
-                    href="https://stackblitz.com/github/joegaudet/real-enums/tree/main/examples/react-tanstack-query?file=src/App.tsx"
+                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-tanstack-query?file=src/App.tsx"
                     target="_blank"
                     rel="noopener"
                     >StackBlitz</a
@@ -697,7 +812,7 @@ const schema = realEnum(OrderState)</code></pre>
                 <td>React</td>
                 <td>
                   <a
-                    href="https://stackblitz.com/github/joegaudet/real-enums/tree/main/examples/react-swr?file=src/App.tsx"
+                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-swr?file=src/App.tsx"
                     target="_blank"
                     rel="noopener"
                     >StackBlitz</a
@@ -709,7 +824,7 @@ const schema = realEnum(OrderState)</code></pre>
                 <td>React</td>
                 <td>
                   <a
-                    href="https://stackblitz.com/github/joegaudet/real-enums/tree/main/examples/react-rtk-query?file=src/App.tsx"
+                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-rtk-query?file=src/App.tsx"
                     target="_blank"
                     rel="noopener"
                     >StackBlitz</a
@@ -721,7 +836,7 @@ const schema = realEnum(OrderState)</code></pre>
                 <td>React</td>
                 <td>
                   <a
-                    href="https://stackblitz.com/github/joegaudet/real-enums/tree/main/examples/react-apollo?file=src/App.tsx"
+                    href="https://stackblitz.com/github/ember-workbench/real-enums/tree/main/examples/react-apollo?file=src/App.tsx"
                     target="_blank"
                     rel="noopener"
                     >StackBlitz</a
@@ -735,7 +850,11 @@ const schema = realEnum(OrderState)</code></pre>
 
       <section id="api">
         <p class="eyebrow">Reference</p>
-        <h2>API reference</h2>
+        <h2>
+          API reference<a class="section-link" href="#api" aria-label="Link to “API reference”"
+            >#</a
+          >
+        </h2>
         <div class="overflow-auto">
           <table class="striped">
             <thead>
@@ -815,7 +934,8 @@ const schema = realEnum(OrderState)</code></pre>
         </div>
         <p>
           The <a href="guide/">guide</a> explains the API. The
-          <a href="https://github.com/joegaudet/real-enums/tree/main/packages/real-enums#readme"
+          <a
+            href="https://github.com/ember-workbench/real-enums/tree/main/packages/real-enums#readme"
             >package README</a
           >
           has every detail, including the upgrade from 1.x. If you write code with an AI agent,
@@ -830,30 +950,49 @@ const schema = realEnum(OrderState)</code></pre>
     <footer class="wb-footer">
 <div class="wb-inner">
 <div class="wb-row">
-<p class="wb-brand"><a class="wb-name" href="./"><img src="logo.svg" alt="" width="24" height="24">real-enums</a> <span>MIT © <a class="wb-holder" href="https://joegaudet.com/"><img src="https://joegaudet.com/ember-workbench/images/joe.webp" alt="" width="22" height="22">Joe Gaudet</a></span></p>
+<p class="wb-brand"><a class="wb-name" href="./"><img src="logo.svg" alt="" width="24" height="24">real-enums</a> <span>MIT © <a class="wb-holder" href="https://joegaudet.com/"><img src="https://ember-workbench.dev/images/joe.webp" alt="" width="22" height="22">Joe Gaudet</a></span></p>
 <ul class="wb-links">
 <li><a href="guide/">Guide</a></li>
-<li><a href="https://github.com/joegaudet/real-enums">GitHub</a></li>
+<li><a href="https://github.com/ember-workbench/real-enums">GitHub</a></li>
 <li><a href="llms.txt">llms.txt</a></li>
-<li><a href="https://github.com/joegaudet/real-enums/blob/main/CONTRIBUTING.md">Contributing</a></li>
+<li><a href="https://github.com/ember-workbench/real-enums/blob/main/CONTRIBUTING.md">Contributing</a></li>
 </ul>
 </div>
 <div class="wb-family">
-<a href="https://joegaudet.com/ember-workbench/"><img src="https://joegaudet.com/ember-workbench/images/logo.svg" alt="" width="16" height="16"> Part of Ember Workbench</a>
-<ul class="wb-tools">
-<li><a href="https://joegaudet.com/ember-joinery/"><img src="https://joegaudet.com/ember-workbench/images/logos/ember-joinery.svg" alt="" width="16" height="16">Joinery</a></li>
-<li><a href="https://joegaudet.com/ember-formwright/"><img src="https://joegaudet.com/ember-workbench/images/logos/ember-formwright.svg" alt="" width="16" height="16">Formwright</a></li>
-<li><a href="https://joegaudet.com/ember-lattice/"><img src="https://joegaudet.com/ember-workbench/images/logos/ember-lattice.svg" alt="" width="16" height="16">Lattice</a></li>
-<li><a href="https://joegaudet.com/switchyard/"><img src="https://joegaudet.com/ember-workbench/images/logos/switchyard.svg" alt="" width="16" height="16">Switchyard</a></li>
-<li><a href="https://joegaudet.com/real-enums/" aria-current="page"><img src="https://joegaudet.com/ember-workbench/images/logos/real-enums.svg" alt="" width="16" height="16">Real Enums</a></li>
-<li><a href="https://joegaudet.com/millwork/"><img src="https://joegaudet.com/ember-workbench/images/logos/millwork.svg" alt="" width="16" height="16">Millwork</a></li>
-<li><a href="https://joegaudet.com/ember-marquetry/"><img src="https://joegaudet.com/ember-workbench/images/logos/ember-marquetry.svg" alt="" width="16" height="16">Marquetry</a></li>
-<li><a href="https://joegaudet.com/meridian/"><img src="https://joegaudet.com/ember-workbench/images/logos/meridian.svg" alt="" width="16" height="16">Meridian</a></li>
-<li><a href="https://joegaudet.com/harnessed/"><img src="https://joegaudet.com/ember-workbench/images/logos/harnessed.svg" alt="" width="16" height="16">Harnessed</a></li>
-<li><a href="https://joegaudet.com/jig/"><img src="https://joegaudet.com/ember-workbench/images/logos/jig.svg" alt="" width="16" height="16">Jig</a></li>
-<li><a href="https://joegaudet.com/benchdog/"><img src="https://joegaudet.com/ember-workbench/images/logos/benchdog.svg" alt="" width="16" height="16">Benchdog</a></li>
-<li><a href="https://joegaudet.com/skillsaw/"><img src="https://joegaudet.com/ember-workbench/images/logos/skillsaw.svg" alt="" width="16" height="16">Skillsaw</a></li>
+<a href="https://ember-workbench.dev/"><img src="https://ember-workbench.dev/images/logo.svg" alt="" width="16" height="16"> Part of Ember Workbench</a>
+<div class="wb-kinds">
+<div class="wb-kind"><span>Libraries</span>
+<ul class="wb-tools" data-kind="library">
+<li><a href="https://ember-workbench.dev/joinery/"><img src="https://ember-workbench.dev/images/logos/ember-joinery.svg" alt="" width="16" height="16">Joinery</a></li>
+<li><a href="https://ember-workbench.dev/formwright/"><img src="https://ember-workbench.dev/images/logos/ember-formwright.svg" alt="" width="16" height="16">Formwright</a></li>
+<li><a href="https://ember-workbench.dev/lattice/"><img src="https://ember-workbench.dev/images/logos/ember-lattice.svg" alt="" width="16" height="16">Lattice</a></li>
+<li><a href="https://ember-workbench.dev/switchyard/"><img src="https://ember-workbench.dev/images/logos/switchyard.svg" alt="" width="16" height="16">Switchyard</a></li>
+<li><a href="https://ember-workbench.dev/truss/"><img src="https://ember-workbench.dev/images/logos/truss.svg" alt="" width="16" height="16">Truss</a></li>
+<li><a href="https://ember-workbench.dev/dovetail/"><img src="https://ember-workbench.dev/images/logos/dovetail.svg" alt="" width="16" height="16">Dovetail</a></li>
+<li><a href="https://ember-workbench.dev/real-enums/" aria-current="page"><img src="https://ember-workbench.dev/images/logos/real-enums.svg" alt="" width="16" height="16">Real Enums</a></li>
+<li><a href="https://ember-workbench.dev/millwork/"><img src="https://ember-workbench.dev/images/logos/millwork.svg" alt="" width="16" height="16">Millwork</a></li>
+<li><a href="https://ember-workbench.dev/veneer/"><img src="https://ember-workbench.dev/images/logos/veneer.svg" alt="" width="16" height="16">Veneer</a></li>
+<li><a href="https://ember-workbench.dev/marquetry/"><img src="https://ember-workbench.dev/images/logos/ember-marquetry.svg" alt="" width="16" height="16">Marquetry</a></li>
+<li><a href="https://ember-workbench.dev/meridian/"><img src="https://ember-workbench.dev/images/logos/meridian.svg" alt="" width="16" height="16">Meridian</a></li>
+<li><a href="https://ember-workbench.dev/spline/"><img src="https://ember-workbench.dev/images/logos/spline.svg" alt="" width="16" height="16">Spline</a></li>
+<li><a href="https://ember-workbench.dev/scribe/"><img src="https://ember-workbench.dev/images/logos/scribe.svg" alt="" width="16" height="16">Scribe</a></li>
+<li><a href="https://ember-workbench.dev/harnessed/"><img src="https://ember-workbench.dev/images/logos/harnessed.svg" alt="" width="16" height="16">Harnessed</a></li>
 </ul>
+</div>
+<div class="wb-kind"><span>Apps</span>
+<ul class="wb-tools" data-kind="app">
+<li><a href="https://ember-workbench.dev/benchdog/"><img src="https://ember-workbench.dev/images/logos/benchdog.svg" alt="" width="16" height="16">Benchdog</a></li>
+<li><a href="https://ember-workbench.dev/kiln/"><img src="https://ember-workbench.dev/images/logos/kiln.svg" alt="" width="16" height="16">Kiln</a></li>
+<li><a href="https://ember-workbench.dev/lumberyard/"><img src="https://ember-workbench.dev/images/logos/lumberyard.svg" alt="" width="16" height="16">Lumberyard</a></li>
+</ul>
+</div>
+<div class="wb-kind"><span>Tooling</span>
+<ul class="wb-tools" data-kind="tooling">
+<li><a href="https://ember-workbench.dev/jig/"><img src="https://ember-workbench.dev/images/logos/jig.svg" alt="" width="16" height="16">Jig</a></li>
+<li><a href="https://ember-workbench.dev/skillsaw/"><img src="https://ember-workbench.dev/images/logos/skillsaw.svg" alt="" width="16" height="16">Skillsaw</a></li>
+</ul>
+</div>
+</div>
 </div>
 </div>
 </footer>
@@ -864,6 +1003,7 @@ const schema = realEnum(OrderState)</code></pre>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-tsx.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-handlebars.min.js"></script>
   </body>
