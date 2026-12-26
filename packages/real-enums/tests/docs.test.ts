@@ -71,3 +71,30 @@ test('the site footer links to the Ember Workbench page', () => {
   )
   expect(footer).toMatch(/<img\s+src="https:\/\/ember-workbench\.dev\/images\/logo\.svg"\s+alt=""/)
 })
+
+// The Ember snippets show the markup of the example apps, which use Joinery controls.
+test('the site and the guide show the Joinery controls of the Ember examples', () => {
+  for (const page of ['../../../docs/site/index.html', '../../../docs/site/guide/index.html']) {
+    const html = unescapeHtml(read(page))
+    expect(html).toContain('<NativeSelect')
+    expect(html).toContain('<s.Option @value={{state.value}}>{{state.label}}</s.Option>')
+    expect(html).toContain('<Button')
+    expect(html).not.toMatch(/<(button|select|option)\b/)
+  }
+})
+
+// The landing page shows the test of the example: a Harnessed harness with .should matchers.
+test('the site shows the harness test of the Ember example', () => {
+  const html = unescapeHtml(read('../../../docs/site/index.html'))
+  const example = read(
+    '../../../examples/ember-data-models/tests/integration/components/order-list-test.gts',
+  )
+  for (const line of [
+    "await list.filterOptions.should.eql(['All', 'Pending', 'Shipped', 'Delivered', 'Cancelled']);",
+    "await list.filterBy('delivered');",
+    "await list.rows.should.eql(['#1003 Katherine Johnson Delivered']);",
+  ]) {
+    expect(example).toContain(line)
+    expect(html).toContain(line)
+  }
+})

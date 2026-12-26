@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { fn } from '@ember/helper';
 import { on } from '@ember/modifier';
+import { Button, NativeSelect } from '@ember-joinery/ember';
 import { service } from '@ember/service';
 import type Owner from '@ember/owner';
 import { OrderState } from 'example-ember-warp-drive/enums/order-state';
@@ -25,8 +26,8 @@ export default class OrderList extends Component {
     return state ? this.orders.filter((order) => order.state === state) : this.orders;
   }
 
-  setFilter = (event: Event) => {
-    this.filter = (event.target as HTMLSelectElement).value;
+  setFilter = (value: string) => {
+    this.filter = value;
   };
 
   // Stands in for the server confirming the change: it answers with the raw value, and the
@@ -43,28 +44,33 @@ export default class OrderList extends Component {
   };
 
   <template>
-    <h1>Orders</h1>
-    <label>
-      State
-      <select {{on "change" this.setFilter}}>
-        <option value="">All</option>
-        {{#each OrderState.values as |state|}}
-          <option value={{state.value}}>{{state.label}}</option>
+    <section data-test-order-list>
+      <h1>Orders</h1>
+      <label>
+        State
+        <NativeSelect @name="state" @onValueChange={{this.setFilter}} as |s|>
+          <s.Option @value="">All</s.Option>
+          {{#each OrderState.values as |state|}}
+            <s.Option @value={{state.value}}>{{state.label}}</s.Option>
+          {{/each}}
+        </NativeSelect>
+      </label>
+      <ul>
+        {{#each this.shown as |order|}}
+          <li data-test-order class={{if order.state.isCancelled "muted"}}>
+            <span>#{{order.id}} {{order.customer}}</span>
+            <span data-test-order-state class={{order.state.className}}>{{order.state.label}}</span>
+            {{#if order.state.advanceLabel}}
+              <Button
+                @name="advance"
+                @size="sm"
+                type="button"
+                {{on "click" (fn this.advance order)}}
+              >{{order.state.advanceLabel}}</Button>
+            {{/if}}
+          </li>
         {{/each}}
-      </select>
-    </label>
-    <ul>
-      {{#each this.shown as |order|}}
-        <li class={{if order.state.isCancelled "muted"}}>
-          <span>#{{order.id}} {{order.customer}}</span>
-          <span class={{order.state.className}}>{{order.state.label}}</span>
-          {{#if order.state.advanceLabel}}
-            <button type="button" {{on "click" (fn this.advance order)}}>
-              {{order.state.advanceLabel}}
-            </button>
-          {{/if}}
-        </li>
-      {{/each}}
-    </ul>
+      </ul>
+    </section>
   </template>
 }

@@ -1,12 +1,11 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { click, fillIn, findAll, render } from '@ember/test-helpers';
+import { render } from '@ember/test-helpers';
+import { ember } from '@harnessed-ts/ember';
 import OrderList from 'example-ember-data-models/components/order-list';
 import type Order from 'example-ember-data-models/models/order';
 import type Store from 'example-ember-data-models/services/store';
-
-const rows = () =>
-  findAll('li').map((li) => li.textContent!.replace(/\s+/g, ' ').trim());
+import { OrderListHarness } from 'example-ember-data-models/tests/harnesses/order-list';
 
 module('Integration | OrderList', function (hooks) {
   setupRenderingTest(hooks);
@@ -17,16 +16,18 @@ module('Integration | OrderList', function (hooks) {
     orders = (await store.findAll('order')).slice() as Order[];
   });
 
-  test('each order reads its state as an enum', async function (assert) {
+  test('each order reads its state as an enum', async function () {
     await render(<template><OrderList @orders={{orders}} /></template>);
-    assert.deepEqual(rows(), [
+    const list = new OrderListHarness(ember());
+    await list.rows.should.eql([
       '#1001 Ada Lovelace Pending Ship',
       '#1002 Grace Hopper Shipped Deliver',
       '#1003 Katherine Johnson Delivered',
       '#1004 Alan Turing Cancelled',
     ]);
-    assert.dom('li:last-child').hasClass('muted', '@is() works under Ember decorators');
-    assert.dom('li:first-child .badge').hasClass('badge--pending');
+    // @is() works under Ember decorators.
+    await (await list.orders.last()).isMuted.should.be.true();
+    await list.orders.first().badgeClasses.should.include('badge--pending');
   });
 
   test('@is() and @isNot() answer under Ember decorators', async function (assert) {
@@ -46,25 +47,22 @@ module('Integration | OrderList', function (hooks) {
     );
   });
 
-  test('the filter is built from OrderState.values', async function (assert) {
+  test('the filter is built from OrderState.values', async function () {
     await render(<template><OrderList @orders={{orders}} /></template>);
-    assert.deepEqual(
-      findAll('option').map((option) => option.textContent),
-      ['All', 'Pending', 'Shipped', 'Delivered', 'Cancelled'],
-    );
-    await fillIn('select', 'delivered');
-    assert.deepEqual(rows(), ['#1003 Katherine Johnson Delivered']);
+    const list = new OrderListHarness(ember());
+    await list.filterOptions.should.eql(['All', 'Pending', 'Shipped', 'Delivered', 'Cancelled']);
+    await list.filterBy('delivered');
+    await list.rows.should.eql(['#1003 Katherine Johnson Delivered']);
   });
 
   test('setting an enum serializes it back to its raw value', async function (assert) {
     await render(<template><OrderList @orders={{orders}} /></template>);
-    await click('li:first-child button');
-    assert.deepEqual(rows().slice(0, 2), [
-      '#1001 Ada Lovelace Shipped Deliver',
-      '#1002 Grace Hopper Shipped Deliver',
-    ]);
+    const list = new OrderListHarness(ember());
+    await list.orders.first().advance();
+    await list.orders.nth(0).text.should.equal('#1001 Ada Lovelace Shipped Deliver');
+    await list.orders.nth(1).text.should.equal('#1002 Grace Hopper Shipped Deliver');
     const sent = orders[0]!.serialize() as { data: { attributes: { state: unknown } } };
     assert.strictEqual(sent.data.attributes.state, 'shipped');
-    assert.dom('[data-test-json="1001"]').includesText('"state":"shipped"');
+    await list.json(0).should.include('"state":"shipped"');
   });
 });

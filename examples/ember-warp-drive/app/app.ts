@@ -1,4 +1,6 @@
 import '@warp-drive/ember/install'
+import '@ember-joinery/ember/tokens.css'
+import '@ember-joinery/ember/joinery.css'
 import Application from '@ember/application'
 import compatModules from '@embroider/virtual/compat-modules'
 import Resolver from 'ember-resolver'
