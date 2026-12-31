@@ -30,7 +30,8 @@ test('enumerating teh values of the enum', () => {
 })
 
 test('enums have ids based on their value', () => {
-  expect(TestEnum.values.map(e => e.id)).toEqual([TestEnum.TestA.id, TestEnum.TestB.id])
+  expect(TestEnum.TestA.id).toBe(TestEnum.TestA)
+  expect(TestEnum.values.map(e => String(e.id))).toEqual(['test-a', 'test-b'])
 })
 
 test('enums have labels based on their capitalized value', () => {
