@@ -55,10 +55,10 @@ importers:
         version: 8.71.2(eslint@10.12.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       vite:
         specifier: ^8.3.4
-        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)
+        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)
       vitest:
         specifier: ^5.0.4
-        version: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+        version: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
 
   examples/ember-data-models:
     dependencies:
@@ -122,7 +122,7 @@ importers:
         version: 3.0.6(@embroider/core@4.6.9(@glint/template@1.9.0)(supports-color@7.2.0))(supports-color@7.2.0)
       '@embroider/vite':
         specifier: ^1.7.13
-        version: 1.7.15(@babel/core@7.29.7(supports-color@7.2.0))(@embroider/core@4.6.9(@glint/template@1.9.0)(supports-color@7.2.0))(@glint/template@1.9.0)(supports-color@7.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+        version: 1.7.15(@babel/core@7.29.7(supports-color@7.2.0))(@embroider/core@4.6.9(@glint/template@1.9.0)(supports-color@7.2.0))(@glint/template@1.9.0)(supports-color@7.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
       '@glimmer/component':
         specifier: ^2.1.1
         version: 2.1.1(supports-color@7.2.0)
@@ -140,10 +140,10 @@ importers:
         version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(typescript@6.0.3)
       '@harnessed-ts/ember':
         specifier: ^0.11.0
-        version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@ember/test-helpers@5.7.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@testing-library/dom@10.4.2)(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)))
+        version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@ember/test-helpers@5.7.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@testing-library/dom@10.4.2)(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)))
       '@harnessed-ts/qunit':
         specifier: ^0.11.0
-        version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(qunit@2.26.0)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)))
+        version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(qunit@2.26.0)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)))
       '@harnessed-ts/should':
         specifier: ^0.11.0
         version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(typescript@6.0.3)
@@ -209,7 +209,7 @@ importers:
         version: 6.0.3
       vite:
         specifier: ^8.3.0
-        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)
+        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)
 
   examples/ember-warp-drive:
     dependencies:
@@ -270,7 +270,7 @@ importers:
         version: 3.0.6(@embroider/core@4.6.9(@glint/template@1.9.0)(supports-color@7.2.0))(supports-color@7.2.0)
       '@embroider/vite':
         specifier: ^1.7.13
-        version: 1.7.15(@babel/core@7.29.7(supports-color@7.2.0))(@embroider/core@4.6.9(@glint/template@1.9.0)(supports-color@7.2.0))(@glint/template@1.9.0)(supports-color@7.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+        version: 1.7.15(@babel/core@7.29.7(supports-color@7.2.0))(@embroider/core@4.6.9(@glint/template@1.9.0)(supports-color@7.2.0))(@glint/template@1.9.0)(supports-color@7.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
       '@glimmer/component':
         specifier: ^2.1.1
         version: 2.1.1(supports-color@7.2.0)
@@ -288,10 +288,10 @@ importers:
         version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(typescript@6.0.3)
       '@harnessed-ts/ember':
         specifier: ^0.11.0
-        version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@ember/test-helpers@5.7.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@testing-library/dom@10.4.2)(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)))
+        version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@ember/test-helpers@5.7.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@testing-library/dom@10.4.2)(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)))
       '@harnessed-ts/qunit':
         specifier: ^0.11.0
-        version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(qunit@2.26.0)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)))
+        version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(qunit@2.26.0)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)))
       '@harnessed-ts/should':
         specifier: ^0.11.0
         version: 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(typescript@6.0.3)
@@ -351,7 +351,7 @@ importers:
         version: 6.0.3
       vite:
         specifier: ^8.3.0
-        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)
+        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)
 
   examples/react-apollo:
     dependencies:
@@ -391,7 +391,7 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
         specifier: ^6.1.2
-        version: 6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+        version: 6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
       esbuild:
         specifier: ^0.27.7
         version: 0.27.7
@@ -403,10 +403,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: ^8.3.4
-        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)
+        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)
       vitest:
         specifier: ^5.0.4
-        version: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+        version: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
 
   examples/react-rtk-query:
     dependencies:
@@ -443,7 +443,7 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
         specifier: ^6.1.2
-        version: 6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+        version: 6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
       esbuild:
         specifier: ^0.27.7
         version: 0.27.7
@@ -455,10 +455,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: ^8.3.4
-        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)
+        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)
       vitest:
         specifier: ^5.0.4
-        version: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+        version: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
 
   examples/react-swr:
     dependencies:
@@ -492,7 +492,7 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
         specifier: ^6.1.2
-        version: 6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+        version: 6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
       esbuild:
         specifier: ^0.27.7
         version: 0.27.7
@@ -504,10 +504,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: ^8.3.4
-        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)
+        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)
       vitest:
         specifier: ^5.0.4
-        version: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+        version: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
 
   examples/react-tanstack-query:
     dependencies:
@@ -541,7 +541,7 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
         specifier: ^6.1.2
-        version: 6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+        version: 6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
       esbuild:
         specifier: ^0.27.7
         version: 0.27.7
@@ -553,10 +553,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: ^8.3.4
-        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)
+        version: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)
       vitest:
         specifier: ^5.0.4
-        version: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+        version: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/apollo:
     devDependencies:
@@ -4283,6 +4283,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -5880,8 +5881,8 @@ packages:
     resolution: {integrity: sha512-03mQI7QhfVZHJqGgFyxNTgUbgsG41ZzpWSb7k1Gangmf9hF71Jpb0Fczs7KtOdUDaHx+KxlPUdM2pQJaijebGA==}
     engines: {node: 20 || >=22}
 
-  terser@5.51.2:
-    resolution: {integrity: sha512-bWnjSNscmuI+GJze6ZupnHP8G/cTcsJF+bXCeQknk2SHQsgbNJnLrqiH9jZ2W4STPVXH2mDKKRX3iwPhc9Cn/Q==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -7748,7 +7749,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@embroider/vite@1.7.15(@babel/core@7.29.7(supports-color@7.2.0))(@embroider/core@4.6.9(@glint/template@1.9.0)(supports-color@7.2.0))(@glint/template@1.9.0)(supports-color@7.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))':
+  '@embroider/vite@1.7.15(@babel/core@7.29.7(supports-color@7.2.0))(@embroider/core@4.6.9(@glint/template@1.9.0)(supports-color@7.2.0))(@glint/template@1.9.0)(supports-color@7.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@embroider/core': 4.6.9(@glint/template@1.9.0)(supports-color@7.2.0)
       '@embroider/macros': 1.21.3(@babel/core@7.29.7(supports-color@7.2.0))(@glint/template@1.9.0)(supports-color@7.2.0)
@@ -7764,8 +7765,8 @@ snapshots:
       jsdom: 25.0.1(supports-color@7.2.0)
       send: 1.2.1(supports-color@7.2.0)
       source-map-url: 0.4.1
-      terser: 5.51.2
-      vite: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)
+      terser: 5.51.4
+      vite: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)
     optionalDependencies:
       '@babel/core': 7.29.7(supports-color@7.2.0)
     transitivePeerDependencies:
@@ -8003,11 +8004,11 @@ snapshots:
       esbuild: 0.27.7
       typescript: 6.0.3
 
-  '@harnessed-ts/ember@0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@ember/test-helpers@5.7.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@testing-library/dom@10.4.2)(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)))':
+  '@harnessed-ts/ember@0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@ember/test-helpers@5.7.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@testing-library/dom@10.4.2)(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)))':
     dependencies:
       '@ember/test-helpers': 5.7.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0)
       '@harnessed-ts/core': 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(typescript@6.0.3)
-      '@harnessed-ts/mock': 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)))
+      '@harnessed-ts/mock': 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)))
       '@harnessed-ts/resolve': 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@testing-library/dom@10.4.2)(esbuild@0.27.7)(typescript@6.0.3)
       '@testing-library/dom': 10.4.2
     transitivePeerDependencies:
@@ -8021,12 +8022,12 @@ snapshots:
       - typescript
       - vitest
 
-  '@harnessed-ts/mock@0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)))':
+  '@harnessed-ts/mock@0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)))':
     dependencies:
       '@harnessed-ts/core': 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(typescript@6.0.3)
     optionalDependencies:
       graphql: 16.14.2
-      vitest: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+      vitest: 5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@babel/core'
       - '@babel/plugin-proposal-decorators'
@@ -8036,10 +8037,10 @@ snapshots:
       - esbuild
       - typescript
 
-  '@harnessed-ts/qunit@0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(qunit@2.26.0)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)))':
+  '@harnessed-ts/qunit@0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(qunit@2.26.0)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)))':
     dependencies:
       '@harnessed-ts/core': 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(typescript@6.0.3)
-      '@harnessed-ts/mock': 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)))
+      '@harnessed-ts/mock': 0.11.0(@babel/core@7.29.7(supports-color@7.2.0))(@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-transform-typescript@7.29.9(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.27.7)(graphql@16.14.2)(typescript@6.0.3)(vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)))
       qunit: 2.26.0
     transitivePeerDependencies:
       - '@babel/core'
@@ -8784,19 +8785,19 @@ snapshots:
     transitivePeerDependencies:
       - graphql
 
-  '@vitejs/plugin-react@6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))':
+  '@vitejs/plugin-react@6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.0.1
-      vite: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)
+      vite: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)
 
-  '@vitest/mocker@5.0.4(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))':
+  '@vitest/mocker@5.0.4(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.0.4
       estree-walker: 3.0.3
       magic-string: 1.4.3
     optionalDependencies:
-      vite: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)
+      vite: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)
 
   '@vitest/spy@5.0.4': {}
 
@@ -12368,7 +12369,7 @@ snapshots:
       yaml: 2.9.1
       yaml-types: 0.4.0(yaml@2.9.1)
 
-  terser@5.51.2:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
       acorn: 8.19.0
@@ -12719,7 +12720,7 @@ snapshots:
 
   vary@1.1.2: {}
 
-  vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1):
+  vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -12730,13 +12731,13 @@ snapshots:
       '@types/node': 26.6.5
       esbuild: 0.27.7
       fsevents: 2.3.3
-      terser: 5.51.2
+      terser: 5.51.4
       yaml: 2.9.1
 
-  vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)):
+  vitest@5.0.4(@types/node@26.6.5)(jsdom@29.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.0.4(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1))
+      '@vitest/mocker': 5.0.4(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -12747,7 +12748,7 @@ snapshots:
       tinybench: 6.2.2
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.2)(yaml@2.9.1)
+      vite: 8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(terser@5.51.4)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.5
