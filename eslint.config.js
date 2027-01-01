@@ -1,5 +1,11 @@
 import js from '@eslint/js'
+import emberTemplates from 'eslint-plugin-ember/configs/template-lint-migration'
+import ember from 'eslint-plugin-ember/recommended'
+import globals from 'globals'
 import tseslint from 'typescript-eslint'
+
+// The Ember example apps.
+const emberExamples = ['examples/ember-*/{app,tests}/**/*.{ts,gts}']
 
 export default tseslint.config(
   {
@@ -7,8 +13,11 @@ export default tseslint.config(
       '**/dist/**',
       '**/*.d.ts',
       '.claude/**',
-      // Standalone StackBlitz apps, each with its own tooling.
-      'examples/**',
+      // Standalone StackBlitz apps, each with its own tooling. Only the source of the Ember
+      // apps is linted, for the Ember rules and the template rules.
+      'examples/react-*/**',
+      'examples/ember-*/*.{js,mjs,cjs}',
+      'examples/ember-*/{config,public,dist,tmp}/**',
       'docs/**',
       // The site assembled for a local preview (CONTRIBUTING.md, The website).
       '_site/**',
@@ -79,6 +88,20 @@ export default tseslint.config(
       globals: { require: 'readonly', module: 'writable', __dirname: 'readonly' },
     },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  // The `recommended` rules of the plugin, and the rules of ember-template-lint.
+  ...[ember.configs.base, ember.configs.gts, ...emberTemplates].map(config => ({
+    ...config,
+    files: emberExamples,
+  })),
+  {
+    // `.gts` needs the Ember parser. These rules do not use type information.
+    files: emberExamples,
+    languageOptions: {
+      parser: ember.parser,
+      parserOptions: { projectService: false, project: null },
+      globals: globals.browser,
+    },
   },
   {
     files: ['scripts/*.mjs', 'scripts/scribe-palette/*.mjs'],

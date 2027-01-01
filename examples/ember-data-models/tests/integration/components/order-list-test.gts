@@ -1,3 +1,4 @@
+import type Owner from '@ember/owner';
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
@@ -7,16 +8,16 @@ import type Order from 'example-ember-data-models/models/order';
 import type Store from 'example-ember-data-models/services/store';
 import { OrderListHarness } from 'example-ember-data-models/tests/harnesses/order-list';
 
+async function findOrders(owner: Owner): Promise<Order[]> {
+  const store = owner.lookup('service:store') as Store;
+  return (await store.findAll('order')).slice() as Order[];
+}
+
 module('Integration | OrderList', function (hooks) {
   setupRenderingTest(hooks);
 
-  let orders: Order[];
-  hooks.beforeEach(async function () {
-    const store = this.owner.lookup('service:store') as Store;
-    orders = (await store.findAll('order')).slice() as Order[];
-  });
-
   test('each order reads its state as an enum', async function () {
+    const orders = await findOrders(this.owner);
     await render(<template><OrderList @orders={{orders}} /></template>);
     const list = new OrderListHarness(ember());
     await list.rows.should.eql([
@@ -48,6 +49,7 @@ module('Integration | OrderList', function (hooks) {
   });
 
   test('the filter is built from OrderState.values', async function () {
+    const orders = await findOrders(this.owner);
     await render(<template><OrderList @orders={{orders}} /></template>);
     const list = new OrderListHarness(ember());
     await list.filterOptions.should.eql(['All', 'Pending', 'Shipped', 'Delivered', 'Cancelled']);
@@ -56,6 +58,7 @@ module('Integration | OrderList', function (hooks) {
   });
 
   test('setting an enum serializes it back to its raw value', async function (assert) {
+    const orders = await findOrders(this.owner);
     await render(<template><OrderList @orders={{orders}} /></template>);
     const list = new OrderListHarness(ember());
     await list.orders.first().advance();

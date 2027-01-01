@@ -45,6 +45,19 @@ test('missing paths and nulls are left alone', () => {
   expect(mapFields({}, { state: State })).toEqual({})
 })
 
+test('a null at a mapped field stays null', () => {
+  expect(mapFields({ state: null }, { state: State })).toEqual({ state: null })
+  expect(mapFields({ states: ['open', null] }, { states: State })).toEqual({
+    states: [State.Open, null],
+  })
+})
+
+test('a missing field is not added', () => {
+  // toEqual ignores a key that holds undefined, so compare the keys.
+  const out = mapFields<object>({ id: 1 }, { state: State, 'customer.tier': Tier })
+  expect(Object.keys(out)).toEqual(['id'])
+})
+
 test('unknown values become undefined, like valueFor', () => {
   expect(mapFields({ state: 'archived' }, { state: State })).toEqual({ state: undefined })
 })
