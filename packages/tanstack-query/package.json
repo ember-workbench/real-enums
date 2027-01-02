@@ -1,6 +1,6 @@
 {
   "name": "@real-enums/tanstack-query",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "description": "real-enums for TanStack Query: map wire values to enums in `select`.",
   "keywords": [
     "tanstack-query",

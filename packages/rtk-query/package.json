@@ -1,6 +1,6 @@
 {
   "name": "@real-enums/rtk-query",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "description": "real-enums for RTK Query: transformResponse and a serializable check that accepts enums.",
   "keywords": [
     "redux",
