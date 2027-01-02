@@ -1,7 +1,0 @@
-{
-  "repo": "ember-workbench/real-enums",
-  "npm": {
-    "packages": "packages/*"
-  },
-  "pages": true
-}

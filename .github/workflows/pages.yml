@@ -2,7 +2,7 @@ name: pages
 
 # Publishes docs/site to GitHub Pages, with the API reference built into api/. The reference is
 # built from the latest release's sources, not main's, so it never shows unreleased API:
-# release.yml dispatches this after publishing, and a site-only push to main keeps it at that
+# The site refreshes after publishing, and a site-only push to main keeps it at that
 # release.
 on:
   push:
@@ -18,6 +18,9 @@ on:
       - 'workbench-footer.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
+  workflow_run:
+    workflows: [release]
+    types: [completed]
 
 concurrency:
   group: pages
@@ -30,6 +33,11 @@ jobs:
   # The build and the deploy are two jobs. In one job, the deploy step asked for the artifact
   # too soon after the upload and did not find it, and a second run uploaded a second artifact.
   build:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       startsWith(github.event.workflow_run.head_branch, 'v'))
     permissions:
       contents: read
       pages: read
