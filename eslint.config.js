@@ -23,7 +23,6 @@ export default tseslint.config(
       '_site/**',
       // The copy of the shared Workbench footer kit (workbench-footer.json).
       'scripts/workbench-footer/**',
-      'scripts/release-kit/**',
       // The copy of buildIndex from the Scribe bundle (scripts/scribe-palette/sync.mjs).
       'scripts/scribe-palette/build-index.mjs',
       // Build output of the CLI: the copies of the adapters' source.
