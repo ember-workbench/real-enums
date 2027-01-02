@@ -8,6 +8,7 @@
   },
   "license": "MIT",
   "scripts": {
+    "build:pages": "bash scripts/build-pages.sh",
     "build": "tsc --build --force && pnpm -r --filter './packages/*' run build",
     "typecheck": "tsc --build && pnpm typecheck:tools",
     "typecheck:tools": "tsc -p tsconfig.tools.json",

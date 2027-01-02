@@ -1,9 +1,5 @@
 name: pages
 
-# Publishes docs/site to GitHub Pages, with the API reference built into api/. The reference is
-# built from the latest release's sources, not main's, so it never shows unreleased API:
-# The site refreshes after publishing, and a site-only push to main keeps it at that
-# release.
 on:
   push:
     branches: [main]
@@ -17,89 +13,30 @@ on:
       - 'scripts/workbench-footer/**'
       - 'workbench-footer.json'
       - '.github/workflows/pages.yml'
+      - 'package.json'
+      - 'scripts/build-pages.sh'
   workflow_dispatch:
   workflow_run:
     workflows: [release]
     types: [completed]
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 jobs:
-  # The build and the deploy are two jobs. In one job, the deploy step asked for the artifact
-  # too soon after the upload and did not find it, and a second run uploaded a second artifact.
-  build:
+  pages:
+    # Refresh Pages only after a successful tag run.
     if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push' &&
-       startsWith(github.event.workflow_run.head_branch, 'v'))
-    permissions:
-      contents: read
-      pages: read
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      # shortcut: only src comes from the tag, so a package added since the last release shows
-      # up early; build the whole tag in a worktree if that starts to matter.
-      - name: Use the latest release's sources
-        run: |
-          tag=$(git describe --tags --abbrev=0 --match 'v*')
-          # Remove src first: a file that is new since the release does not match the old files.
-          for src in packages/*/src; do
-            git cat-file -e "$tag:$src" 2>/dev/null || continue
-            rm -rf "$src"
-            git checkout "$tag" -- "$src"
-          done
-          # "Defined in" links point at the release's lines (packages mode only reads
-          # gitRevision from packageOptions). CI gates the docs on main; this renders what
-          # shipped, so a warning doesn't block a deploy.
-          node -e '
-            const fs = require("node:fs"), c = JSON.parse(fs.readFileSync("typedoc.json"))
-            c.packageOptions.gitRevision = process.argv[1]
-            c.treatWarningsAsErrors = false
-            fs.writeFileSync("typedoc.json", JSON.stringify(c))
-          ' "$tag"
-      - run: pnpm build
-      - run: pnpm docs:api
-      # The search index of the Scribe palette of the site (scripts/scribe-palette).
-      - run: node scripts/scribe-palette/index.mjs
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - run: |
-          cp -R docs/site _site
-          cp -R docs/api _site/api
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-
-  deploy:
-    permissions:
-      pages: write
-      id-token: write
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
-    steps:
-      # Pages can refuse a deployment for a short time ("Deployment failed, try again later").
-      # Wait, then try one more time, so that a push publishes with no re-run by hand.
-      - id: deployment
-        continue-on-error: true
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-      - if: steps.deployment.outcome == 'failure'
-        run: sleep 60
-      - id: retry
-        if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        startsWith(github.event.workflow_run.head_branch, 'v')))
+    uses: ember-workbench/release-kit/.github/workflows/pages.yml@7891561277fdf22fed0f00abc9a292d80f93ffff
+    with:
+      build: pnpm build:pages
+      directory: _site
+      node-version: '22'
+      fetch-depth: 0
